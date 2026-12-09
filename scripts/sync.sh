@@ -5,19 +5,14 @@
 # seat sub-harnesses and on-disk routine definitions into this repo, prunes
 # mirror files whose live source is gone, then runs scripts/secret-scan.sh.
 #
-# Usage: scripts/sync.sh [--dry-run] [--no-scan] [--no-public] [--check]
+# Usage: scripts/sync.sh [--dry-run] [--no-scan] [--check]
 #   --dry-run  show what would change, write nothing
 #   --no-scan  skip the secret scan/redaction pass at the end
-#   --no-public  skip refreshing the scrubbed public mirror (private repo only)
 #   --check    read-only drift check (Monday CTO healthcheck): compares the
 #              live files (after the same redaction) with the repo HEAD,
 #              reports uncommitted changes and unpushed commits. Writes
 #              nothing in the repo. Exit 0 = in sync, 1 = drift, 2 = error.
 #
-# After copying, scripts/secret-scan.sh --redact replaces full account/policy
-# numbers in the REPO copies with "[REDACTED …<last-4>]". Live files are never
-# edited. A plain `diff` of a live file against its repo copy therefore shows
-# those redaction markers as differences; AGENTS.md explains how to compare.
 #
 # Idempotent: a second run with unchanged live sources changes nothing.
 # Never reads or copies: /home/box/.secrets/, box-secrets.json,

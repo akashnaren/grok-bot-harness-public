@@ -1,20 +1,24 @@
 # Temporal
 
-Product spec for Temporal, which is currently parked.
+Product Spec for Temporal (Parked)
 
-POINTER: repo facts live in `/workspace/state/software/projects/temporal.md`.
+Repository facts live in the Software Engineer's Temporal document (`/workspace/state/software/projects/temporal.md`).
 
 ## Triggers
-Temporal, `<HANDLE>/temporal` (default board when named).
+
+Temporal, and the temporal repository, which is the default board when the project is named.
 
 ## Locks
-Parked until Akash names the next cut. No merge/deploy by Product. No Temporal cloud env in the provisioned set (ask Akash first). Research never on Temporal.
+
+- Temporal is parked until the owner names the next cut.
+- Product does not merge or deploy.
+- No Temporal cloud environment exists in the provisioned set. Ask the owner first.
+- Research never works on Temporal.
 
 ## Re-verify
-Confirm Akash named a cut; then open software/projects/temporal.md.
+
+Confirm that the owner named a cut. Then open the Software Engineer's Temporal document.
 
 ## Unknowns
-Repo state: UNKNOWN (never read in plan v2).
 
-## Changelog
-- 2026-10-11 created.
+The repository state is unknown. Plan v2 never read it.

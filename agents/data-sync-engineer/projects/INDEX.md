@@ -1,15 +1,8 @@
-# Integration Engineer projects
+# Data Sync Engineer Projects
 
-Index of the project documents owned by the Integration Engineer.
+Data Sync Engineer Project Documents
 
-Reader rule: match the task to ONE row, open only that file, run its Re-verify, else write `skip:` + why and route. Never open sibling project files.
-
-| Project id | Triggers | Env / id | Open this file only | Owner | Status |
-|---|---|---|---|---|---|
-| bambu-mcp | Bambu MCP, P2S plugin | env `<ID>` | `projects/bambu-mcp.md` | Integration | active |
-| kalshi-mcp | plugin package/sync | env `<ID>` | `projects/kalshi-mcp.md` (points to software file) | Integration (package) | active |
-
-Template: `projects/_TEMPLATE.md`. Growth rule: Shared § Harness growth rule.
-
-## Changelog
-- 2026-10-11 created.
+| Project | Triggers | Document | Owner | Status |
+|---|---|---|---|---|
+| Bambu MCP | Bambu MCP, P2S plugin | `projects/bambu-mcp.md` | Integration Engineer | Active |
+| Kalshi MCP | plugin packaging and sync | `projects/kalshi-mcp.md` (points to the Software Engineer's document) | Integration Engineer, for packaging | Active |

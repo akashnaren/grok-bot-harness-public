@@ -1,15 +1,15 @@
-# Software Engineer projects
+# Software Engineer Projects
 
-Index of the project documents owned by the Software Engineer.
+Software Engineer Project Documents
 
-Reader rule: match the task to ONE row, open only that file, run its Re-verify, else write `skip:` + why and route (Product/CTO). Never open sibling project files.
+| Project | Triggers | Document | Owner | Status |
+|---|---|---|---|---|
+| Kalshi MCP | Kalshi MCP, kalshi-mcp | `projects/kalshi-mcp.md` | Software Engineer | Active |
+| Temporal | Temporal | `projects/temporal.md` | The Product Engineer owns the spec and the Software Engineer owns the implementation | Parked |
 
-| Project id | Triggers | Env id | Open this file only | Owner | Status |
-|---|---|---|---|---|---|
-| kalshi-mcp | Kalshi MCP, kalshi-mcp | `<ID>` | `projects/kalshi-mcp.md` | Software | active |
-| temporal | Temporal | none (parked) | `projects/temporal.md` | Product spec, Software impl | parked |
+## Other reference files
 
-Other canonical files: `_TEMPLATE.md` (sub-harness template), `/workspace/state/software/BOX-SSH-TAILSCALE-2026-09-23.md` (box SSH doc; STALE rows per plan v2 B3: pi2 `.180`, alias names, board roles), `/workspace/openpi-qa/` (QA plans/reports; canonical set listed in plan v2 B1 7a), `/workspace/rpf` (single reference clone per plan v2 B1 5a; UNVERIFIED today).
-
-## Changelog
-- 2026-10-11 created.
+- `_TEMPLATE.md`, the template for sub-harnesses.
+- `/workspace/state/software/BOX-SSH-TAILSCALE-2026-09-23.md`, the box SSH document. Plan v2, item B3, marks some rows stale: the pi2 address, the alias names and the board roles.
+- `/workspace/openpi-qa/`, the QA plans and reports. Plan v2, item B1 7a, lists the canonical set.
+- `/workspace/rpf`, the single reference clone named in plan v2, item B1 5a. Its state is unverified today.

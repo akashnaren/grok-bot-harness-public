@@ -1,31 +1,33 @@
-# Tunnel infrastructure
+# Tunnel Infrastructure
 
-Decisions about tunnels, private networking and access rules.
+Tunnels, Private Networking and Access Rules
 
 ## Triggers
-tunnel, trycloudflare, cloudflared, named tunnel, workers.dev, Tailscale, ACL, box reset, recovery kit.
+
+Tunnel, trycloudflare, cloudflared, named tunnel, workers.dev, Tailscale, ACL, box reset, recovery kit.
 
 ## Locks
+
 | Lock | Value | Source |
 |---|---|---|
-| OpenPi infra (sudo, tailscaled, cloudflared on pi2/3/4) | Software has full autonomy; supersedes old 'never touch pi4 / no sudo' lock | Akash 2026-10-19 (CTO chat) |
-| Hardware (power, cables) | Akash | plan v2 3a |
-| Domain, Cloudflare account, money | Akash | CTO core Do not |
-| Executes | Software; CTO decides + plans | audit 2.1 |
+| OpenPi infrastructure (sudo, tailscaled and cloudflared on pi2, pi3 and pi4) | The Software Engineer has full autonomy. This replaces the older rule never to touch pi4 or use sudo. | Owner, 2026-10-19, in the CTO chat |
+| Hardware (power and cables) | The owner. | Plan v2, section 3a |
+| Domain, Cloudflare account and money | The owner. | The CTO core harness, "Do not" list |
+| Execution | The Software Engineer executes. The CTO decides and plans. | Audit, section 2.1 |
 
 ## Facts
-| Fact | Value | Source | verified-on | method | ttl |
+
+| Fact | Value | Source | Verified | Method | Time to live |
 |---|---|---|---|---|---|
-| Public link | permanent Tailscale Funnel https://<HOST>/ (README PR #115); cloudflared retired 2026-10-18, binary kept as fallback | Software 2026-10-18; CTO probe | 2026-10-18 | curl | 7d |
-| Uptime | on-Pi watchdog timers pi2/3/4 + Software berrymind-uptime.sh (5-min no-LLM, webhook "BerryMind uptime alert") | Software 2026-12-01 | 2026-12-01 | report | 7d |
-| Tailscale ACL | files `trust/tailscale-acl-backup-2026-10-02.hujson` (rollback) and `...proposed-2026-10-02.hujson`; decision recorded? UNKNOWN | trust dir | 2026-10-11 | doc (not opened) | 30d |
-| Box recovery kit | debs under `/workspace/openpi-qa/libs/` used to rebuild openssh/Tailscale after box resets (INFER) | plan v2 B1 #8 | 2026-10-10 | doc | 30d |
+| Public link | A permanent Tailscale Funnel address, described in the README of pull request 115. The cloudflared tunnel was retired on 2026-10-18 and its binary is kept as a fallback. | Software Engineer, 2026-10-18, and a CTO probe | 2026-10-18 | curl | 7 days |
+| Uptime | Watchdog timers on pi2, pi3 and pi4, plus the Software Engineer's `berrymind-uptime.sh` script. The script runs every 5 minutes without an LLM and posts to a webhook named "BerryMind uptime alert". | Software Engineer, 2026-12-01 | 2026-12-01 | Report | 7 days |
+| Tailscale ACL | Two files in the trust directory: the rollback backup `tailscale-acl-backup-2026-10-02.hujson` and the proposed policy `tailscale-acl-proposed-2026-10-02.hujson`. Whether a decision was recorded is unknown. | Trust directory | 2026-10-11 | Document (not opened) | 30 days |
+| Box recovery kit | Debian packages under `/workspace/openpi-qa/libs/`, used to rebuild openssh and Tailscale after a box reset (inferred). | Plan v2, B1 item 8 | 2026-10-10 | Document | 30 days |
 
 ## Re-verify
-curl the Funnel URL and /healthz; read README on main.
+
+Use curl on the Funnel address and its `/healthz` path, and read the README on the main branch.
 
 ## Unknowns
-Live tunnel reachability today; ACL decision; whether the box recovery kit is complete: UNKNOWN.
 
-## Changelog
-- 2026-10-11 created.
+Whether the tunnel is reachable today, what was decided about the ACL, and whether the box recovery kit is complete are all unknown.

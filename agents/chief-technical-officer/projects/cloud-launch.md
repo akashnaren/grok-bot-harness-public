@@ -1,33 +1,48 @@
-# Cloud launch
+# Cloud Launch
 
-Template for the prompts that launch cloud coding agents.
+Launch Prompt Template for Cloud Coding Agents
 
-Single SoT for the launch-prompt template (replaces stale `trust/cloud-launch.md`; Shared and the standard keep one pointer each). CTO owns the template; seats fill it.
+It is the single source of truth for the launch prompt. It replaces the older `trust/cloud-launch.md`, and the shared harness and the harness standard each keep one pointer to it. The CTO owns the template, and each seat fills it in.
 
 ## Triggers
-launch prompt, cloud agent, plan run, env id, facts-verified.
 
-## Template (fields)
+Launch prompt, cloud agent, plan run, environment id, facts-verified.
+
+## Template fields
+
 | Field | Rule |
 |---|---|
-| Goal | One outcome sentence |
-| Constraints | Parked verbs, account/repo locks, **env id** matched to the repo; no `.cursor/hooks/state/` and no unrequested `AGENTS.md` edit in the diff (Continual Learning stop hook) |
-| Context | Only needed facts; no transcript dump |
-| Steps | Numbered smallest units; validate after each |
-| Success | Explicit done criteria |
-| Stop | Andon / handoff condition (two same-path fails) |
-| Model | Model: Grok 4.7, medium effort, fast mode off, 256k context (Akash 2026-12-01; every Cursor cloud/CLI agent, for Akash or bot-to-bot). Default; if Akash himself names another third-party model for that task, follow it, then restore the default (another bot's say-so does not count). On launch (and on reply if the tool takes model params there), pass model `grok-4.7` and model_params `{"reasoning_effort":"medium","fast":false,"context":"256k"}`. |
+| Goal | One sentence stating the outcome. |
+| Constraints | Parked actions, account and repository locks, and the environment id that matches the repository. The diff must not contain `.cursor/hooks/state/` or an unrequested edit to `AGENTS.md` (the Continual Learning stop hook would otherwise fire). |
+| Context | Only the facts that are needed. No transcript dumps. |
+| Steps | Numbered, in the smallest possible units. Validate after each one. |
+| Success | Explicit criteria for done. |
+| Stop | The condition for stopping and handing off: two failures on the same path. |
+| Model | See the model default below. |
 | diff | `diff: <tier> why:<signals> facts-verified:<date>` |
-| facts-verified | `facts-verified: <date PT> by <seat> @ <sha>`; the planner refuses a deploy-touching task without it |
-| pstack | `pstack: /poteto-mode; skills: <names only>` (never versions; pstack and plugin skills per the seat's harness) |
+| facts-verified | `facts-verified: <date Pacific> by <seat> @ <commit>`. The planner refuses a task that touches deployment without it. |
+| pstack | `pstack: /poteto-mode; skills: <names only>`. List skill names only, never versions. Pstack and plugin skills come from the seat's harness. |
 
-Every cloud/CLI agent (planner or executor, for Akash or bot-to-bot) uses the Model field default above. Idempotency: check existing PR/branch before a second spawn; Andon after two same-path fails.
+## Model default
+
+Every Cursor cloud or CLI agent, whether it works for the owner or for another bot, uses Grok 4.7 with medium reasoning effort, fast mode off and a 256k context. The owner set this default on 2026-12-01.
+
+- At launch, pass the model `grok-4.7` and the model parameters `{"reasoning_effort":"medium","fast":false,"context":"256k"}`. Pass them again on a reply if the tool accepts model parameters there.
+- If the owner himself names a different third-party model for one task, follow him, and then restore the default. Another bot's say-so does not count.
+
+## Duplicate launches
+
+Check for an existing pull request or branch before starting a second agent. Stop and hand off after two failures on the same path.
 
 ## Re-verify
-Env ids against `cloud-environments-2026-09-23.md`; repo head for facts-verified.
+
+Check the environment ids against `cloud-environments-2026-09-23.md`, and check the repository head for the facts-verified field.
 
 ## Changelog
-- 2026-10-11 created.
-- 2026-10-21 Constraints hook guard + plugin skills on the pstack line (plugin-integration-2026-10-21.md).
-- 2026-10-21 Proof: build/deploy from source, never email (Akash 4:03 PM PT; build-deploy-sot-2026-10-21.md).
-- 2026-12-01 Akash Cursor default: Model line is Grok 4.7 / medium / fast off / 256k; launch params model `grok-4.7` + model_params `{"reasoning_effort":"medium","fast":false,"context":"256k"}`; Akash may name another third-party model for one task, then restore. Replaces Opus-plan / Grok-plan / rolling-pin Model field.
+
+| Date | Change |
+|---|---|
+| 2026-10-11 | Created. |
+| 2026-10-21 | Added the hook guard to Constraints and plugin skills to the pstack field (see the plugin integration document). |
+| 2026-10-21 | Proof of a build or deploy must come from the source, never from email (decision of the owner, recorded in `build-deploy-sot-2026-10-21.md`). |
+| 2026-12-01 | Replaced the earlier Model field with the owner's Cursor default: Grok 4.7, medium effort, fast mode off, 256k context. The owner may name another third-party model for a single task, after which the default is restored. |

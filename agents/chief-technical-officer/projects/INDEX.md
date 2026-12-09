@@ -1,20 +1,17 @@
-# Chief Technical Officer projects
+# Chief Technical Officer Projects
 
-Index of the project documents owned by the Chief Technical Officer.
+Chief Technical Officer Project Documents
 
-Reader rule: match the task to ONE row, open only that file, run its Re-verify, else write `skip:` + why and route. Never open sibling project files.
+## Projects
 
-| Project id | Triggers | Env / id | Open this file only | Owner | Status |
-|---|---|---|---|---|---|
-| merge-gate | PR, merge, review, interrogate, trust card, gate, revert | n/a | `projects/merge-gate.md` | CTO | active |
-| openpi-oversight | Pi, OpenPi, blocker, deploy-proof, CD secrets | env `<ID>` (Software owns) | `projects/openpi-oversight.md` | CTO (Software ops) | active |
-| tunnel-infra | tunnel, cloudflared, Tailscale, ACL, box reset | n/a | `projects/tunnel-infra.md` | Software owns OpenPi infra incl. sudo (Akash 2026-10-19); CTO gates | active (Funnel live) |
-| healthcheck | healthcheck, routine, transcript, friction, hygiene, disk, freshness, cost | n/a | `projects/healthcheck/INDEX.md` | CTO | active (cutover pending) |
-| tech-status | status, Friday, what is open | n/a | `projects/tech-status.md` (= M1) | CTO | active |
-| cloud-launch | launch prompt, plan run, env id | n/a | `projects/cloud-launch.md` | CTO (template) | active |
-| new-bot | new seat, CreateAgent, census | n/a | `projects/new-bot.md` | CTO | Akash yes only |
+| Project | Triggers | Document | Owner | Status |
+|---|---|---|---|---|
+| Merge gate | PR, merge, review, interrogate, trust card, gate, revert | `projects/merge-gate.md` | CTO | Active |
+| OpenPi oversight | Pi, OpenPi, blocker, deploy proof, CD secrets | `projects/openpi-oversight.md` | CTO, with the Software Engineer running operations | Active |
+| Tunnel infrastructure | tunnel, cloudflared, Tailscale, ACL, box reset | `projects/tunnel-infra.md` | The Software Engineer owns the OpenPi infrastructure, including sudo, as decided by the owner on 2026-10-19. The CTO gates changes. | Active (Funnel live) |
+| Healthcheck | healthcheck, routine, transcript, friction, hygiene, disk, freshness, cost | `projects/healthcheck/INDEX.md` | CTO | Active (cutover pending) |
+| Tech status | status, Friday, what is open | `projects/tech-status.md` (module M1) | CTO | Active |
+| Cloud launch | launch prompt, plan run, environment id | `projects/cloud-launch.md` | CTO (owns the template) | Active |
+| New bot | new seat, CreateAgent, census | `projects/new-bot.md` | CTO | Only with the owner's approval |
 
-Template: `projects/_TEMPLATE.md`. Growth rule: Shared § Harness growth rule.
-
-## Changelog
-- 2026-10-11 created.
+New project documents start from `projects/_TEMPLATE.md`. The growth rule is in the shared harness.

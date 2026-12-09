@@ -1,19 +1,27 @@
-# Healthcheck modules
+# Healthcheck Modules
 
-Index of the eight modules in the weekly CTO healthcheck.
+Eight Weekly Healthcheck Modules
 
-Full run = routine `routine-healthcheck`, Mon 08:49 PT (official per Akash 2026-10-19); Fri 09:13 PT `cto-tech-status` = tech status (M1) only + one skill (`cto-healthcheck`). Open ONE module file.
+## Schedule
 
-| Module | File | Absorbs |
+- **Full run:** the `routine-healthcheck` routine, on Mondays at 8:49 am Pacific. The owner made this the official schedule on 2026-10-19.
+- **Friday run:** the `cto-tech-status` routine at 9:13 am Pacific. It covers module M1 (tech status) only, through the `cto-healthcheck` skill.
+
+## Modules
+
+| Module | Document | Absorbs |
 |---|---|---|
-| M1 tech-status | `projects/tech-status.md` | `cto-tech-status` |
-| M2 routines | `projects/healthcheck/M2-routines.md` | `routine-healthcheck`, tree leaf routine-efficacy |
-| M3 friction | `projects/healthcheck/M3-friction.md` | `transcript-healthcheck` |
-| M4 hygiene | `projects/healthcheck/M4-hygiene.md` | new |
-| M5 disk | `projects/healthcheck/M5-disk.md` | Storage read/report half, CEO box-disk audit |
-| M6 freshness | `projects/healthcheck/M6-freshness.md` | new |
-| M7 cost | `projects/healthcheck/M7-cost.md` | new |
-| M8 rules | `projects/healthcheck/M8-rules.md` | new (added 2026-10-17 per Akash) |
+| M1 Tech status | `projects/tech-status.md` | `cto-tech-status` |
+| M2 Routines | `projects/healthcheck/M2-routines.md` | `routine-healthcheck` and the routine-efficacy leaf of the responsibility tree |
+| M3 Friction | `projects/healthcheck/M3-friction.md` | `transcript-healthcheck` |
+| M4 Hygiene | `projects/healthcheck/M4-hygiene.md` | New |
+| M5 Disk | `projects/healthcheck/M5-disk.md` | The read and report half of the Storage Engineer's work, and the CEO's disk audit |
+| M6 Freshness | `projects/healthcheck/M6-freshness.md` | New |
+| M7 Cost | `projects/healthcheck/M7-cost.md` | New |
+| M8 Rules | `projects/healthcheck/M8-rules.md` | New (added on 2026-10-17 at the owner's request) |
 
-Output: `/workspace/state/handoffs/cto-healthcheck-YYYY-MM-DD.md`.
-- M8 rules consistency (row above): `M8-rules.md` (contradictions, duplicates, stale refs, lock hashes) -> CoS (the CEO seat) encodes; Akash approves removals
+## Output
+
+Every run writes to `/workspace/state/handoffs/cto-healthcheck-YYYY-MM-DD.md`.
+
+Module M8 checks the rules for contradictions, duplicates, stale references and lock hashes. Its findings go to the CEO seat, which encodes the fixes. The owner approves any removal.

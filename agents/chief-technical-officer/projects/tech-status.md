@@ -1,31 +1,42 @@
-# M1: Tech status
+# M1: Tech Status
 
-Friday tech status report listing what is open and what is blocked.
+Friday Report on Open Items and Blockers
 
 ## Triggers
-healthcheck module M1 (tech-status); Fri 09:13 PT cto-tech-status run, also in Mon 08:49 PT full healthcheck, or on event.
+
+Healthcheck module M1 (tech status). It runs as the Friday 9:13 am Pacific tech-status routine, as part of the full Monday 8:49 am Pacific healthcheck, or on an event.
 
 ## Checks
-repos, open PRs, blockers; for each deployed project, prod matches main (cite its build checks and hosting service deploy, not email) and its open PR count. Do not check finished projects.
+
+- Repositories, open pull requests and blockers.
+- For each deployed project, whether production matches the main branch. Cite the build checks and the hosting service's deploy record, never email. Also report its number of open pull requests.
+- Finished projects are not checked.
 
 ## Facts
+
 | Item | Value |
 |---|---|
-| Absorbs | `cto-tech-status` |
-| Findings go to | Akash only if material |
-| ttl facts to stamp | repo heads 7d or next merge; iCloud IMAP tunnel / box-rejoin health 24h |
-| Output | `/workspace/state/handoffs/cto-tech-status-YYYY-MM-DD.md` on the Friday run (full status, or a dated QUIET line with sources checked); Monday healthcheck uses `/workspace/state/handoffs/cto-healthcheck-YYYY-MM-DD.md`. Capsule <=8 lines to Akash only when something needs him. |
-| Rule | findings card to the owner (<=1 SendToAgent per owner); CTO never edits another seat's routines/files/harness |
+| Absorbs | The earlier `cto-tech-status` routine. |
+| Findings go to | The owner, and only if they are material. |
+| Facts to date-stamp | Repository heads (7 days or the next merge). iCloud IMAP tunnel and box-rejoin health (24 hours). |
+| Output | On the Friday run, `/workspace/state/handoffs/cto-tech-status-YYYY-MM-DD.md`: either the full status, or a dated quiet line listing the sources checked. The Monday healthcheck writes `/workspace/state/handoffs/cto-healthcheck-YYYY-MM-DD.md`. A capsule of at most 8 lines goes to the owner only when something needs him. |
+| Rule | Send findings to the owning seat in a single card, with at most one message per owner. The CTO never edits another seat's routines, files or harness. |
 
-## Quiet to Akash
-Message Akash only when something needs him. Decided/closed items not to resurface: safety_filter OFF (accepted 2026-10-08), <PROJECT> retired, OpenPi finished (2026-11-28).
+## Quiet to the owner
 
-## Re-verify (run before each run)
-Re-read the module inputs named in Checks; stamp LAST-VERIFIED; state window and corpus age before mining.
+Message the owner only when something needs him. Do not raise these closed items again: the safety filter being off (accepted 2026-10-08), the retired project surfaces, and OpenPi being finished (2026-11-28).
+
+## Re-verify
+
+Before each run, re-read the module inputs named under Checks and stamp the last-verified date. State the window and the age of the corpus before mining it.
 
 ## Unknowns
-Server-side routine prompts are not on disk (cto-tech-status): UNKNOWN text.
+
+The server-side prompt of the tech-status routine is not stored on disk, so its text is unknown.
 
 ## Changelog
-- 2026-10-11 created.
-- 2026-12-01 dropped OpenPi / raspberry-pi-fun checks (finished 2026-11-28). Friday output path set to `handoffs/cto-tech-status-YYYY-MM-DD.md` (a dated QUIET line is required even when Akash is not messaged).
+
+| Date | Change |
+|---|---|
+| 2026-10-11 | Created. |
+| 2026-12-01 | Dropped the OpenPi and raspberry-pi-fun checks because the project finished on 2026-11-28. Set the Friday output path to `handoffs/cto-tech-status-YYYY-MM-DD.md`. A dated quiet line is required even when the owner is not messaged. |

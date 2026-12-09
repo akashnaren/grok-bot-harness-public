@@ -1,21 +1,22 @@
-# Ideas radar
+# Ideas Radar
 
-Batches of problem-first ideas, produced when the owner asks.
+Problem-First Idea Batches on Request
 
 ## Triggers
-ideas radar, problem ideas, bottlenecks batch.
+
+Ideas radar, problem ideas, and a batch of bottlenecks.
 
 ## Locks
-On ask only: do not recreate retired idea routines; no mining the owner's personal stack; no cloning hot startups.
+
+Work on request only. Do not recreate retired idea routines, mine the owner's personal stack, or clone hot startups.
 
 ## Facts
+
 | Fact | Value | Source |
 |---|---|---|
-| Skill | `problem-ideas-radar-2` | tree |
-| Ideas sheet | `<ID>` (chat = titles + Why; sheet = SoT) | research harness |
+| Skill | `problem-ideas-radar-2` | The responsibility tree |
+| Ideas sheet | The chat carries titles and the reason for each idea. The sheet is the source of truth. | The research harness |
 
 ## Re-verify
-Open the sheet header read-only before writing rows.
 
-## Changelog
-- 2026-10-11 created.
+Open the sheet header read-only before writing rows.

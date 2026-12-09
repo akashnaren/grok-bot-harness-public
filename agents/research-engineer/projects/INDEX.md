@@ -1,19 +1,11 @@
-# Research Engineer projects
+# Research Engineer Projects
 
-Index of the project documents owned by the Research Engineer.
+Research Engineer Project Documents
 
-Reader rule: match the task to ONE row, open only that file, run its Re-verify, else write `skip:` + why and route. Never open sibling project files.
+| Project | Triggers | Document | Owner | Status |
+|---|---|---|---|---|
+| Model research | model and harness sweeps | `projects/model-research.md` | Research Engineer | Active |
+| Harness interface | harness critique | `projects/harness-iface.md` | Research Engineer, with the CEO encoding | Active |
+| Ideas radar | ideas, problem batches | `projects/ideas-radar.md` (uses the `problem-ideas-radar-2` skill) | Research Engineer | On request |
 
-| Project id | Triggers | Env / id | Open this file only | Owner | Status |
-|---|---|---|---|---|---|
-| model-research | model/harness sweeps | env `<ID>` | `projects/model-research.md` | Research | active |
-| harness-iface | harness critique | n/a | `projects/harness-iface.md` | Research (CEO encodes) | active |
-| ideas-radar | ideas, problem batch | Ideas sheet `<ID>` | `projects/ideas-radar.md` (skill `problem-ideas-radar-2`) | Research | on ask |
-
-Papers lane retired 2026-11-10 by Akash: no paper drafts, paper repos or arXiv-shaped write-ups; open problems go to him as short memos.
-
-Template: `projects/_TEMPLATE.md`. Growth rule: Shared § Harness growth rule.
-
-## Changelog
-- 2026-10-11 created.
-- 2026-11-10 papers lane retired; papers.md, paper artifacts, topic/monday/minishop files deleted.
+The owner retired the papers lane on 2026-11-10. There are no paper drafts, paper repositories or arXiv-style write-ups. Open problems go to the owner as short memos.

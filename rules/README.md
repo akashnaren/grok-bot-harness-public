@@ -1,35 +1,35 @@
 # Rules
 
-Rule documents shared by every seat, covering ownership, routing, validation, feedback, security and usage.
+Ownership, Routing, Validation, Feedback, Security and Usage Rules Shared by Every Seat
 
 ## Ownership and routing
 
 | Document | Description |
 |---|---|
-| [Responsibility tree](responsibility-tree.md) | Lists every area of work as a folder path and names the one seat that owns it. |
-| [Routing graph](routing-graph.md) | Describes the seats and data sources, and what happens when one seat hands work to another. |
-| [routing-graph.json](routing-graph.json) | Holds the routing graph in a form that programs can read. |
-| [Fleet architecture index](architecture-index.md) | Maps the layers of the system, the seats, the channels they use and where each rule document fits. |
+| [Responsibility tree](responsibility-tree.md) | Every Area of Work as a Folder Path With One Owning Seat |
+| [Routing graph](routing-graph.md) | Seats, Data Sources and Handoffs Between Them |
+| [routing-graph.json](routing-graph.json) | Routing Graph in a Machine-Readable Form |
+| [Fleet architecture index](architecture-index.md) | Layers, Seats, Channels and Rule Document Map |
 
 ## Trust and quality
 
 | Document | Description |
 |---|---|
-| [Trust before scale](trust-before-scale.md) | Describes a ladder of trust, from reading and reporting up to automatic merges and deploys, and the proof required at each level. |
-| [Same gates for every seat](all-bots.md) | Requires every seat, not only the coding seats, to meet the same checks and show the same kind of proof. |
-| [Validation pipeline](validation-pipeline.md) | Lists the checks a piece of work passes from start to finish. |
-| [Feedback pipeline](feedback-pipeline.md) | Explains how a correction becomes a lasting change to a rule, skill, route or routine. |
-| [Security validation](security-validation.md) | Explains how to treat content from outside, such as emails and web pages, as untrusted. |
+| [Trust before scale](trust-before-scale.md) | Trust Ladder From Reading and Reporting to Automatic Merges and Deploys |
+| [Same gates for every seat](all-bots.md) | Same Checks and Proof for Every Seat |
+| [Validation pipeline](validation-pipeline.md) | End-to-End Checks and Stop Conditions for Every Piece of Work |
+| [Feedback pipeline](feedback-pipeline.md) | How Corrections Become Lasting Rule, Skill, Route and Routine Changes |
+| [Security validation](security-validation.md) | Untrusted Handling of Outside Content Such as Emails and Web Pages |
 
 ## Harness maintenance
 
 | Document | Description |
 |---|---|
-| [Harness growth rule](harness-growth-rule.md) | Limits how large a harness may grow and keeps the protected lock text unchanged. |
-| [AI-readable harness and skill standard](harness-ai-readable-standard-2026-09-28.md) | Sets the format and quality standard for skills. |
-| [Harness bar](harness-bar.md) | Lists what every role harness must contain. |
-| [Maintaining harnesses](skill-maintain.md) | Describes how the Chief of Staff reviews and maintains the harnesses. |
-| [pstack wiring](pstack-wiring.md) | Describes how the harness uses the pstack plugin, skill by skill. |
-| [Usage balance](usage-balance.md) | Explains how to choose the cheapest tool that can still prove the work. |
-| [Software development flow](sdlc-flow.md) | Studies a software development diagram and the ideas worth taking from it. |
-| [Rule documents index](INDEX.md) | Indexes the rule documents, with the owner of each one and when it was last checked. |
+| [Harness growth rule](harness-growth-rule.md) | Harness Size Limits and Protected Lock Text |
+| [AI-readable harness and skill standard](harness-ai-readable-standard-2026-09-28.md) | Format and Quality Standard for Skills |
+| [Harness bar](harness-bar.md) | Required Contents of Every Role Harness |
+| [Maintaining harnesses](skill-maintain.md) | Chief of Staff Review and Maintenance of Harnesses |
+| [pstack wiring](pstack-wiring.md) | pstack Plugin Use, Skill by Skill |
+| [Usage balance](usage-balance.md) | Cheapest Tool That Still Proves the Work |
+| [Software development flow](sdlc-flow.md) | Software Development Diagram and Ideas Worth Keeping |
+| [Rule documents index](INDEX.md) | Rule Documents With Owners and Last-Checked Dates |

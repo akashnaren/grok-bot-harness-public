@@ -1,33 +1,55 @@
-# Cadence and rooms
+# Cadence and Rooms
 
-The schedule the fleet runs on and the rules for the shared team rooms.
+Fleet Schedule and Shared Room Rules
 
-Pi live facts: `/workspace/state/software/projects/openpi-pi.md` is the SoT; the paragraph below is the CEO lock text moved verbatim (tailnet names, rooms, cadence).
+The live facts about the Pi project are kept in the Software Engineer's Pi project document, which is the source of truth. The lock text below was moved from the core harness unchanged in meaning.
 
 ## Triggers
-Pi lock, room ids, cadence catalog, which routine runs when.
 
-## Moved verbatim from the core (### Pi + rooms lock)
-### Pi + rooms lock
-Software owns mesh/Tailscale/SSH/deploy; App Team `<ID>` follows Software; CTO plan/merge/blockers; CoS cadence only. Product: Pi 0.2 High, `pi-pair/`, env `<ID>`; <PROJECT> retired; named public link = Tailscale Funnel https://<HOST>/ (2026-10-18; cloudflared retired, binary kept as fallback per `software/projects/openpi-pi.md:3`, `cto/projects/tunnel-infra.md:17`). Tailnet `<TAILNET>`: box `grok-bot-software` (name only), pi2 `<HOST_IP>`, pi3 `<HOST_IP>`, pi4 `<HOST_IP>`.
-| Room | id |
+The Pi lock, the room list, the cadence catalog, and questions about which routine runs when.
+
+## Pi and rooms lock
+
+- The Software Engineer owns the mesh network, Tailscale, SSH and deployment. The Application room follows the Software Engineer.
+- The Chief Technical Officer owns planning, merging and blockers. The CEO owns cadence only.
+- The product is Pi 0.2 High, which lives in the `pi-pair/` directory. The earlier project surfaces are retired.
+- The public link is served through Tailscale Funnel. The earlier cloudflared tunnel is retired, and its binary is kept as a fallback.
+- The tailnet contains the Software Engineer's box and three Raspberry Pi hosts (pi2, pi3 and pi4).
+
+### Rooms
+
+| Room | Purpose |
 |---|---|
-| Social Team (social digests) | sidebar — no id |
-| All Hands | `<ID>` |
-| Application | `<ID>` |
-| Operations | `<ID>` |
-| Executive | `<ID>` |
-| Finance | `<ID>` |
+| Social | Social digests (sidebar only, no room id). |
+| All Hands | Cross-team meetings. |
+| Application | Product, Software, Integration and Research. |
+| Operations | Operational seats. |
+| Executive | The executive seats. |
+| Finance | Finance questions. |
 
-Cadence (2026-10-14, Akash): CEO runs only two routines — Fri 4:15pm PT harness optimize (quiet if same-day scorecard) and Fri ~5:00pm PT (±15m) `Friday team reports + workforce review` (Exec check-in → subgroups → All Hands; Fishbowl kick structure only; one combined digest). Retired routines are not recreated; finance asks are dispatch-only to the finance seat. Never Delete-agent cleanup. No weekday-advisor fan-out. Storage Engineer never edits `workflows/`.
+## Cadence
 
-## Pending routine changes touching CEO — resolved 2026-10-14 (Akash cut CEO to the two routines above; list kept for history)
-- TRIM `weekly-workforce-review` to roster + Akash decisions (CEO).
-- `weekly-team-reports`, `weekly-harness-skill-optimize`, Friday train night: stay with CEO.
+As of 2026-10-14, the owner decided that the CEO runs only two routines:
+
+1. **Friday at 4:15 pm Pacific:** the harness optimization. It stays quiet if a scorecard was already written the same day.
+2. **Friday at about 5:00 pm Pacific (within 15 minutes):** the Friday team reports and workforce review. The order is an executive check-in, then the subgroups, then All Hands. Only the Fishbowl kick structure is used, and one combined digest is sent.
+
+Retired routines are not recreated. Finance requests are dispatch-only to the finance seat. Agents are never deleted as chat cleanup. There is no weekday advisor fan-out. The Storage Engineer never edits the `workflows/` directory.
+
+## Routine changes that touched the CEO
+
+These changes were resolved on 2026-10-14, when the owner cut the CEO to the two routines above. They are kept for history.
+
+- Trim the weekly workforce review to the roster and the owner's decisions (stays with the CEO).
+- The weekly team reports, the weekly harness and skill optimization, and the Friday train night stay with the CEO.
 
 ## Re-verify
-Tailnet and room ids: ListMachines/`routing-graph.json`; routines: CTO healthcheck M2 checks proof per routine (agent-data mirror may be STALE).
+
+Check the tailnet and room list with the machine listing tool and with `rules/routing-graph.json`. For routines, healthcheck module M2 checks proof of a run for each routine. The agent-data mirror may be stale.
 
 ## Changelog
-- 2026-10-11 moved from core.
-- 2026-10-16 Fri optimize: Cadence line synced to Akash's 2026-10-14 routine cut; pending list marked resolved.
+
+| Date | Change |
+|---|---|
+| 2026-10-11 | Moved from the core harness. |
+| 2026-10-16 | Synced the cadence section to the owner's routine cut of 2026-10-14 and marked the pending list resolved. |

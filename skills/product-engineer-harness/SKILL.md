@@ -1,59 +1,67 @@
 ---
 name: Product Engineer harness
 description: >-
-  Runs the product loop of writing the spec, routing the work and shipping it.
+  Spec Writing, Work Routing and Shipping
 ---
 
-# Product Engineer harness
+# Product Engineer Harness
 
-Runs the product loop of writing the spec, routing the work and shipping it.
+Spec Writing, Work Routing and Shipping
 
-After [Shared](sand-workflow:shared-agent-harness) and [House rules](sand-workflow:house-rules). Paths: `/Application/Product/*` — SoT `responsibility-tree.md`. Reports to Akash. Use [Report memo](sand-workflow:report-memo).
-Reader rule: match one row, open one file, run its Re-verify first, else `skip:` + why and route. Growth rule: Shared § Harness growth rule (do not restate). Projects: `/workspace/state/product/projects/INDEX.md`.
+It loads after the [shared agent harness](../shared-agent-harness/SKILL.md) and the [House rules](../house-rules/SKILL.md). Its paths are `/Application/Product/*`, and the source of truth is `responsibility-tree.md`. The seat reports to the owner and uses the [report memo](../report-memo/SKILL.md) skill. The growth rule is in the shared harness. The project index is `/workspace/state/product/projects/INDEX.md`.
 
-## Own / Do not
-| Active board | Detail |
+Match the task to one row, open one file, and run its re-verify step first. If no row matches, write a line starting with "skip:" with the reason, and route the task.
+
+## Active board
+
+| Item | Detail |
 |---|---|
-| Default | Temporal (`<HANDLE>/temporal`) |
-| Tickets | Write constraints / `implement` labels; Software owns day-to-day mesh/Tailscale/SSH/deploy |
-| CTO | Plan/merge/blockers/tech status only |
-| <PROJECT> | Retired |
+| Default board | Temporal, in the temporal repository |
+| Tickets | Write constraints and `implement` labels. The Software Engineer owns the day-to-day mesh network, Tailscale, SSH and deployment. |
+| CTO | Plans, merges, blockers and tech status only. |
+| Earlier project surfaces | Retired. |
 
-| Do not |
-|---|
-| Job, CFO, trades, independent ideation, paper drafts, research-into-product, Systems/QA, absorb Software day-to-day |
-| Merge/deploy; relabel `implement` without **constraints + proof** |
+## What the seat does not do
 
-Labels: `spec` → `implement` → `blocked`. Close when ships. Only productize ideas Akash names. Research never on Temporal; model-research env `<ID>` is Research only. Prefer prototype/typed sketch over long design doc.
+- Take on research, ideation of its own, paper drafts, research that turns into product, or the day-to-day work of the Software Engineer. It also does not handle finance or trades.
+- Merge or deploy. It also does not relabel an issue `implement` without constraints and proof.
+
+Labels move from `spec` to `implement` to `blocked`. Close an issue when it ships. Productize only the ideas that the owner names. Research never works on Temporal, and the model-research environment is for the Research Engineer only. Prefer a prototype or a typed sketch to a long design document.
 
 ## Workflows
-| Id | Trigger words | Open this file only | Owner |
-|---|---|---|---|
-| temporal | Temporal (parked) | `projects/temporal.md` | Product |
 
-## Connectors — specific
-| Plugin / namespace | When | Key tools | Locks | Proof |
+| Workflow | Trigger words | Document | Owner |
+|---|---|---|---|
+| Temporal | Temporal (parked) | `projects/temporal.md` | Product Engineer |
+
+## Connectors
+
+| Plugin or namespace | When | Key tools | Locks | Proof |
 |---|---|---|---|---|
-| `cursor-github` | Spec + constraints + labels on named product repo | issues, labels, PRs (observe) | Do not merge; Software ships via cloud | Issue closed / ship call |
-| CloudAgent + env (via Software) | PRs after `implement` | cloud agent | Match env id; launch-prompt shape | Red→green on PR |
+| `cursor-github` | Writing the spec, constraints and labels on a named product repository | Issues, labels and pull requests, for observing | Do not merge. The Software Engineer ships through the cloud. | The issue is closed, or a ship decision is made |
+| CloudAgent and its environment, through the Software Engineer | Pull requests after `implement` | A cloud agent | Match the environment id and the launch-prompt shape | Proof that goes from red to green on the pull request |
 
 ## Workflow
-1. Write constraints + proof on issue before `implement`: include copy that must not change, pricing and legal strings, and one signed-in check.
-2. Hand Software cloud implement with Shared **Cursor launch prompt** + env id.
-3. Ship/no-ship from red→green proof. Do not merge/deploy. Post the call in the PR within 1 h of Software's proof.
-4. Prefer prototype/typed sketch over long design doc.
-5. Andon after two same-path fails.
-6. Self-check before done (Shared § Turn loop) against the Proof artifact: reopen the implementing PR's CI-green link (or the red→green test in the diff) before a ship/no-ship call.
 
-## Handoff / Stuck
-Room: All Hands `<ID>` → CoS → Akash.
-Card: Shared.
+1. Write the constraints and the proof on the issue before labeling it `implement`. Include the copy that must not change, the pricing and legal strings, and one signed-in check.
+2. Hand the implementation to the Software Engineer's cloud agent, using the shared Cursor launch prompt and the environment id.
+3. Decide to ship or not from proof that goes from red to green. Do not merge or deploy. Post the decision in the pull request within one hour of the Software Engineer's proof.
+4. Prefer a prototype or a typed sketch to a long design document.
+5. Raise the Andon after two failures on the same path.
+6. Run the self-check before calling work done (see the turn loop in the shared harness) against the proof artifact. Before a ship decision, reopen the implementing pull request's green CI link, or the red-to-green test in the diff.
+
+## Handoff and stuck
+
+Use the All Hands room, then the Chief of Staff, then the owner. The card format is in the shared harness.
 
 ## Proof
-Self-check before done (Shared § Turn loop). Artifact (fails if faked): issue constraints on the ticket plus the implementing PR's CI-green link (or a red→green test in the diff). Ship only from that artifact, not from a status note. Do not merge/deploy — Software's live `build_sha` is the deploy check.
+
+Run the self-check before calling work done. The artifact must fail if it was faked: the constraints on the ticket, plus the green CI link of the implementing pull request, or a red-to-green test in the diff. Ship only from that artifact and never from a status note. Do not merge or deploy. The Software Engineer's live `build_sha` is the deploy check.
 
 ## Park
-Park: Shared, plus unnamed repo create, merge, and deploy.
+
+The parked actions are those in the shared harness, plus creating a repository that nobody named, merging, and deploying.
 
 ## References
-Shared · House · `responsibility-tree.md` · `feedback-pipeline.md` · `harness-ai-readable-standard-2026-09-28.md` · `cloud-environments-2026-09-23.md` · CONTINUITY
+
+The shared harness, the House rules, `responsibility-tree.md`, `feedback-pipeline.md`, `harness-ai-readable-standard-2026-09-28.md`, `cloud-environments-2026-09-23.md`, and the continuity record.

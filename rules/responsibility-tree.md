@@ -1,103 +1,110 @@
-# Responsibility tree
+# Responsibility Tree
 
-Lists every area of work as a folder path and names the one seat that owns it.
+Every Area of Work as a Folder Path With One Owning Seat
 
-Every live duty lives in **one folder path**. Owner executes; coordinator routes/escalates; proof proves. Machine mirror: `routing-graph.json` `owns[]` + `responsibilities[]`. Human triage: this file → then role harness.
+Every live duty lives in one folder path. The owner executes the work, the coordinator routes and escalates, and the proof shows it was done. The machine-readable mirror is the `owns` and `responsibilities` fields in `routing-graph.json`. To triage by hand, read this document and then the seat's role harness.
 
-Form rules (AI-readable): tables only; one owner per leaf; never duplicate a leaf under two owners. Cross-links use **Handoff** not dual-own.
+## Form rules
 
-See also: `routing-graph.md` · `architecture-index.md` · `feedback-pipeline.md` · `harness-ai-readable-standard-2026-09-28.md`
+- Use tables only.
+- Give each leaf exactly one owner, and never list a leaf under two owners. Cross-links use a handoff and not shared ownership.
 
----
+Related documents: [routing graph](routing-graph.md), [architecture index](architecture-index.md), [feedback pipeline](feedback-pipeline.md) and the [harness standard](harness-ai-readable-standard-2026-09-28.md).
 
-## Tree
+## Executive
 
-### `/Executive`
-| Path | Owner | Coordinator | Cadence / trigger | Connectors / tools | Proof | Do not |
+| Path | Owner | Coordinator | Cadence or trigger | Tools | Proof | Must not |
 |---|---|---|---|---|---|---|
-| `/Executive/routing` | CoS | Akash | on ask / Stuck | routing-graph | handoff card | absorb specialist work |
-| `/Executive/harnesses` | CoS | — | Fri optimize + on encode | workflows/ | scorecard handoffs/ | managed-skills edit |
-| `/Executive/train` | CoS | — | Fri train night | feedback-pipeline | training-runs/ | auto safety/park/money |
-| `/Executive/cadence` | CoS | — | standing routines; CoS owns the catalog (approves add/remove), CTO checks it (M2) | update_state routine | last-run proof | invent metrics |
-| `/Executive/tech-status` | CTO | CoS | tech status only: Fri 09:13 PT `cto-tech-status` / on ask (full healthcheck is Mon 08:49 PT) | All Hands | status note | Pi day-to-day worker |
-| `/Executive/merge-blockers` | CTO | — | on blocker; per PR gate | github | merge call; trust card `Gate: pass/hold` | absorb Software lane |
-| `/Executive/healthchecks` | CTO (ALL healthchecks, modules M1-M8) | CoS (consulted; encode only) | Mon 08:49 PT `routine-healthcheck` (skill `cto-healthcheck`; official full run M1-M8) + on event; Fri 09:13 PT `cto-tech-status` = tech status only | github; `/workspace/state` read; agent-data automations read | `handoffs/cto-healthcheck-YYYY-MM-DD.md` | edit other seats' routines/files; delete; message beyond findings cards |
+| `/Executive/routing` | Chief of Staff | The owner | On request or when stuck | Routing graph | A handoff card | Absorb specialist work |
+| `/Executive/harnesses` | Chief of Staff | None | The Friday optimization and on each encode | `workflows/` | A scorecard in `handoffs/` | Edit managed skills |
+| `/Executive/train` | Chief of Staff | None | The Friday training night | Feedback pipeline | `training-runs/` | Change safety, parked actions or money automatically |
+| `/Executive/cadence` | Chief of Staff | None | Standing routines. The Chief of Staff owns the catalog and approves additions and removals. The CTO checks it in module M2. | `update_state` routine | Proof of the last run | Invent metrics |
+| `/Executive/tech-status` | CTO | Chief of Staff | Tech status only: the Friday 9:13 am Pacific `cto-tech-status` run, or on request. The full healthcheck is on Monday at 8:49 am Pacific. | All Hands | A status note | Act as the Pi day-to-day worker |
+| `/Executive/merge-blockers` | CTO | None | On a blocker, and at each pull request gate | GitHub | A merge decision and the trust card line `Gate: pass` or `hold` | Absorb the Software Engineer's lane |
+| `/Executive/healthchecks` | CTO, for all healthchecks (modules M1 to M8) | Chief of Staff, who is consulted and encodes only | The Monday 8:49 am Pacific `routine-healthcheck` (skill `cto-healthcheck`, the official full run of M1 to M8) and on an event. The Friday 9:13 am Pacific `cto-tech-status` covers tech status only. | GitHub, read access to `/workspace/state`, and read access to the agent-data automations | `handoffs/cto-healthcheck-YYYY-MM-DD.md` | Edit other seats' routines or files, delete anything, or send messages beyond findings cards |
 
-### `/Ops/Triage`  — SoT [Triage ticket pass](sand-workflow:triage-ticket-pass)
-| Path | Owner | Coordinator | Cadence / trigger | Connectors / tools | Proof | Do not |
+## Operations: Triage
+
+The source of truth is the [Triage ticket pass](../skills/triage-ticket-pass/SKILL.md) skill.
+
+| Path | Owner | Coordinator | Cadence or trigger | Tools | Proof | Must not |
 |---|---|---|---|---|---|---|
-| `/Ops/Triage/ticket-pass` | Triage | CoS | on Akash issue/update + out-of-lane handoff from any seat (Akash 2026-10-17; Shared § Stuck → route); event: GitHub issue-assigned + ci-failed on named repos; weekday ~10 AM PT connector sweep; Monday sweep (stale handoffs, unassigned issues, Secretary log — not transcripts) | responsibility-tree + routing-graph; SendToAgent | handoff under `/workspace/state/handoffs/` + Owner ping | absorb specialist work; invent dual-owned leaves; fix anything; take mail/calendar/tasks/iCloud/iMessage/Reminders (Secretary) |
+| `/Ops/Triage/ticket-pass` | Triage Engineer | Chief of Staff | An issue or update from the owner, and an out-of-lane handoff from any seat (owner's decision of 2026-10-17, and the shared "Stuck, then route" rule). Events: a GitHub issue assigned and a failed CI run on named repositories. A connector sweep on weekdays at about 10 am Pacific. A Monday sweep of stale handoffs and unassigned issues (not transcripts). | The responsibility tree, the routing graph and `SendToAgent` | A handoff under `/workspace/state/handoffs/` and a ping to the owner | Absorb specialist work, invent leaves with two owners, fix anything, or take mail, calendar, task, iCloud, iMessage or reminder work |
 
-### `/Application/Product`
-| Path | Owner | Coordinator | Cadence / trigger | Connectors / tools | Proof | Do not |
+## Application: Product
+
+| Path | Owner | Coordinator | Cadence or trigger | Tools | Proof | Must not |
 |---|---|---|---|---|---|---|
-| `/Application/Product/spec` | Product | CTO | issue | github | issue+constraints | research on Temporal |
-| `/Application/Product/ship` | Product | — | ship call | github | ship/no-ship | silent scope creep |
-| `/Application/Product/Pi-0.2-High` | FINISHED 2026-11-28, reference only (repo, Pis, data stay) | Software (pi4 iCloud tunnel) | — | github `raspberry-pi-fun` | — | — |
+| `/Application/Product/spec` | Product Engineer | CTO | An issue | GitHub | An issue with constraints | Do research on Temporal |
+| `/Application/Product/ship` | Product Engineer | None | A ship call | GitHub | A ship or no-ship decision | Let the scope creep silently |
+| `/Application/Product/Pi-0.2-High` | Finished on 2026-11-28, kept for reference only. The repository, the Pis and the data stay. | Software Engineer, for the pi4 iCloud tunnel | None | GitHub `raspberry-pi-fun` | None | None |
 
-### `/Application/Software`
-| Path | Owner | Coordinator | Cadence / trigger | Connectors / tools | Proof | Do not |
+## Application: Software
+
+| Path | Owner | Coordinator | Cadence or trigger | Tools | Proof | Must not |
 |---|---|---|---|---|---|---|
-| `/Application/Software/cloud-PR` | Software | Product | implement_ready | CloudAgent + github | PR red→green | merge |
-| `/Application/Software/Pi-mesh` | Software | CTO (blockers; Gate) | uptime maintenance only (Akash 2026-12-01; berrymind-uptime.sh 5-min no-LLM loop + webhook alert; on-Pi watchdog; rpi-connect fallback) | Tailscale/SSH/Pi Connect | deploy status; Pi PR squash-merge only per Akash 2026-10-11 sentence (CONTINUITY) | CoS as worker |
-| `/Application/Software/kalshi-mcp` | Software | CFO (accept) / Integration (package) | CFO PASS or green CI | CloudAgent env `<ID>` + `user-kalshi-readonly` | squash-merge main + host soft-prove | place orders; SAFE_MODE=1 on trading host; Marketplace |
+| `/Application/Software/cloud-PR` | Software Engineer | Product Engineer | When a task is ready to implement | Cloud agent and GitHub | A pull request that goes from red to green | Merge |
+| `/Application/Software/Pi-mesh` | Software Engineer | CTO, for blockers and the gate | Uptime maintenance only, as decided by the owner on 2026-12-01: the `berrymind-uptime.sh` loop every 5 minutes without an LLM, a webhook alert, an on-Pi watchdog and a Raspberry Pi Connect fallback | Tailscale, SSH and Pi Connect | Deploy status. A Pi pull request is squash-merged only under the owner's gate sentence of 2026-10-11. | Use the Chief of Staff as the worker |
+| `/Application/Software/kalshi-mcp` | Software Engineer | The finance seat accepts, and the Integration Engineer packages | When the finance seat passes it or CI is green | Cloud agent with its environment, and `user-kalshi-readonly` | A squash-merge to main and a soft prove on the host | Place orders, set SAFE_MODE=1 on the trading host, or publish to the Marketplace |
 
-### `/Application/Integration`
-| Path | Owner | Coordinator | Cadence / trigger | Connectors / tools | Proof | Do not |
+## Application: Integration
+
+| Path | Owner | Coordinator | Cadence or trigger | Tools | Proof | Must not |
 |---|---|---|---|---|---|---|
-| `/Application/Integration/API-plugin` | Integration | CoS | named API | MCP scaffold | local prove | publish without Akash |
+| `/Application/Integration/API-plugin` | Integration Engineer | Chief of Staff | A named API | An MCP scaffold | A local prove | Publish without the owner |
 
-### `/Application/Research`
-| Path | Owner | Coordinator | Cadence / trigger | Connectors / tools | Proof | Do not |
+## Application: Research
+
+| Path | Owner | Coordinator | Cadence or trigger | Tools | Proof | Must not |
 |---|---|---|---|---|---|---|
-| `/Application/Research/papers` | retired 2026-11-10 (Akash: "Retire Research's papers lane entirely") | — | — | — | — | — |
-| `/Application/Research/harness-iface` | Research | CoS (encode) | Fri optimize + on ask | web/lit + Shared SoTs | handoff `research-harness-iface-*.md` | rewrite workflows/ yourself |
-| `/Application/Research/ideas-radar` | Research | CoS | on ask (no standing daily — Akash deleted `daily-problem-ideas` 2026-10-02) | [problem-ideas-radar-2](sand-workflow:problem-ideas-radar-2) + Ideas sheet `<ID>…` | sheet rows + chat titles/Why | Advisor rebirth; mine Akash stack; clone YC/a16z; recreate daily routine |
-| `/Application/Research/MiniShop` | — | — | **DEPRECATED 2026-09-28** | historical `minishop-progress.DEPRECATED.md` | — | revive without Akash; MiniShop cadence |
+| `/Application/Research/papers` | Retired on 2026-11-10, when the owner said to retire the papers lane entirely | None | None | None | None | None |
+| `/Application/Research/harness-iface` | Research Engineer | Chief of Staff, who encodes | The Friday optimization and on request | Web and literature, plus the shared sources of truth | The handoff `research-harness-iface-*.md` | Rewrite `workflows/` itself |
+| `/Application/Research/ideas-radar` | Research Engineer | Chief of Staff | On request. There is no standing daily run, because the owner deleted `daily-problem-ideas` on 2026-10-02. | The `problem-ideas-radar-2` skill and the ideas sheet | Sheet rows, and chat titles with the reason for each idea | Revive the Advisor role, mine the owner's stack, clone well-known startups, or recreate the daily routine |
+| `/Application/Research/MiniShop` | None | None | Deprecated on 2026-09-28 | The historical file `minishop-progress.DEPRECATED.md` | None | Revive it without the owner, or run a MiniShop cadence |
 
-### `/Fleet/Task-Controller`  — seat = CTO (Task Controller is the same seat; one name: CTO)
-| Path | Owner | Coordinator | Cadence / trigger | Connectors / tools | Proof | Do not |
+## Fleet: new bots
+
+The CTO holds this seat under its current name. The earlier Task Controller name is the same seat.
+
+| Path | Owner | Coordinator | Cadence or trigger | Tools | Proof | Must not |
 |---|---|---|---|---|---|---|
-| `/Fleet/Task-Controller/new-bot` | CTO | CoS (harness) | Akash yes | CreateAgent | profile + harness | invent seat |
+| `/Fleet/Task-Controller/new-bot` | CTO | Chief of Staff, for the harness | The owner's yes | CreateAgent | A profile and a harness | Invent a seat |
 
-### `/Ops/Storage`
-| Path | Owner | Coordinator | Cadence / trigger | Connectors / tools | Proof | Do not |
+## Operations: Storage
+
+| Path | Owner | Coordinator | Cadence or trigger | Tools | Proof | Must not |
 |---|---|---|---|---|---|---|
-| `/Ops/Storage/disk` | Storage Engineer (executes approved archive/delete) | CTO (checks, healthcheck M5) | Mon KEEP-PRESSURE; approved items only | `box-disk-health.sh`; `df` | `box-disk-health-*` | delete without owner/Akash approval; edit `workflows/` |
+| `/Ops/Storage/disk` | Storage Engineer, who executes approved archives and deletions | CTO, who checks in healthcheck module M5 | The Monday keep-pressure run, for approved items only | `box-disk-health.sh` and `df` | `box-disk-health-*` | Delete without approval from the owner, or edit `workflows/` |
 
----
+## Rooms
 
-## Room folders (coordination)
-| Room | id | Holds paths |
-|---|---|---|
-| All Hands | `<ID>` (old numeric `<ID>`) | all path families; only group chat (Akash 2026-12-01) |
+| Room | Holds |
+|---|---|
+| All Hands | All path families. It is the only group chat, as decided by the owner on 2026-12-01. |
 
-Removed 2026-12-01: Executive Team `<ID>`, Finance Team `<ID>`, Operations Team `<ID>`, Application Team `<ID>`.
+## Naming
 
+As of 2026-10-11, each seat has one name. The CTO seat was formerly called the Task Controller, and its `agent_master` node was folded into `cto`. The Chief of Staff is the Chief Executive Officer seat (`chief-of-staff-harness`), and it is the one seat that encodes the harnesses, the tree and the graph.
 
-**Roster note 2026-09-29:** App = Software/Research/Product/Integration; Exec = CEO/CTO/CFO/Secretary; Ops = Triage/Storage; Social = Social Lead/Profile. Sidebar is membership SoT.
+When stuck, route to All Hands first, and then to the Chief of Staff and the owner, as the shared harness describes.
 
-**Naming 2026-10-11:** one seat, one name: **Secretary** = Executive Secretary ("Exec Secretary"); **CTO** = Task Controller (old name; `agent_master` node folded into `cto`); **CoS** = the Chief Executive Officer seat (`chief-of-staff-harness`), the one seat that encodes harnesses, tree and graph.
+## Adding a responsibility
 
-Stuck→route: All Hands first → CoS/Akash (Shared).
-
----
-
-## How to add a responsibility
-1. Pick **one** path under an existing folder (or propose new folder to CoS).
-2. Fill Owner · Coordinator · Cadence · Connectors · Proof · Do not.
-3. Patch `routing-graph.json` `owns` / `responsibilities` + this file same day.
-4. Role harness **Connectors — Specific** row if plugin-bound.
-5. Validate once; Fri train night closes if friction formed it.
+1. Pick one path under an existing folder, or propose a new folder to the Chief of Staff.
+2. Fill in the owner, coordinator, cadence, tools, proof and must-not columns.
+3. Patch the `owns` and `responsibilities` fields of `routing-graph.json` and this file on the same day.
+4. Add a row to the connector-specific section of the role harness if the duty is bound to a plugin.
+5. Validate once. The Friday training night closes the loop if friction led to the change.
 
 ## Miss classes
+
 | Miss | Fix |
 |---|---|
-| Two owners on one leaf | Split path or name Handoff |
-| Kalshi MCP repo drift | Path is `/Application/Software/kalshi-mcp` → Software auto-merge + host; CFO trades; Integration packages |
-| Pi chat to CTO worker | `/Application/Software/Pi-mesh` → Software; CTO blockers only |
-| Research on Temporal | `/Application/Research/*` never Product board |
-| Triage absorbs specialist work / invents leaf | Path `/Ops/Triage/ticket-pass` → package handoff + Owner ping only; missing leaf → CoS encode |
-| Healthcheck by a non-CTO seat / routine-efficacy under Task Controller | Path `/Executive/healthchecks` → CTO only (modules M1-M8); CoS encodes; findings go to the owning seat as one card |
-| Pi PR merged without gate | `/Application/Software/Pi-mesh` → squash-merge only with CI green + trust card `Gate: pass` (CTO) + deploy-proof (Akash 2026-10-11, CONTINUITY); every other repo merge-parked except kalshi-mcp |
-| Storage leaf missing / Storage deciding | Path `/Ops/Storage/disk` → Storage executes approved items; CTO checks (M5); deletes need owner + Akash |
+| Two owners on one leaf | Split the path, or name a handoff. |
+| The Kalshi MCP repository drifts | The path is `/Application/Software/kalshi-mcp`. The Software Engineer merges and refreshes the host, the finance seat handles trades, and the Integration Engineer packages. |
+| A Pi chat goes to the CTO as if it were the worker | The path is `/Application/Software/Pi-mesh`. It belongs to the Software Engineer, and the CTO handles blockers only. |
+| Research on Temporal | `/Application/Research/*` never goes onto the Product board. |
+| Triage absorbs specialist work or invents a leaf | The path is `/Ops/Triage/ticket-pass`. Package a handoff and ping the owner only. If a leaf is missing, the Chief of Staff encodes it. |
+| A healthcheck run by a seat other than the CTO, or routine efficacy placed under the Task Controller | The path `/Executive/healthchecks` belongs to the CTO only (modules M1 to M8). The Chief of Staff encodes, and findings go to the owning seat as one card. |
+| A Pi pull request merged without the gate | The path is `/Application/Software/Pi-mesh`. Squash-merge only with green CI, a trust card with `Gate: pass` from the CTO, and deploy proof (owner's decision of 2026-10-11). Every other repository stays merge-parked except kalshi-mcp. |
+| The Storage leaf missing, or Storage deciding | The path is `/Ops/Storage/disk`. The Storage Engineer executes approved items, the CTO checks in module M5, and deleting needs the owner's approval. |

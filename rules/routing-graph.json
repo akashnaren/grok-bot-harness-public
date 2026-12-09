@@ -24,26 +24,6 @@
       ]
     },
     {
-      "id": "secretary",
-      "kind": "seat",
-      "owns": [],
-      "name": "Executive Secretary",
-      "responsibilities": []
-    },
-    {
-      "id": "profile",
-      "kind": "seat",
-      "owns": [],
-      "name": "Profile Engineer",
-      "responsibilities": []
-    },
-    {
-      "id": "cfo",
-      "kind": "seat",
-      "owns": [],
-      "responsibilities": []
-    },
-    {
       "id": "product",
       "kind": "seat",
       "owns": [
@@ -81,37 +61,7 @@
         "/Application/Software/Pi-mesh (OpenPi finished 2026-11-28; pi4 iCloud tunnel still Software)",
         "/Application/Software/kalshi-mcp"
       ],
-      "note": "Implements via Cursor cloud agent on named repo; red->green proof on PR; squash-merges kalshi-mcp (after CFO PASS); OpenPi FINISHED 2026-11-28 (reference only; repo, Pis, data stay); pi4 iCloud tunnel infra still Software; Temporal and every other repo merge-parked"
-    },
-    {
-      "id": "grokbot_inbox",
-      "kind": "source",
-      "owns": [],
-      "responsibilities": []
-    },
-    {
-      "id": "gmail",
-      "kind": "source",
-      "owns": [],
-      "responsibilities": []
-    },
-    {
-      "id": "drive",
-      "kind": "source",
-      "owns": [],
-      "responsibilities": []
-    },
-    {
-      "id": "calendar",
-      "kind": "source",
-      "owns": [],
-      "responsibilities": []
-    },
-    {
-      "id": "mac_mini",
-      "kind": "source",
-      "owns": [],
-      "responsibilities": []
+      "note": "Implements via Cursor cloud agent on named repo; red->green proof on PR; squash-merges kalshi-mcp; OpenPi FINISHED 2026-11-28 (reference only; repo, Pis, data stay); pi4 iCloud tunnel infra still Software; Temporal and every other repo merge-parked"
     },
     {
       "id": "github",
@@ -142,7 +92,7 @@
       "name": "Research Engineer",
       "owns": [
         "open_ai_problems",
-        "<HANDLE>_research_repo",
+        "research_repo",
         "model_research_cloud_env",
         "harness_iface_critique",
         "agent_interface_research",
@@ -189,11 +139,11 @@
       "id": "all_hands",
       "role": "channel",
       "name": "All Hands",
-      "channel_id": "<ID>",
+      "channel_id": "",
       "owns": [
         "cross_seat_chat"
       ],
-      "note": "Only group chat (Akash 2026-12-01). Old numeric id <ID>. Removed: Application Team <ID>, Operations <ID>, Executive Team <ID>, Finance Team <ID>."
+      "note": "Only group chat (Akash 2026-12-01)."
     },
     {
       "id": "triage",
@@ -209,14 +159,7 @@
       "responsibilities": [
         "/Ops/Triage/ticket-pass"
       ],
-      "note": "Ops ticket passer not leaf Owner; intake = Akash issues/updates + out-of-lane handoffs from any seat (Akash 2026-10-17) + GitHub events and weekday/Monday sweeps (Akash 2026-12-01); write handoffs/ + ping Owner; never fix; never take Secretary lanes; CoS encodes missing leaves"
-    },
-    {
-      "id": "social",
-      "kind": "seat",
-      "name": "Social Lead",
-      "owns": [],
-      "responsibilities": []
+      "note": "Ops ticket passer not leaf Owner; intake = Akash issues/updates + out-of-lane handoffs from any seat (Akash 2026-10-17) + GitHub events and weekday/Monday sweeps (Akash 2026-12-01); write handoffs/ + ping Owner; never fix; CoS encodes missing leaves"
     },
     {
       "id": "storage",
@@ -230,40 +173,10 @@
       "responsibilities": [
         "/Ops/Storage/disk"
       ],
-      "note": "executes approved archive/delete only; CTO checks disk read (M5); never edits workflows/; no twin (Shared § Composition 6)"
+      "note": "executes approved archive/delete only; CTO checks disk read (M5); never edits workflows/; no twin (see the shared harness, composition rule 6)"
     }
   ],
   "edges": [
-    {
-      "from": "cos",
-      "to": "secretary",
-      "signal": "<withheld>",
-      "action": "<withheld>"
-    },
-    {
-      "from": "cos",
-      "to": "secretary",
-      "signal": "<withheld>",
-      "action": "<withheld>"
-    },
-    {
-      "from": "cos",
-      "to": "profile",
-      "signal": "<withheld>",
-      "action": "<withheld>"
-    },
-    {
-      "from": "cos",
-      "to": "profile",
-      "signal": "<withheld>",
-      "action": "<withheld>"
-    },
-    {
-      "from": "cos",
-      "to": "cfo",
-      "signal": "<withheld>",
-      "action": "<withheld>"
-    },
     {
       "from": "cos",
       "to": "product",
@@ -281,54 +194,6 @@
       "to": "cto",
       "signal": "create_agent_or_persona",
       "action": "delegate_persona_createagent_cos_keeps_harness"
-    },
-    {
-      "from": "secretary",
-      "to": "drive",
-      "signal": "<withheld>",
-      "action": "<withheld>"
-    },
-    {
-      "from": "secretary",
-      "to": "profile",
-      "signal": "<withheld>",
-      "action": "<withheld>"
-    },
-    {
-      "from": "secretary",
-      "to": "calendar",
-      "signal": "<withheld>",
-      "action": "<withheld>"
-    },
-    {
-      "from": "secretary",
-      "to": "mac_mini",
-      "signal": "<withheld>",
-      "action": "<withheld>"
-    },
-    {
-      "from": "secretary",
-      "to": "grokbot_inbox",
-      "signal": "<withheld>",
-      "action": "<withheld>"
-    },
-    {
-      "from": "profile",
-      "to": "gmail",
-      "signal": "<withheld>",
-      "action": "<withheld>"
-    },
-    {
-      "from": "profile",
-      "to": "drive",
-      "signal": "<withheld>",
-      "action": "<withheld>"
-    },
-    {
-      "from": "cfo",
-      "to": "grokbot_inbox",
-      "signal": "<withheld>",
-      "action": "<withheld>"
     },
     {
       "from": "product",
@@ -353,24 +218,6 @@
       "to": "cos",
       "signal": "harness_needed",
       "action": "cos_patches_harness_or_gates_createagent"
-    },
-    {
-      "from": "secretary",
-      "to": "cos",
-      "signal": "<withheld>",
-      "action": "<withheld>"
-    },
-    {
-      "from": "profile",
-      "to": "cos",
-      "signal": "<withheld>",
-      "action": "<withheld>"
-    },
-    {
-      "from": "cfo",
-      "to": "cos",
-      "signal": "<withheld>",
-      "action": "<withheld>"
     },
     {
       "from": "product",
@@ -401,12 +248,6 @@
       "to": "cos",
       "signal": "handoff_complete",
       "action": "status_via_handoff_or_issue_no_duplicate_watch"
-    },
-    {
-      "from": "secretary",
-      "to": "cos",
-      "signal": "<withheld>",
-      "action": "<withheld>"
     },
     {
       "from": "cos",
@@ -448,7 +289,7 @@
       "from": "research",
       "to": "github",
       "signal": "research_repo_pr",
-      "action": "cloud_agent_on_<HANDLE>_research_only"
+      "action": "cloud_agent_on_research_only"
     },
     {
       "signal": "bambu_mcp_wrap",
@@ -459,7 +300,7 @@
       "signal": "berrymind_maintenance_implement",
       "owner": "software",
       "action": "cloud_agent_on_berrymind",
-      "note": "OpenPi FINISHED 2026-11-28 (reference only); repo is now <HANDLE>/berrymind under Software (maintenance only); Software still owns pi4 iCloud tunnel infra; other seats follow in All Hands; <PROJECT> surfaces retired"
+      "note": "OpenPi FINISHED 2026-11-28 (reference only); repo is now berrymind under Software (maintenance only); Software still owns pi4 iCloud tunnel infra; other seats follow in All Hands"
     },
     {
       "signal": "berrymind_merge_call_or_blocker",
@@ -480,12 +321,6 @@
     },
     {
       "from": "cos",
-      "to": "cfo",
-      "signal": "<withheld>",
-      "action": "<withheld>"
-    },
-    {
-      "from": "cos",
       "to": "research",
       "signal": "harness_iface_review",
       "action": "Research critiques SoTs/harnesses; returns keep|change|drop handoff; CoS encodes"
@@ -495,35 +330,6 @@
       "to": "cos",
       "signal": "harness_iface_proposals_ready",
       "action": "CoS applies High/Med AUTO patches; ASK Low/Safety"
-    },
-    {
-      "from": "cos",
-      "to": "social",
-      "signal": "<withheld>",
-      "action": "<withheld>"
-    },
-    {
-      "from": "social",
-      "to": "secretary",
-      "signal": "<withheld>",
-      "action": "<withheld>"
-    },
-    {
-      "from": "secretary",
-      "to": "social",
-      "signal": "<withheld>",
-      "action": "<withheld>"
-    },
-    {
-      "from": "social",
-      "to": "profile",
-      "signal": "<withheld>",
-      "action": "<withheld>"
-    },
-    {
-      "signal": "<withheld>",
-      "owner": "social",
-      "action": "<withheld>"
     },
     {
       "signal": "event_rsvp_or_ticket_spend",
@@ -560,41 +366,6 @@
       "action": "handoff_file_plus_owner_ping_never_absorb"
     },
     {
-      "from": "cos",
-      "to": "product",
-      "signal": "<withheld>",
-      "action": "<withheld>"
-    },
-    {
-      "from": "product",
-      "to": "integration",
-      "signal": "<withheld>",
-      "action": "<withheld>"
-    },
-    {
-      "from": "product",
-      "to": "software",
-      "signal": "<withheld>",
-      "action": "<withheld>"
-    },
-    {
-      "from": "integration",
-      "to": "software",
-      "signal": "<withheld>",
-      "action": "<withheld>"
-    },
-    {
-      "from": "triage",
-      "to": "product",
-      "signal": "<withheld>",
-      "action": "<withheld>"
-    },
-    {
-      "signal": "<withheld>",
-      "owner": "product",
-      "action": "<withheld>"
-    },
-    {
       "from": "cto",
       "to": "storage",
       "signal": "disk_finding_approved_item",
@@ -613,30 +384,6 @@
       "action": "cos_encodes_workflows_tree_graph_cto_never_edits"
     },
     {
-      "from": "secretary",
-      "to": "secretary",
-      "signal": "<withheld>",
-      "action": "<withheld>"
-    },
-    {
-      "from": "triage",
-      "to": "cfo",
-      "signal": "<withheld>",
-      "action": "<withheld>"
-    },
-    {
-      "from": "triage",
-      "to": "software",
-      "signal": "<withheld>",
-      "action": "<withheld>"
-    },
-    {
-      "from": "triage",
-      "to": "profile",
-      "signal": "<withheld>",
-      "action": "<withheld>"
-    },
-    {
       "from": "triage",
       "to": "cto",
       "signal": "tailscale_device_offline_over_a_day",
@@ -644,7 +391,7 @@
     },
     {
       "from": "triage",
-      "to": "ceo",
+      "to": "cos",
       "signal": "x_mentions_or_fleet_intake",
       "action": "ticket_pass_to_ceo"
     }
@@ -660,7 +407,7 @@
       "id": "out-of-lane-intake",
       "date": "2026-10-17",
       "source": "Akash",
-      "rule": "Any seat given a task outside its own leaf hands it to Triage Engineer <ID> with a context pack; in-lane work stays with the seat; Triage routes, never absorbs."
+      "rule": "Any seat given a task outside its own leaf hands it to Triage Engineer with a context pack; in-lane work stays with the seat; Triage routes, never absorbs."
     }
   ]
 }

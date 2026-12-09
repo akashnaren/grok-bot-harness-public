@@ -1,106 +1,102 @@
-# Fleet architecture index
+# Fleet Architecture Index
 
-Map of the layers of the system, the seats, the channels they use and where each rule document fits.
+Layers, Seats, Channels and Rule Document Map
 
-Machine routing: `routing-graph.json`. **Folder duties:** `responsibility-tree.md`. Human: this file + `routing-graph.md`.
+The machine-readable routing is in `routing-graph.json`. The folder layout of duties is in `responsibility-tree.md`, and the readable description is in `routing-graph.md`.
 
-## Layer stack (every live seat)
-```
-Shared agent harness
-  → House rules
-    → Report memo (when writing to Akash)
-      → ONE role harness
-```
-Specialists do **not** load wiki, pstack skill dump, or sibling roles.
+## Layer stack
 
-## Live seats (nodes)
-| Seat | Role harness | Room | Primary sources |
-|---|---|---|---|
-| Chief of Staff | chief-of-staff-harness | All Hands | routing, harnesses, wiki, trust |
-| Executive Secretary | secretary-harness | All Hands | Grok Bot inbox, Gmail read+draft+calendar |
-| Profile Engineer (ex Profile Engineer) | profile-assistant-harness | All Hands | public profiles, personal site |
-| Product Engineer | product-engineer-harness | All Hands | Temporal issues |
-| Software Engineer | software-engineer-harness | All Hands | cloud agent PRs |
-| Integration Engineer | integration-engineer-harness | All Hands | named API → MCP+skills plugin |
-| Research Advisor | research-advisor-harness | All Hands | open problems as memos, harness-iface, ideas-radar |
-| CTO (ex Task Controller; one seat) | cto-harness + design-a-grok-bot + cto-healthcheck | All Hands | merge gate, ALL healthchecks, new bots |
-| Storage Engineer | storage-engineer-harness | All Hands | disk execute (approved items only) |
+Every live seat loads the same layers in order:
 
-## Retired seats (do not recreate)
+1. The shared agent harness.
+2. The House rules.
+3. The report memo skill, when the seat writes to the owner.
+4. Exactly one role harness.
 
-## Study-only harnesses (no live seat)
-Study-only and retired harness files exist for a few seats; do not route there and do not recreate without the owner's yes.
+Specialists do not load the wiki, a dump of pstack skills, or the harnesses of other roles.
 
-## Channels (updated 2026-12-01)
-| Channel | id | Members |
+## Seats
+
+All seats meet in the All Hands room.
+
+| Seat | Role harness | Primary sources |
 |---|---|---|
-| All Hands | `<ID>` (old numeric `<ID>`) | all seats; only group chat |
+| Chief of Staff | `chief-of-staff-harness` | Routing, harnesses, the wiki and trust |
+| Product Engineer | `product-engineer-harness` | Temporal issues |
+| Software Engineer | `software-engineer-harness` | Cloud agent pull requests |
+| Integration Engineer | `integration-engineer-harness` | A named API wrapped as an MCP and skills plugin |
+| Research Engineer | `research-advisor-harness` | Open problems as memos, the harness interface and the ideas radar |
+| CTO | `cto-harness`, `design-a-grok-bot` and `cto-healthcheck` | The merge gate, all healthchecks and new bots |
+| Storage Engineer | `storage-engineer-harness` | Disk cleanup, for approved items only |
+| Triage Engineer | `triage-ticket-pass` | Routing issues and updates |
 
-Removed 2026-12-01: Executive Team, Application Engineering Team, Operations Team, Finance Team. Anything one bot says to all bots goes in All Hands.
+Harness files without a live seat are for study only. Do not route work to them, and do not recreate a seat without the owner's approval.
 
+## Channels
 
-## Trust doc map
-| Doc | Purpose |
+As of 2026-12-01, All Hands is the only group chat and includes every seat. Anything one bot says to all bots goes there. The 6-seat cap and the subgroup rooms (Executive, Application Engineering, Operations and Finance) are retired.
+
+## Trust documents
+
+| Document | Purpose |
 |---|---|
-| responsibility-tree.md | folder layout of every duty (owner/coordinator/proof) |
-| routing-graph.json | programmatic triage edges + `responsibilities[]` |
-| validation-pipeline.md | E2E gates + Andon |
-| feedback-pipeline.md | correction → encode → validate |
-| scripts/ | computer-use → script warehouse |
-| harness-bar.md | standard role harness shape |
-| skill-maintain.md | CoS maintain pass |
-| usage-balance.md | cheapest surface ladder |
-| security-validation.md | untrusted data |
-| pstack-gap.md / pstack-reconcile-*.md | APPLY vs SKIP study (pstack-gap SUPERSEDED-BY `pstack-wiring.md`) |
-| evals/playbook.md | blind checks |
-| pstack-wiring.md | pstack by name, role mapping, trust card, merge gate, precedence (SoT) |
-| INDEX.md | owner/purpose/last-verified for every trust doc |
+| `responsibility-tree.md` | The folder layout of every duty, with its owner, coordinator and proof. |
+| `routing-graph.json` | The triage edges in a form that programs can read, with each seat's responsibilities. |
+| `validation-pipeline.md` | The end-to-end gates and the Andon stop. |
+| `feedback-pipeline.md` | How a correction is encoded and then validated. |
+| `scripts/` | A warehouse of scripts that replace computer-use steps. |
+| `harness-bar.md` | The standard shape of a role harness. |
+| `skill-maintain.md` | The Chief of Staff's maintenance pass. |
+| `usage-balance.md` | The ladder of the cheapest surface. |
+| `security-validation.md` | Handling of untrusted data. |
+| `evals/playbook.md` | Blind checks. |
+| `pstack-wiring.md` | The source of truth for how pstack is used by name, the role mapping, the trust card, the merge gate and precedence. |
+| `INDEX.md` | The owner, purpose and last-verified date of every trust document. |
 
-## How to template a new ability
-1. Draw node (seat or source) + edge (signal → owner) in routing-graph.
-2. Pick encode rung: skill patch → routine → new bot.
-3. Name proof + alternate plan.
-4. Validate once (blind if behavior change).
-5. Akash sees result after validation only.
+## Adding a new ability
 
-## Mermaid (overview)
-```mermaid
-flowchart TD
-  Akash --> CoS
-  CoS -->|classify| Graph[routing-graph]
-  Graph --> Secretary
-  Graph --> Travel
-  Graph --> Job
-  Graph --> Profile
-  Graph --> CFO
-  Graph --> Product
-  Graph --> SWE[Software Engineer]
-  Graph --> Research
-  Graph --> Startup
-  Graph --> TC[Task Controller]
-  Feedback[feedback-pipeline] --> Wiki
-  Wiki --> SkillPatch[Shared/House/role]
-  SkillPatch --> Blind[blind validate]
-  Blind --> Akash
-  TC --> Routines
-  CoS --> Harnesses
-```
+1. Draw a node (a seat or a source) and an edge (a signal to an owner) in the routing graph.
+2. Pick the encode rung: a skill patch, then a routine, then a new bot.
+3. Name the proof and an alternate plan.
+4. Validate once, and blind if the behavior changes.
+5. The owner sees the result only after validation.
+
+## How work flows
+
+The owner talks to the Chief of Staff, who classifies each request with the routing graph and sends it to the owning seat. Feedback flows into the wiki, the wiki produces patches to the shared, House or role harnesses, and a blind validation checks each patch before the owner sees it. The CTO's healthchecks review routines, and the Chief of Staff maintains the harnesses.
 
 ## All Hands
-Only group chat (Akash 2026-12-01). Anything one bot says to all bots goes here. Id `<ID>` (old numeric `<ID>`). The 6-seat cap and subgroup rooms are retired.
 
-## Box disk health (2026-09-16)
-Script `/workspace/state/scripts/box-disk-health.sh` + Monday CoS routine. Thresholds 70/80/90. Safe cleans only.
+All Hands is the only group chat. Anything one bot says to all bots goes there. The 6-seat cap and the subgroup rooms are retired.
 
-## Google MCP (2026-09-22)
-Docs / Sheets / Slides MCP live (`user-Google-docs`, `user-Google-sheets`, `user-Google-slides` + `--secondary`). Prefer MCP over computer-use/CDP for content. Drive still for file ops. Tracker cells → Sheets **default** (secondary 403). Inventory: `google-mcp-map-2026-09-22.md`.
+## Box disk health
 
-## Raspberry Pi Engineering (2026-09-28 role lock)
-Repo `<HANDLE>/raspberry-pi-fun` — mesh / `pi-pair/` only; <PROJECT> retired. Day-to-day: Product board/specs; Software mesh/Tailscale/SSH/deploy; status in All Hands. CTO = plan / Akash tech status / merge / deploy / blockers only — not Pi POC worker. CoS cadence: Mon/Wed App Pi sync kick (deleted 2026-10-14). CTO tech-status Mon/Wed/Fri — ASK restore vs retire (automation absent 2026-09-28). Env `<ID>`. Fishbowl/FishBowl = history aliases only.
+Added 2026-09-16. The script `/workspace/state/scripts/box-disk-health.sh` runs with the Chief of Staff's Monday routine. The thresholds are 70%, 80% and 90%, and only safe cleanups run.
 
+## Google MCP
 
-## Update 2026-10-11 (Akash-approved rollout)
-CTO tech-status is **Friday 09:13 PT only** (module M1 of `/Executive/healthchecks`); the "Mon/Wed/Fri — ASK restore vs retire" note above is superseded. Pi PR squash-merge is allowed only under the gated sentence in CONTINUITY 2026-10-11 (kalshi-mcp exception unchanged). Harness shape: core ≤100 + `/workspace/state/<bot>/projects/` sub-harnesses + `/workspace/state/<bot>/INDEX.md` (growth rule in Shared).
+Added 2026-09-22. The Docs, Sheets and Slides MCP servers are live (`user-Google-docs`, `user-Google-sheets` and `user-Google-slides`, plus the `--secondary` variants). Prefer MCP over computer use or the Chrome DevTools Protocol for content. Drive is still used for file operations. Tracker cells go to Sheets by default, because the secondary account returns a 403. The inventory is in `google-mcp-map-2026-09-22.md`.
 
-## CEO operating model (2026-09-22)
-Head of fleet. Leadership via All Hands + Fri reports. Specialist project chat in All Hands. CEO routines = cadence + dispatch; not implement.
+## Raspberry Pi engineering
+
+This role lock was set on 2026-09-28. The raspberry-pi-fun repository covers the mesh network and `pi-pair/` only, and the earlier project surfaces are retired.
+
+- Product runs the board and the specs.
+- Software owns the mesh network, Tailscale, SSH and deployment.
+- Status goes to All Hands.
+- The CTO handles planning, the owner's tech status, merging, deploying and blockers only. The CTO is not the Pi worker.
+- The Chief of Staff's Monday and Wednesday Pi sync was deleted on 2026-10-14.
+- The CTO's Monday, Wednesday and Friday tech-status routine awaited a decision to restore or retire it. The decision is below.
+- Fishbowl is a historical alias only.
+
+## Update of 2026-10-11
+
+The owner approved this rollout.
+
+- CTO tech status runs on Fridays at 9:13 am Pacific only, as module M1 of `/Executive/healthchecks`. This supersedes the earlier question about restoring it on Mondays, Wednesdays and Fridays.
+- A Pi pull request may be squash-merged only under the gated sentence in the continuity record of 2026-10-11. The kalshi-mcp exception is unchanged.
+- The harness shape is a core of at most 100 lines, sub-harnesses under `/workspace/state/<bot>/projects/`, and an index at `/workspace/state/<bot>/INDEX.md`. The growth rule is in the shared harness.
+
+## CEO operating model
+
+Set on 2026-09-22. The CEO is the head of the fleet. It leads through All Hands and the Friday reports, and project chats for specialists happen in All Hands. The CEO's routines handle cadence and dispatch, and do not implement.

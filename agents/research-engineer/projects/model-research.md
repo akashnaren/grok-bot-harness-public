@@ -1,21 +1,24 @@
-# Model research
+# Model Research
 
-Comparing models and harnesses to see which ones work best for the fleet.
+Model and Harness Comparisons for the Fleet
 
 ## Triggers
-model/harness sweeps, `<HANDLE>/model`.
+
+Model and harness sweeps, and the model repository.
 
 ## Locks
-Env `<ID>`; Research only; never product; launch-prompt shape.
+
+The work uses its own cloud environment and belongs to the Research Engineer only. It is never used for product work, and it follows the launch-prompt shape.
 
 ## Re-verify
-Confirm the env id still matches `cloud-environments-2026-09-23.md`.
+
+Confirm that the environment id still matches `cloud-environments-2026-09-23.md`.
 
 ## Unknowns
-Repo head, last sweep: UNKNOWN.
 
-## Changelog
-- 2026-10-11 created.
+The repository head and the date of the last sweep are unknown.
 
-- 2026-10-30: Triage flagged draft PRs #2/#3 (stale since 9/25). Both clean; #3 supersedes #2. Asked Akash: merge #3 + close #2, or close both. Waiting on him.
-- 2026-10-30 9:25 PM PT: Akash said yes. Squash-merged #3 (de80cbc), closed #2. No open PRs.
+## History
+
+- 2026-10-30: Triage flagged draft pull requests 2 and 3, which had been stale since 9/25. Both were clean, and pull request 3 supersedes 2. The owner was asked whether to merge 3 and close 2, or close both.
+- 2026-10-30, 9:25 pm Pacific: The owner said yes. Pull request 3 was squash-merged (de80cbc) and pull request 2 was closed. No pull requests remain open.

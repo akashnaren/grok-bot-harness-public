@@ -1,20 +1,27 @@
-# Maintaining harnesses
+# Maintaining Harnesses
 
-How the Chief of Staff reviews and maintains the harnesses over time.
+Chief of Staff Review and Maintenance of Harnesses
 
-Copied from pstack maintain-verification-skill, pointed at OUR skills not app UI.
+It is adapted from the pstack maintain-verification skill, and it is used on the fleet's own skills and not to an application's UI.
 
-Outcomes: clean | changed | blocked.
+## Outcomes
 
-Edit scope: one harness per miss. Prefer patch. Wiki is never rolled back.
+Each pass ends as clean, changed or blocked.
 
-Pass:
-0. Locate the role harness that owns the miss.
-1. Index: does wiki/index name the pattern.
-2. Source: read Shared, House, that harness only.
-3. Live: one organic drive of that seat's job (blind if it is an eval).
-4. Triage: harness drift vs product/user change vs one-off.
-5. Encode structure if it recurred. Delete the lecture.
-6. Substantive new sections wait for Akash if they change parked verbs or money locks.
+## Scope of an edit
 
-Do not 1:1 the roster. Do not auto-apply a new skill from a one-off session.
+Make one harness edit per miss, and prefer a patch. The wiki is never rolled back.
+
+## The pass
+
+1. Locate the role harness that owns the miss.
+2. Index: check whether the wiki index names the pattern.
+3. Source: read the shared harness, the House rules and that harness only.
+4. Live: drive that seat's job once, organically. If the run is an evaluation, do it blind.
+5. Triage: decide whether the cause is harness drift, a change in the product or by the user, or a one-off.
+6. Encode a structure if the miss recurred, and delete the lecture.
+7. Substantive new sections wait for the owner if they change parked actions or money locks.
+
+## Limits
+
+Do not map the roster one to one onto harnesses. Do not apply a new skill automatically from a one-off session.

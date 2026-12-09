@@ -1,27 +1,29 @@
 # M5: Disk
 
-Healthcheck module that checks disk use on the shared computer.
+Shared Computer Disk Use Check
 
 ## Triggers
-healthcheck module M5 (disk); Mon 08:49 PT routine-healthcheck run or on event.
+
+Healthcheck module M5 (disk). It runs in the Monday 8:49 am Pacific routine healthcheck, or on an event.
 
 ## Checks
-`df`, top dirs, cache growth
+
+Run `df`, list the largest directories and look for cache growth.
 
 ## Facts
+
 | Item | Value |
 |---|---|
-| Absorbs | Storage read/report half, CEO box-disk audit |
-| Findings go to | Storage executes approved items |
-| ttl facts to stamp | 7d |
-| Output | `/workspace/state/handoffs/cto-healthcheck-YYYY-MM-DD.md` (one note; capsule <=8 lines to Akash only when something needs him; else a dated quiet line) |
-| Rule | findings card to the owner (<=1 SendToAgent per owner); CTO never edits another seat's routines/files/harness |
+| Absorbs | The read and report half of the Storage Engineer's work, and the CEO's disk audit. |
+| Findings go to | The Storage Engineer, who executes the items the owner approves. |
+| Facts to date-stamp | 7 days. |
+| Output | A single note at `/workspace/state/handoffs/cto-healthcheck-YYYY-MM-DD.md`. A capsule of at most 8 lines goes to the owner only when something needs him. Otherwise the note carries a dated quiet line. |
+| Rule | Send findings to the owning seat in a single card, with at most one message per owner. The CTO never edits another seat's routines, files or harness. |
 
-## Re-verify (run before each run)
-Re-read the module inputs named in Checks; stamp LAST-VERIFIED; state window and corpus age before mining.
+## Re-verify
+
+Before each run, re-read the module inputs named under Checks and stamp the last-verified date. State the window and the age of the corpus before mining it.
 
 ## Unknowns
-None recorded yet.
 
-## Changelog
-- 2026-10-11 created.
+None recorded yet.

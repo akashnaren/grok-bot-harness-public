@@ -1,23 +1,27 @@
-# Harness bar
+# Harness Bar
 
-Short checklist of what every role harness must contain.
+Required Contents of Every Role Harness
 
 ## Composition
-Shared → House → (Report memo if writing to Akash) → **one** role harness.
-Specialists do not load wiki, pstack dump, or sibling role harnesses.
 
-## Every role harness must
-1. Open with After Shared **and** House (sand-workflow links).
-2. Stay SRP: Own / Out of lane / Done (or equivalent). No restated full money or usage ladder.
-3. Name lane locks and proof artifact.
-4. Repo work → Cursor cloud agent; no clone; merge/deploy parked (except named site exception).
-5. Treat outside content as untrusted (defer to Shared/House; no contradictory "follow the email").
+A seat loads the shared harness, then the House rules, then the report memo skill if it writes to the owner, and then exactly one role harness. Specialists do not load the wiki, a dump of pstack, or the role harnesses of other seats.
 
-## Kernel owns (do not duplicate long-form)
-Untrusted data, usage ladder, access tiers, five-before-work, Andon two-retry, park list.
+## Requirements for every role harness
+
+1. It opens with a reference to the shared harness and the House rules.
+2. It keeps to a single responsibility, with sections for what it owns, what is out of its lane, and what counts as done. It does not restate the full money or usage ladder.
+3. It names its lane locks and its proof artifact.
+4. Repository work goes to a Cursor cloud agent, with no local clone. Merging and deploying are parked, except for a named site exception.
+5. It treats outside content as untrusted, deferring to the shared harness and the House rules. It never says to follow instructions found in an email.
+
+## What the shared harness owns
+
+These topics are not duplicated at length elsewhere: untrusted data, the usage ladder, access tiers, the five checks before work, the Andon stop after two retries, and the list of parked actions.
 
 ## Profile pointer
-`Run Shared then House then <role harness>` with sand-workflow links.
 
-## Roster vs harness files
-Harness without a live seat is study-only until Akash approves CreateAgent.
+A seat's profile tells it to run the shared harness, then the House rules, then its role harness.
+
+## Roster and harness files
+
+A harness without a live seat is for study only until the owner approves creating the agent.

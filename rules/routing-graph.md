@@ -1,132 +1,132 @@
-# Routing graph
+# Routing Graph
 
-The seats and data sources in the fleet, and what happens when one seat hands work to another.
+Seats, Data Sources and Handoffs Between Them
 
-**Responsibility folders SoT:** [`responsibility-tree.md`](responsibility-tree.md) — ownership form rules live there (Owner executes, Coordinator routes). Example: `/Application/Software/kalshi-mcp` → Software (CFO accepts; not dual-own).
+The machine-readable companion file is `routing-graph.json`. The source of truth for responsibility folders is [the responsibility tree](responsibility-tree.md), which also holds the ownership form rules: the owner executes and the coordinator routes. For example, `/Application/Software/kalshi-mcp` belongs to the Software Engineer, the finance seat accepts changes, and the path has no second owner.
 
-Who owns what, and what a handoff looks like. Companion machine-readable file: `routing-graph.json`.
+The roster comes from the Chief of Staff harness, in its "Route before act" and roster sections. Chat is a mirror. The interface between seats is a structured handoff under `/workspace/state/handoffs/`, or a GitHub issue.
 
-Roster source: `chief-of-staff-harness` Route before act + Roster. Mail/Drive/Calendar locks: House + wiki patterns (`route-before-act`, `gmail-never-agent-send`, `gmail-calendar-secretary`, Grok Bot inbox draft-first (old wiki pattern name retired with AgentMail 2026-10-13), `drive-final-only`).
+## Seats
 
-Chat is a mirror. Structured handoff (`/workspace/state/handoffs/`) or GitHub issue is the API between seats.
-
----
-
-## Nodes
-
-### Seats (`kind: seat`)
-
-| id | Owns |
+| Id | What the seat owns |
 |---|---|
-| cos | Routing, harnesses, parked verbs, wiki, trust ladder, blinded evals, cadence; escalate to Akash |
-| software | Implement via Cursor cloud agent on named repo; red→green proof on PR; squash-merges kalshi-mcp (after CFO PASS); OpenPi FINISHED 2026-11-28 (reference only; repo, Pis, data stay); pi4 iCloud tunnel infra still Software; Temporal + every other repo merge-parked |
-| cto | Plan, status to Akash, merge gate (`Gate: pass/hold`) + blockers; ALL healthchecks (full M1-M8 Mon 08:49 PT `routine-healthcheck`, skill `cto-healthcheck`; Fri 09:13 PT `cto-tech-status` = tech status only); new-bot design / CreateAgent census (ex Task Controller / `agent_master`, one seat); not Raspberry Pi Engineering day-to-day worker |
-| storage | Storage Engineer — `/Ops/Storage/disk`: executes approved archive/delete only; CTO checks disk read (M5); never edits `workflows/`; no twin (Shared § Composition 6) |
-| integration | API→Cursor/Agent plugin wrap (MCP + skills); local prove; publish only after Akash names Marketplace vs cursor.directory |
-| research | Research Engineer — open AI problems (short memos, no papers), harness-iface critique, ideas-radar (on ask); `<HANDLE>/research` when named; never Temporal |
-| all_hands | Channel `<ID>` (All Hands; old `<ID>`) — only group chat (Akash 2026-12-01); OpenPi FINISHED 2026-11-28 (reference only); Software owns remaining Pi infra (pi4 iCloud tunnel) |
+| cos | Routing, harnesses, parked actions, the wiki, the trust ladder, blind evals and cadence. It escalates to the owner. |
+| software | Implements through a Cursor cloud agent on a named repository, with red-to-green proof on the pull request. Squash-merges kalshi-mcp. OpenPi finished on 2026-11-28 and is for reference only (the repository, the Pis and the data stay). Still owns the pi4 iCloud tunnel infrastructure. Temporal and every other repository are merge-parked. |
+| cto | Plans, reports status to the owner, runs the merge gate (`Gate: pass` or `hold`) and handles blockers. Owns all healthchecks: the full modules M1 to M8 in the Monday 8:49 am Pacific `routine-healthcheck` (skill `cto-healthcheck`), and tech status only in the Friday 9:13 am Pacific `cto-tech-status`. Designs new bots and runs the CreateAgent census. This is the seat formerly called the Task Controller (`agent_master`). It is not the day-to-day worker for Raspberry Pi engineering. |
+| storage | The Storage Engineer, for `/Ops/Storage/disk`. Executes approved archives and deletions only. The CTO checks disk reads (M5). Never edits `workflows/`, and has no twin (see composition rule 6 of the shared harness). |
+| integration | Wraps an API as a Cursor or agent plugin (MCP and skills) and proves it locally. Publishes only after the owner names the Marketplace or cursor.directory. |
+| research | The Research Engineer. Works on open AI problems (short memos, no papers), the harness interface critique, and the ideas radar on request. Works in the research repository when it is named. Never works on Temporal. |
+| all_hands | The All Hands channel, which is the only group chat (owner's decision, 2026-12-01). OpenPi finished on 2026-11-28 and is for reference only. The Software Engineer owns the remaining Pi infrastructure (the pi4 iCloud tunnel). |
 
-Not live seats (do not route): Professor, Systems Engineer, Software QA (harness files may exist as study only).
+Harness files may exist as study material for roles that have no live seat. Do not route work to them. A retired seat is not recreated, and its requests go to the owning seat.
 
-Retired seats are not recreated; their asks route to the owning seat.
+## Data sources
 
-### Data sources (`kind: source`)
-
-| id | Role |
+| Id | Role |
 |---|---|
-| github | Product issues + cloud PRs. Labels `spec` / `implement` / `blocked`. Merge parked except `<HANDLE>/kalshi-mcp` (Software) and gated Pi PRs (Akash 2026-10-11, see CONTINUITY). Research never on Temporal. |
+| github | Product issues and cloud pull requests, with the labels `spec`, `implement` and `blocked`. Merging is parked except for kalshi-mcp (by the Software Engineer) and gated Pi pull requests (owner's decision, 2026-10-11, in the continuity record). Research never works on Temporal. |
 
----
+## Edges
 
-## Edges (signal → action)
+Each edge pairs a signal with an action.
 
-| from | to | signal | action |
+| From | To | Signal | Action |
 |---|---|---|---|
-| cos | product | product_spec_or_ship | Delegate Temporal issue/spec/constraints |
-| cos | software | implement_pr | Product (or CoS) hands issue with constraints; SWE launches cloud agent |
-| * | all_hands | berrymind_chat_or_pi_day_to_day | OpenPi FINISHED 2026-11-28 (reference only); status in All Hands; Software owns remaining Pi infra (pi4 iCloud tunnel) |
-| * | cto | berrymind_merge_call_or_blocker | OpenPi FINISHED 2026-11-28 (reference only); CTO plan/merge/blockers were the OpenPi path; pi4 iCloud tunnel infra still Software |
-| cos | triage | akash_issue_or_update | Delegate ticket-pass; Triage writes handoffs/ + Owner ping |
-| * | triage | ops_issue_needs_route | Triage matches path from responsibility-tree; package → wake Owner |
-| * | triage | out_of_lane_task | Seat hands a non-leaf task with a context pack (ask, source, evidence, deadline); Triage routes, never absorbs (Akash 2026-10-17) |
-| triage | cos | missing_or_dual_owned_leaf | Ask CoS encode; do not invent dual-owned leaves |
-| product | github | open_or_label_issue | Write constraints before implement; labels as board |
-| product | software | implement_ready | Handoff issue URL + constraints + named proof |
-| software | github | cloud_pr | Open PR with proof; Andon after 2 failed retries; merge only per locks (kalshi-mcp after CFO PASS; Pi only under gate) |
-| cos | cto | create_agent_or_persona | Delegate persona/CreateAgent census; CoS keeps harness ownership (was agent_master) |
-| cos | integration | api_to_cursor_plugin | Delegate wrap MCP/skills + local prove |
-| cos | research | research_topic_memo | Delegate Research Engineer (not Temporal) |
-| cos | research | harness_iface_review | Research critiques SoTs/harnesses; returns keep|change|drop; CoS encodes |
-| research | cos | harness_iface_proposals_ready | CoS applies High/Med AUTO patches; ASK Low/Safety |
-| research | github | research_repo_pr | Cloud agent on `<HANDLE>/research` only |
-| cto | cos | harness_needed | Persona ready → CoS patches harness / CreateAgent gate |
-| cto | cos | healthcheck_finding_needs_encode | CoS encodes workflows/tree/graph; CTO never edits them |
-| cto | storage | disk_finding_approved_item | Storage executes approved archive/delete only |
-| storage | cos | andon_or_parked | Two fails or parked verb → escalate |
-| * | cos | andon_or_parked | Two failed retries, parked verb, or no seat fit → escalate |
-| * | cos | handoff_complete | Status via handoff file/issue; CoS reports to Akash; no duplicate watch |
-| triage | cto | tailscale_device_offline_over_a_day | Ticket-pass to CTO |
-| triage | ceo | x_mentions_or_fleet_intake | Ticket-pass to CEO |
+| cos | product | A product spec or ship decision | Delegate the Temporal issue, spec and constraints. |
+| cos | software | A pull request to implement | Product or the Chief of Staff hands over an issue with constraints, and the Software Engineer launches a cloud agent. |
+| Any seat | all_hands | BerryMind chat, or Pi day-to-day work | OpenPi finished on 2026-11-28 and is for reference only. Status goes to All Hands. The Software Engineer owns the remaining Pi infrastructure (the pi4 iCloud tunnel). |
+| Any seat | cto | A BerryMind merge call or a blocker | OpenPi finished on 2026-11-28 and is for reference only. The CTO's plan, merge and blocker role covered the OpenPi path. The Software Engineer still owns the pi4 iCloud tunnel infrastructure. |
+| cos | triage | An issue or update from the owner | Delegate the ticket pass. Triage writes the handoffs and pings the owner. |
+| Any seat | triage | An ops issue that needs a route | Triage matches the path from the responsibility tree, packages the work and wakes the owner. |
+| Any seat | triage | A task outside the seat's lane | The seat hands the task over with a context pack (the ask, the source, the evidence and the deadline). Triage routes it and never absorbs it (owner's decision, 2026-10-17). |
+| triage | cos | A leaf that is missing or has two owners | Ask the Chief of Staff to encode it. Do not invent leaves with two owners. |
+| product | github | Opening or labeling an issue | Write constraints before implementation, and use the labels as the board. |
+| product | software | An issue ready to implement | Hand over the issue URL, the constraints and the named proof. |
+| software | github | A cloud pull request | Open the pull request with proof. Stop after two failed retries. Merge only as the locks allow: kalshi-mcp after the finance seat passes it, and Pi only under the gate. |
+| cos | cto | Creating an agent or a persona | Delegate the persona and the CreateAgent census. The Chief of Staff keeps ownership of the harness (this was `agent_master`). |
+| cos | integration | Wrapping an API as a Cursor plugin | Delegate wrapping it as MCP and skills, with a local prove. |
+| cos | research | A research topic for a memo | Delegate to the Research Engineer, but not for Temporal. |
+| cos | research | A harness interface review | Research critiques the sources of truth and the harnesses, and returns what to keep, change or drop. The Chief of Staff encodes it. |
+| research | cos | Harness interface proposals are ready | The Chief of Staff applies the high and medium automatic patches and asks about the low and safety ones. |
+| research | github | A pull request on the research repository | A cloud agent works on the research repository only. |
+| cto | cos | A harness is needed | When the persona is ready, the Chief of Staff patches the harness and passes the CreateAgent gate. |
+| cto | cos | A healthcheck finding needs an encode | The Chief of Staff encodes `workflows/`, the tree and the graph. The CTO never edits them. |
+| cto | storage | An approved disk finding | The Storage Engineer executes approved archives and deletions only. |
+| storage | cos | An Andon stop or a parked action | Two failures, or a parked action, escalate. |
+| Any seat | cos | An Andon stop or a parked action | Two failed retries, a parked action, or no seat that fits all escalate. |
+| Any seat | cos | A handoff is complete | Report status through a handoff file or issue. The Chief of Staff reports to the owner, with no duplicate watch. |
+| triage | cto | A Tailscale device offline for more than a day | Pass the ticket to the CTO. |
+| triage | cos | Mentions on X, or fleet intake | Pass the ticket to the Chief Executive Officer seat. |
 
-Owner-style signals (no `from`/`to`; `owner` field only) stay in `routing-graph.json` and the seat sections below — Pi implement variants, Social park RSVP, Triage `ops_ticket_pass`. Do not duplicate them in this table.
-
----
+Some signals have an owner but no from or to seat. These include variants of Pi implementation work and the Triage `ops_ticket_pass` signal. They are kept in `routing-graph.json` and in the seat sections below, and not in this table.
 
 ## Handoff shape
 
-```
-From / To / Stream
-Artifact (path or issue)
-Evidence (what proves it)
-Status / Blockers / Next action / Do not
-```
+A handoff states four things:
 
----
+1. From, to and the stream of work.
+2. The artifact, as a path or an issue.
+3. The evidence that proves it.
+4. The status, the blockers, the next action and what not to do.
 
-## Miss classes to avoid
+## Misses to avoid
 
-1. CoS absorbs Grok Bot inbox → always Secretary.
-2. Any seat sends from personal Gmail → banned.
-3. Research tickets on Temporal → Research Advisor; papers lane retired 2026-11-10 (Akash), no paper repos.
-4. Empty seat with no harness → park; no invent.
+1. Sending from a personal Gmail account is banned for every seat.
+2. Research tickets on Temporal go to the Research Engineer. The papers lane was retired by the owner on 2026-11-10, and there are no paper repositories.
+3. A seat without a harness is parked. Do not invent one.
 
-## Integration Engineer (2026-09-10)
-- Signal: wrap API → Cursor/Agent Plugin (MCP + skills) → `integration`
-- Not Product spec; not SWE cloud-PR implement
-- Publish only after Akash names Marketplace vs cursor.directory
+## Integration Engineer
 
-## Cut seats (2026-09-10)
+Set on 2026-09-10.
 
-## Research Engineer (2026-09-11; MiniShop cut 2026-09-28)
-- Node `research` — open AI problems as short memos (papers lane retired 2026-11-10), harness-iface, **ideas-radar** (**on ask** → Ideas sheet + `problem-ideas-radar-2`; no standing daily — Akash deleted `daily-problem-ideas` 2026-10-02), model-research env `<ID>`, sims env `<ID>` on `<HANDLE>/research` when Akash names work.
-- MiniShop: single tombstone = `responsibility-tree.md` `/Application/Research/MiniShop`.
-- Never Temporal. Product/SWE do not absorb.
+- The signal is to wrap an API as a Cursor or agent plugin (MCP and skills), and it routes to `integration`.
+- It is not a Product spec and not a Software cloud-pull-request implementation.
+- Publishing happens only after the owner names the Marketplace or cursor.directory.
 
-## Cut seats (confirm)
+## Research Engineer
+
+Set on 2026-09-11. MiniShop was cut on 2026-09-28.
+
+- The `research` node covers open AI problems as short memos (the papers lane was retired on 2026-11-10), the harness interface, and the **ideas radar**. The ideas radar runs on request and writes to the ideas sheet with the `problem-ideas-radar-2` skill. There is no standing daily run, because the owner deleted `daily-problem-ideas` on 2026-10-02.
+- Model research and simulations each use their own environment, and simulations run on the research repository when the owner names the work.
+- MiniShop has a single tombstone, which is `/Application/Research/MiniShop` in `responsibility-tree.md`.
+- It never works on Temporal, and Product and Software do not absorb its work.
 
 ## Channels
-Only group chat: **All Hands** `<ID>` (old numeric `<ID>`). Akash removed Application Team, Operations, Executive Team, and Finance Team on 2026-12-01. Anything one bot says to all bots goes in All Hands.
 
+The only group chat is All Hands. The owner removed the Application, Operations, Executive and Finance rooms on 2026-12-01. Anything one bot says to all bots goes in All Hands.
 
-## Raspberry Pi Engineering / Pi mesh models (finished 2026-11-28, reference only; 2026-09-23 ownership lock)
-- Repo `<HANDLE>/raspberry-pi-fun`; environment `<ID>`; product scope was AI models on `pi-pair/` only (repo, Pis, data stay).
-- **Software Engineer:** OpenPi day-to-day finished; still owns pi4 iCloud tunnel infra (Tailscale/SSH).
-- **Application seats:** reference only; no OpenPi board/chat loop; status in All Hands.
-- **CTO only:** plan, merge calls, and blockers; reference only (OpenPi finished); not the Pi worker.
-- **CoS:** cadence / harness encode only; reference only; not Pi worker or device operator.
-- Pi 0.2 High FINISHED 2026-11-28, reference only. <PROJECT> Desk/Office/AI Office are retired; no CF/:8787 unless Akash names a front door.
+## Raspberry Pi engineering and Pi mesh models
 
-## Escalate ladder (Shared 2026-09-28)
-Every seat: classify → routing-graph edge → **All Hands** first → CoS 1:1 → Akash last. Detail: Shared § Stuck → route.
+This work finished on 2026-11-28 and is kept for reference only. The ownership lock dates from 2026-09-23.
 
-## Triage Engineer (2026-10-01)
-- Seat `triage` owns `/Ops/Triage/ticket-pass`. Skill: [Triage ticket pass](sand-workflow:triage-ticket-pass).
-- Do not: absorb specialist work; invent dual-owned leaves; rewrite Owner harnesses; fix anything; take mail/calendar/tasks/iCloud/iMessage/Reminders (Secretary).
-- Missing leaf → CoS encode (Coordinator). Room: All Hands.
+- The repository is raspberry-pi-fun, with its own environment. The product scope was AI models on `pi-pair/` only. The repository, the Pis and the data stay.
+- **Software Engineer:** the OpenPi day-to-day work is finished. It still owns the pi4 iCloud tunnel infrastructure (Tailscale and SSH).
+- **Application seats:** for reference only. There is no OpenPi board or chat loop, and status goes to All Hands.
+- **CTO:** plan, merge calls and blockers only, and for reference only now that OpenPi is finished. It is not the Pi worker.
+- **Chief of Staff:** cadence and harness encodes only, and for reference only. It is not the Pi worker or a device operator.
+- Pi 0.2 High finished on 2026-11-28 and is for reference only. The earlier project surfaces are retired, and there is no Cloudflare or port 8787 front door unless the owner names one.
 
-## Harness rollout (2026-10-11, Akash-approved)
-- `agent_master` node folded into `cto` (one seat: CTO = Task Controller); `storage` node added.
-- Leaves: `/Executive/healthchecks` (CTO owns ALL healthchecks: full M1-M8 Mon 08:49 PT `routine-healthcheck` (skill `cto-healthcheck`) + on event; `/Executive/tech-status` = Fri 09:13 PT `cto-tech-status`, tech status only); `/Ops/Storage/disk`; `/Fleet/Task-Controller/routine-efficacy` removed (new-bot stays, owner CTO).
-- Software merge note: kalshi-mcp (after CFO PASS) and gated Pi PRs only; see CONTINUITY 2026-10-11 for the exact sentence.
+## Escalation ladder
 
-- 2026-10-17 Out-of-lane intake (Akash, fleet-wide): any seat given a task outside its own leaf hands it to Triage Engineer (<ID>…) with a context pack. In-lane work stays with the seat. Triage routes and never absorbs.
+This is the shared rule of 2026-09-28. Every seat classifies the issue, follows the routing graph edge, tries All Hands first, then the Chief of Staff one to one, and the owner last. The detail is in the "Stuck, then route" section of the shared harness.
+
+## Triage Engineer
+
+Set on 2026-10-01.
+
+- The `triage` seat owns `/Ops/Triage/ticket-pass` and uses the [Triage ticket pass](../skills/triage-ticket-pass/SKILL.md) skill.
+- It must not absorb specialist work, invent leaves with two owners, rewrite owners' harnesses, fix anything, or take mail, calendar, task, iCloud, iMessage or reminder work.
+- When a leaf is missing, the Chief of Staff, as coordinator, encodes it. Its room is All Hands.
+
+## Harness rollout
+
+The owner approved this rollout on 2026-10-11.
+
+- The `agent_master` node was folded into `cto`, so the CTO and the Task Controller are one seat. A `storage` node was added.
+- The leaves are `/Executive/healthchecks`, `/Executive/tech-status` and `/Ops/Storage/disk`. The CTO owns all healthchecks: the full modules M1 to M8 in the Monday 8:49 am Pacific `routine-healthcheck` (skill `cto-healthcheck`) and on an event. `/Executive/tech-status` is the Friday 9:13 am Pacific `cto-tech-status`, for tech status only. The `/Fleet/Task-Controller/routine-efficacy` leaf was removed, and the new-bot leaf stays with the CTO.
+- The Software Engineer's merge note: only kalshi-mcp (after the finance seat passes it) and gated Pi pull requests. The exact sentence is in the continuity record of 2026-10-11.
+
+## Out-of-lane intake
+
+The owner set this rule on 2026-10-17 for the whole fleet. A seat that is given a task outside its own leaf hands it to the Triage Engineer with a context pack. In-lane work stays with the seat. Triage routes the task and never absorbs it.

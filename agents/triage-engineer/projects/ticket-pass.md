@@ -1,65 +1,58 @@
-# Ticket pass
+# Ticket Pass
 
-How Triage matches an incoming issue or update to an owner and hands it over with a full context pack.
+Issue and Update Matching, Owner Handoff and Context Packs
 
-Moved out of the core (growth rule: core <=30, even one workflow keeps a sub-harness). The Quick map is RETIRED and kept only for the lock audit: `responsibility-tree.md` is the SoT for owners; do not route from the map below.
+The workflow was moved out of the core harness under the growth rule: a core harness stays at 30 lines or fewer, and even a single workflow keeps its own sub-harness. The earlier quick map of paths and owners is retired. The responsibility tree is the source of truth for owners, so do not route from any other list.
 
 ## Triggers
-route Akash issue/update, ticket pass, handoff pack, wake Owner.
 
-## SoT (moved verbatim)
-## SoT (do not invent)
-- `/workspace/state/trust/responsibility-tree.md` — one Owner + Coordinator per leaf
-- `/workspace/state/trust/routing-graph.md` (+ `.json`) — seats, edges, miss classes
-- Chat is a mirror; real API = handoff file under `/workspace/state/handoffs/` or GitHub issue
-- Stuck→route: team room for that path → Exec Team → CoS → Akash last
-- CoS owns harness/routing encodes; ping CoS if a leaf is missing or dual-owned
+Routing an issue or update from the owner, a ticket pass, a handoff pack, and waking an owner.
 
-## Retired quick map (moved verbatim; stale: read the tree instead)
-## Quick map (path → owner)
-- `/Ops/Triage/ticket-pass` → Triage (coord CoS) — this skill
-- `/Ops/Imagine/*` → Imagine
-- `/Application/Product/*` → Product; `/Application/Software/*` → Software; `/Application/Integration/*` → Integration; `/Application/Research/*` → Research (MiniShop DEPRECATED)
-- `/Executive/tech-status` + merge-blockers → CTO; `/Executive/routing|harnesses|train|cadence` → CoS
-- Pi day-to-day → Software / App Team; CTO only plan/merge/blockers
+## Sources of truth
 
-## Every handoff (moved verbatim)
+Do not invent owners or routes. Use these sources:
+
+- `/workspace/state/trust/responsibility-tree.md` names one owner and one coordinator for each leaf.
+- `/workspace/state/trust/routing-graph.md`, with its JSON counterpart, lists the seats, the edges between them and the classes of miss.
+- Chat is only a mirror. The real interface is a handoff file under `/workspace/state/handoffs/` or a GitHub issue.
+- When stuck, route to the team room for that path, then the Executive room, then the Chief of Staff, and the owner last.
+- The Chief of Staff owns harness and routing encodes. Ask the Chief of Staff if a leaf is missing or has two owners.
+
 ## Every handoff
-1. Write `/workspace/state/handoffs/<slug>-YYYY-MM-DD.md`
-2. Ping Owner with SendToAgent (`priority: true` if they must act)
+
+1. Write the handoff file `/workspace/state/handoffs/<slug>-YYYY-MM-DD.md`.
+2. Notify the owner with `SendToAgent`, using `priority: true` if the owner must act.
+
+The handoff file uses this card:
 
 ```
 From: Triage
 To: <seat>
-Stream: <leaf path e.g. /Ops/Triage/ticket-pass>
-Ask (Akash's words, paraphrased if venting): …
+Stream: <leaf path, for example /Ops/Triage/ticket-pass>
+Ask (the owner's words, paraphrased if venting): …
 Goal:
 Proof (what done looks like):
-Constraints (env id, SAFE_MODE, spend caps, do-not):
-Context (links/paths only — no transcript dump):
+Constraints (environment id, SAFE_MODE, spend caps, do-not):
+Context (links and paths only, no transcript dump):
 Artifact: path or issue URL
 Evidence:
 Status / Blockers / Next action / Do not:
 Urgency: now | this week | whenever
 ```
 
-For repo work also include Shared Cursor-launch shape: Goal, Proof, Constraints (incl cloud env id), Context, Steps, Success, Stop, Model.
+For repository work, also include the shared Cursor launch shape: goal, proof, constraints (including the cloud environment id), context, steps, success, stop and model.
 
-## Social Lead specifics
+## Leaf
 
-## Leaf (moved verbatim)
-## Leaf (live 2026-10-01)
-- Path `/Ops/Triage/ticket-pass` — Owner Triage, Coordinator CoS.
-- Still: never invent *other* dual-owned leaves; missing path → ask CoS encode.
+As of 2026-10-01, the Triage Engineer's leaf is `/Ops/Triage/ticket-pass`. Its owner is the Triage Engineer and its coordinator is the Chief of Staff. Never invent other leaves that have two owners. If a path is missing, ask the Chief of Staff to encode it.
 
 ## Facts
-| Fact | Value | Source | verified-on | method | ttl |
+
+| Fact | Value | Source | Verified | Method | Time to live |
 |---|---|---|---|---|---|
-| Leaf | `/Ops/Triage/ticket-pass`, Owner Triage, Coordinator CoS | responsibility-tree.md | 2026-10-11 | doc | 30d |
-| Ticket template | Shared handoff card plus Ask/Goal/Urgency fields (above) | this file | 2026-10-11 | doc | 30d |
+| Leaf | `/Ops/Triage/ticket-pass`, owned by the Triage Engineer and coordinated by the Chief of Staff | `responsibility-tree.md` | 2026-10-11 | Document | 30 days |
+| Ticket template | The shared handoff card plus the Ask, Goal and Urgency fields above | This document | 2026-10-11 | Document | 30 days |
 
 ## Re-verify
-Read `responsibility-tree.md` for the owner of the named path before writing the ticket; if the leaf is missing or dual-owned, ask CoS to encode (never invent a leaf).
 
-## Changelog
-- 2026-10-11 created from the old core.
+Read `responsibility-tree.md` for the owner of the named path before writing the ticket. If the leaf is missing or has two owners, ask the Chief of Staff to encode it, and never invent a leaf.

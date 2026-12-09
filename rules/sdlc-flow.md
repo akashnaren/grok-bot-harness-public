@@ -1,9 +1,17 @@
-# Software development flow
+# Software Development Flow
 
-Study note on a software development diagram and the ideas worth taking from it.
+Software Development Diagram and Ideas Worth Keeping
 
-Akash's 11-step diagram (image `sdlc-flow.png`) is something to study. Do not replicate it as 11 bots or 11 required stages. Do not route work by matching each blob.
+The owner's 11-step diagram (the image `sdlc-flow.png`) is a reference to study. It is not to be copied as 11 bots or as 11 required stages, and work is not routed by matching each box in it.
 
-Useful ideas in it: one path, a handoff between steps, verification that is not the same actor as execution, approval before deploy, a feedback loop after.
+## Ideas worth keeping
 
-Our actual machine stays: Shared + House + one role harness. CoS rosters from the existing bench. Cloud agents write code. Akash approves merge/deploy. Wiki encodes a repeated miss.
+- A single path through the work.
+- A handoff between steps.
+- Verification by an actor other than the one who did the work.
+- Approval before deploying.
+- A feedback loop afterwards.
+
+## How the fleet works
+
+The fleet keeps its own structure. A seat loads the shared harness, the House rules and one role harness. The Chief of Staff assigns work from the existing bench. Cloud agents write the code. The owner approves merging and deploying. The wiki records a miss that repeats.

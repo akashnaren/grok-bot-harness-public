@@ -1,29 +1,32 @@
 # Bambu MCP
 
-Packaging a 3D printer API as an MCP plugin.
+3D Printer API Packaged as an MCP Plugin
 
 ## Triggers
-Bambu MCP, `<HANDLE>/bambu-mcp`, P2S plugin wrap.
+
+Bambu MCP, the bambu-mcp repository, and wrapping the P2S printer as a plugin.
 
 ## Locks
-| Lock | Value | Source |
-|---|---|---|
-| Repo / env | `<HANDLE>/bambu-mcp` / env `<ID>` | harness |
-| Package | after soft prove | harness |
-| start-print | stays parked for Akash; no outbound print action here | harness |
-| Publish | Marketplace/cursor.directory only after Akash names the destination | harness |
+
+| Lock | Value |
+|---|---|
+| Repository and environment | The bambu-mcp repository, with its own cloud environment id. |
+| Packaging | Only after a soft prove. |
+| Starting a print | Stays parked for the owner. No outbound print action happens here. |
+| Publishing | To the Marketplace or cursor.directory only after the owner names the destination. |
 
 ## Facts
-`bambu-mcp` on main (CONTINUITY 2026-09-21: "bambu-mcp on main; start-print / LAN secrets / Integration wrap wait on Akash"). Current head/PRs: UNKNOWN (not read).
+
+The bambu-mcp repository is on its main branch. As of 2026-09-21 the start-print action, the LAN secrets and the Integration wrap all wait on the owner. The current head and open pull requests are unknown because they were not read.
 
 ## Prove
-Descriptor + one live call, or recorded fixture; Andon after two same-path fails.
+
+Show the plugin descriptor and one live call, or a recorded fixture. Stop and hand off after two failures on the same path.
 
 ## Re-verify
-cursor-github read-only: `list_commits` + open PRs on <HANDLE>/bambu-mcp; `user-bambu` `status` for live printer state.
+
+Use the read-only GitHub tools to list commits and open pull requests on the bambu-mcp repository. Call the `status` tool of the `user-bambu` server to read the live printer state.
 
 ## Unknowns
-Whether the plugin wrap is done; printer LAN state; AMS state.
 
-## Changelog
-- 2026-10-11 created.
+Whether the plugin wrap is done, the state of the printer on the local network, and the state of the AMS.

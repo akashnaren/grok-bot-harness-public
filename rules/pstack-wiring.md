@@ -1,55 +1,72 @@
-# pstack wiring
+# pstack Wiring
 
-How the harness uses the pstack plugin, skill by skill.
+pstack Plugin Use, Skill by Skill
 
-Owner: CoS (encode) · Check: CTO healthcheck M6 (skill NAMES present, no versions) · Source: `swe-harness-pstack-plan-v2-2026-10-10.md` sections 5.3-5.8 (copied, Akash-approved 2026-10-11).
-Supersedes the SKIP/APPLY verdicts in `pstack-gap.md` where they conflict (poteto-mode, architect, interrogate, arena, how/why).
-2026-12-01 SUPERSEDES Cursor/cloud model columns below: every Cursor cloud/CLI agent uses the Shared Model pin default (Grok 4.7, medium effort, fast mode off, 256k) unless Akash himself names another third-party model for that task, then restore the default (another bot's say-so does not count). pstack skill names and rigor-by-tier stay; do not launch Opus (or any non-default model) as a Cursor agent.
+The Chief of Staff encodes it, and the CTO's healthcheck module M6 checks that the skill names are present, without versions. It was copied from sections 5.3 to 5.8 of `swe-harness-pstack-plan-v2-2026-10-10.md`, which the owner approved on 2026-10-11. It supersedes the skip and apply verdicts in `pstack-gap.md` wherever they conflict (poteto-mode, architect, interrogate, arena, and how and why).
 
-## Rules in force (from plan 5.1, 5.2 summary)
-1. Two layers, one order: authority layer first (Shared → House → role core → project sub-harness: who, locks, proof contract); workflow layer second (`/poteto-mode` playbooks and pstack skills). Authority wins (5.8).
-2. Use pstack by NAME only. Never write a version, never install, update or pin it, never edit the plugin. A missing name is caught by CTO M6; CEO adjusts this file. Do not treat `/workspace/pstack-src` as a source of truth.
-3. Launch prompts name the skills (`pstack: /poteto-mode; skills: <list>`); if the slash is unavailable, read the named SKILL.md by path. Whether a cloud env has the plugin enabled is UNKNOWN (plan U7).
-4. Rigor scales with tier: Easy = lite path, Medium = full, Hard = full + architect. Cursor cloud/CLI model is the Shared Model pin default (Grok 4.7, medium, fast off, 256k), not a per-role Opus/Grok pick.
-5. `~/.cursor/rules/pstack-models.mdc` must not override the Shared Model pin default (Akash 2026-12-01). Backup of the 10-11 copy: `backups/harness-2026-10-11/pstack-models.mdc.bak-2026-10-11`.
+The owner's decision of 2026-12-01 supersedes the Cursor and cloud model columns in the plan. Every Cursor cloud or CLI agent uses the shared model default (Grok 4.7, medium effort, fast mode off, 256k context). The exception is when the owner himself names another third-party model for a task, after which the default is restored. Another bot's say-so does not count. The pstack skill names and the rigor by tier stay. Do not launch Opus, or any other non-default model, as a Cursor agent.
 
-### 5.3 Role mapping: pstack skill names (agent model = Shared Model pin default)
-| Harness role | pstack role / rule line | Model | Notes |
-|---|---|---|---|
-| Seat lead ("you own the design, plan, review, verify") | poteto-mode parent chat | Shared default | Cursor parent uses Model pin default |
-| Planner, Medium | `judgment and prose` (one Task) running `architect`-lite: usage-first sketch + alternate plan | Shared default | one call, <=1-page plan file |
-| Planner, Hard | `architect runners` + `judgment and prose` synthesis | Shared default | Design twice (pstack requires >=2 structurally distinct candidates). A second-family runner only if Akash names that model for the task |
-| Planner, Easy | seat lead inline | Shared default | — |
-| Explorer before planning | `how explorer`, `why investigators` | Shared default | `how` over the subsystem; `why` for regressions (uses git/issue history) |
-| Explainer / synthesizer prose | `how explainer`, `why synthesizer`, `reflect judgment, divergent, synthesizer` | Shared default | only when those skills run |
-| Code writers | `feature, refactoring`, `bug-fix`, `perf-issue`, `hillclimb`, `hardest tasks` | Shared default (inherit-parent) | do not switch `hardest tasks` to another model |
-| Parallel workers | `swarm workers` | Shared default | only for a named multi-board or multi-PR coverage run |
-| Adversarial review | `interrogate reviewers` | Shared default | two reviewers; a second-family model only if Akash names it for the task |
-| Cross-judge pool | `arena cross-judge pool` | Shared default | arena only inside Hard architect or a named bakeoff |
-| Skill reflection | `reflect tooling` / judgment | Shared default | CTO healthcheck feeds proposals to CEO (5.7) |
+## Rules in force
 
-### 5.4 Workflow by tier (the run-sheet each launch prompt points to)
+These summarize sections 5.1 and 5.2 of the plan.
+
+1. There are two layers, in one order. The authority layer comes first: the shared harness, then the House rules, then the role core, then the project sub-harness, which holds who is responsible, the locks and the proof contract. The workflow layer comes second: the `/poteto-mode` playbooks and the pstack skills. Authority wins (section 5.8).
+2. Use pstack by name only. Never write a version, install, update or pin it, and never edit the plugin. The CTO's module M6 catches a missing name, and the CEO adjusts this file. Do not treat `/workspace/pstack-src` as a source of truth.
+3. Launch prompts name the skills (`pstack: /poteto-mode; skills: <list>`). If the slash command is unavailable, read the named `SKILL.md` by path. Whether a cloud environment has the plugin enabled is unknown (item U7 of the plan).
+4. Rigor scales with the tier. Easy uses the lite path, Medium uses the full path, and Hard uses the full path plus `architect`. The Cursor cloud or CLI model is the shared model default, and not a per-role choice of Opus or Grok.
+5. The file `~/.cursor/rules/pstack-models.mdc` must not override the shared model default (owner, 2026-12-01). A backup of the 2026-10-11 copy is at `backups/harness-2026-10-11/pstack-models.mdc.bak-2026-10-11`.
+
+## Section 5.3: Role mapping
+
+Every role uses the shared default model.
+
+| Harness role | pstack role | Notes |
+|---|---|---|
+| Seat lead ("you own the design, plan, review and verify") | The `poteto-mode` parent chat | The Cursor parent uses the model default. |
+| Planner, Medium | `judgment and prose`, as a single task running `architect` lite: a usage-first sketch and an alternate plan | One call, and a plan file of at most one page. |
+| Planner, Hard | `architect runners`, with a synthesis by `judgment and prose` | Design twice, because pstack requires at least two structurally distinct candidates. Use a runner from a second model family only if the owner names that model for the task. |
+| Planner, Easy | The seat lead, inline | None. |
+| Explorer before planning | `how explorer` and `why investigators` | Use `how` over the subsystem, and `why` for regressions, which uses git and issue history. |
+| Explainer or synthesizer of prose | `how explainer`, `why synthesizer`, and `reflect` judgment, divergent and synthesizer | Only when those skills run. |
+| Code writers | `feature`, `refactoring`, `bug-fix`, `perf-issue`, `hillclimb` and `hardest tasks` | They inherit the parent's model. Do not switch `hardest tasks` to another model. |
+| Parallel workers | `swarm workers` | Only for a named run that covers several boards or pull requests. |
+| Adversarial review | `interrogate reviewers` | Two reviewers. A second-family model only if the owner names it for the task. |
+| Cross-judge pool | `arena cross-judge pool` | Use arena only inside a Hard architect run or a named bakeoff. |
+| Skill reflection | `reflect` tooling and judgment | The CTO's healthcheck feeds proposals to the CEO (section 5.7). |
+
+## Section 5.4: Workflow by tier
+
+This is the run-sheet that each launch prompt points to.
+
 | Step | Easy | Medium | Hard |
 |---|---|---|---|
-| 0 Re-verify sub-harness (section 2) | yes | yes | yes + live verify unit |
-| 1 Playbook match (todo list copies steps; unused step stays with `skip: <reason>`) | yes | yes | yes |
-| 2 Understand | `how` only if unfamiliar | `how` (Grok explorer) | `how` + `why` on regressions |
-| 3 Plan | Inline, todo list | Plan file (architect-lite) on the Model pin default | Full `architect` (runners on the default; a second-family runner only if Akash names it), plan file, `figure-it-out` if multi-phase |
-| 4 Prove-first | `tdd` when cheap local test (all Pi unit tests, kalshi pytest); else say why | `tdd` + sequence-verifiable-units | same + `show-me-your-work` log opened |
-| 5 Execute | Default model | Default model, unit by unit | Default model, unit by unit; `swarm` only for named per-board coverage |
-| 6 Self-checks | `principle-prove-it-works`, `blast-radius` if diff touches a shared path | + `no-comments` | + `benchmark-checklist` + `principle-explain-the-number` for any perf/latency number |
-| 7 PR | `opening-a-pr` (technical-writing + unslop + deslop) | same | same |
-| 8 Review | CTO spot check on request | **`interrogate`** (default model) | **`interrogate`** + CTO re-run if Act-on items |
-| 9 Evidence | trust card lite | trust card | trust card + `decisions.tsv` committed/linked |
-| 10 After | none | none | `reflect` when an Andon fired or a lesson repeated; proposals to CEO |
+| 0. Re-verify the sub-harness | Yes | Yes | Yes, plus a live verification unit |
+| 1. Match a playbook. The to-do list copies its steps, and an unused step stays with "skip:" and a reason. | Yes | Yes | Yes |
+| 2. Understand | `how`, only if the area is unfamiliar | `how`, with a Grok explorer | `how`, plus `why` for regressions |
+| 3. Plan | Inline, as a to-do list | A plan file (`architect` lite) on the default model | Full `architect`, with runners on the default model (a second-family runner only if the owner names one), a plan file, and `figure-it-out` if the work has several phases |
+| 4. Prove first | `tdd` when a local test is cheap (all Pi unit tests and the kalshi pytest suite), otherwise say why not | `tdd` and sequencing of verifiable units | The same, plus an opened `show-me-your-work` log |
+| 5. Execute | The default model | The default model, unit by unit | The default model, unit by unit. Use `swarm` only for named coverage of each board. |
+| 6. Self-checks | `principle-prove-it-works`, and `blast-radius` if the diff touches a shared path | The same, plus `no-comments` | The same, plus `benchmark-checklist` and `principle-explain-the-number` for any performance or latency figure |
+| 7. Pull request | `opening-a-pr` (technical-writing, unslop and deslop) | The same | The same |
+| 8. Review | A CTO spot check on request | `interrogate` on the default model | `interrogate`, and a CTO re-run if there are Act-on items |
+| 9. Evidence | A lite trust card | A trust card | A trust card, with `decisions.tsv` committed or linked |
+| 10. Afterwards | None | None | `reflect` when an Andon stop fired or a lesson repeated, with proposals to the CEO |
 
-Playbook allow-list per seat (others only when Akash names them): SWE = Feature, Bug fix, Refactoring, Perf issue, Hillclimb, Runtime forensics (live Pi debugging), Investigation, Prototype, Opening a PR, Multi-phase plan, Autonomous run (only with an explicit grant), Session pickup, Pause safely. CTO = Investigation, Eval (harness/prompt changes), plus `interrogate`/`blast-radius`/`reflect`/`correct`. Not enabled: Babysit (CEO bans 30-minute PR polls; on Akash's ask only), Shipping, Autopilot-full/stack, Orchestrate, Worktree cleanup (box hygiene is the CTO healthcheck, not a playbook), Visual parity (Product may add).
+### Playbooks allowed for each seat
 
-### 5.5 pstack proof becomes the trust evidence Akash sees (the "trust card")
-One file per Medium/Hard task (Easy gets a 4-line version) at `/workspace/state/handoffs/<task>/TRUST.md`, linked from the PR and the handoff reply. Akash reads the header; everything else is a pointer.
+Other playbooks run only when the owner names them.
+
+- **Software Engineer:** feature, bug fix, refactoring, performance issue, hillclimb, runtime forensics (live Pi debugging), investigation, prototype, opening a pull request, multi-phase plan, autonomous run (only with an explicit grant), session pickup and pause safely.
+- **CTO:** investigation, eval (for harness and prompt changes), and the `interrogate`, `blast-radius`, `reflect` and `correct` skills.
+- **Not enabled:** babysit (the CEO bans polling a pull request every 30 minutes, so it runs on the owner's request only), shipping, autopilot full or stack, orchestrate, worktree cleanup (box hygiene belongs to the CTO's healthcheck and is not a playbook), and visual parity (Product may add it).
+
+## Section 5.5: The trust card
+
+The proof from pstack becomes the trust evidence that the owner sees, in a document called the trust card. There is one file for each Medium or Hard task, and a four-line version for an Easy task. It lives at `/workspace/state/handoffs/<task>/TRUST.md`, and it is linked from the pull request and the handoff reply. The owner reads the header, and everything else is a pointer.
+
 ```
 TRUST  <task>  <date PT>
-diff: <tier> why:<signals>  facts-verified:<date>@<sha>  model: grok-4.7 (or Akash-named for this task)
+diff: <tier> why:<signals>  facts-verified:<date>@<sha>  model: grok-4.7 (or the model the owner named for this task)
 Plan:        <plan file>               (Medium/Hard)
 Proved:      <command -> literal output, red->green>           principle-prove-it-works, tdd
 Blast:       <the one safety fact proven by running code>      blast-radius
@@ -60,43 +77,66 @@ Principles:  <names that changed a decision>                    Medium/Hard
 Unproven:    <what was not checked and why>        (mandatory; "none" is allowed)
 Gate:        CTO <pass|hold> <date>
 ```
-Mapping of pstack artifacts: `opening-a-pr` sections (Why / What changed / Scope / Tradeoffs / Blast Radius / Verification) are the PR body; `show-me-your-work` TSV rows (ts, phase, decision, why, evidence pointer, result) are the Trail; `interrogate` buckets (Act on / Consider / Noted / Dismissed + Agreement Map) are Review; the cross-model "Attention" section of show-me-your-work is how a second model family audits the first. Evidence pointers must resolve (commit sha, PR number, file path); a row whose pointer does not resolve is superseded by a new row, never edited.
 
-### 5.6 How CTO review (`interrogate`) gates merges
-1. SWE (PR owner) runs `deslop`, `no-comments`, then `interrogate` (reviewers on the Shared Model pin default; a second-family reviewer only if Akash names that model for the task) as pstack's opening-a-pr already prescribes for a PR-opening subagent.
-2. CTO reads the verdict, not the whole diff. **Merge gate = all true:** CI green; trust card complete (`Unproven` filled); no unresolved **Act on** item (each fixed with a commit or dismissed with a reason CTO accepts); for Hard, CTO re-runs `interrogate` on the final diff or accepts the owner's run in writing; `facts-verified` stamp fresh; no project lock touched without the lock's owner. interrogate/TRUST flags quiet cheats (`.skip`/`.only`/fixme, fewer asserts, longer timeouts/retries, wider mocks, quarantine, snapshot updates).
-3. CTO writes `Gate: pass|hold` in the trust card. CTO keeps the blocker/revert call and does not edit code or skills.
-4. Who merges: unchanged by this plan: Software squash-merges kalshi-mcp (CFO-accepted) and, as practiced, Pi PRs; the gate is the precondition. Easy PRs merge on green CI + prove output + lite card. The gate does not apply to Finance (Kalshi) trades (no interrogate on trades).
-5. After merge on Pi: **deploy-proof is a second gate** (the #104 lesson): merged-and-green is not done until the live prove list passes or the fleet is rolled back to a named commit. The report states the commit running on each Pi.
+The pstack artifacts map onto the card as follows.
 
-### 5.7 Previously skipped pstack pieces: adopted or still skipped, and why
-| pstack piece | v1/pstack-gap | v2 | Why |
+| pstack artifact | Where it goes |
+|---|---|
+| The `opening-a-pr` sections (Why, What changed, Scope, Tradeoffs, Blast Radius and Verification) | The body of the pull request. |
+| The `show-me-your-work` rows of a TSV file (timestamp, phase, decision, reason, evidence pointer and result) | The Trail line. |
+| The `interrogate` buckets (Act on, Consider, Noted and Dismissed, plus an agreement map) | The Review line. |
+| The cross-model "Attention" section of `show-me-your-work` | The way a second model family audits the first. |
+
+Evidence pointers must resolve to a commit hash, a pull request number or a file path. A row whose pointer does not resolve is superseded by a new row, and is never edited.
+
+## Section 5.6: How CTO review gates merges
+
+1. The Software Engineer, who owns the pull request, runs `deslop`, `no-comments` and then `interrogate`, as pstack's `opening-a-pr` already prescribes for a subagent that opens a pull request. The reviewers use the shared model default, and a second-family reviewer is used only if the owner names that model for the task.
+2. The CTO reads the verdict and not the whole diff. The merge gate requires all of the following:
+   - CI is green.
+   - The trust card is complete, including the Unproven line.
+   - No Act-on item is unresolved. Each is either fixed with a commit or dismissed with a reason the CTO accepts.
+   - For a Hard task, the CTO re-runs `interrogate` on the final diff or accepts the owner's run in writing.
+   - The `facts-verified` stamp is fresh.
+   - No project lock was touched without the lock's owner.
+
+   `interrogate` and the trust card flag quiet cheats: `.skip`, `.only` or fixme markers, fewer assertions, longer timeouts or retries, wider mocks, quarantined tests, and snapshot updates.
+3. The CTO writes `Gate: pass` or `Gate: hold` in the trust card. The CTO keeps the blocker and revert decision, and does not edit code or skills.
+4. Who merges is unchanged by this plan. The Software Engineer squash-merges kalshi-mcp, once the finance seat has accepted it, and, as is the practice, Pi pull requests. The gate is the precondition. Easy pull requests merge on green CI, the output of the proof and a lite card. The gate does not apply to finance trades on Kalshi, and `interrogate` does not run on trades.
+5. After a Pi merge, deploy proof is a second gate (the lesson of pull request 104). A change that is merged and green is not done until the live prove list passes or the fleet is rolled back to a named commit. The report states the commit running on each Pi.
+
+## Section 5.7: Pieces of pstack that were skipped before
+
+| pstack piece | Earlier verdict | Verdict in v2 | Reason |
 |---|---|---|---|
-| poteto-mode, poteto-agent | skip | **adopt** (5.2) | the intended entry; Feature playbook = our plan/execute split |
-| setup-pstack | skip | **adopt once** | writes the model rule (section 6) |
-| architect | named, Medium-B/Hard | **adopt**: Hard full, Medium lite | requires usage-first design and 2 candidates; scaled by tier |
-| arena | skip | **adopt inside Hard architect**; standalone only on a named bakeoff | architect's Phase B is an arena |
-| interrogate | named for Hard | **adopt for every Medium/Hard PR** (open decision 2) | the trust gate Akash wants |
-| how / why | skip (panels) | **adopt** with explorers/explainers on the Model pin default | grounding before planning; `why` for regressions like #104 |
-| blast-radius | adopt | adopt (Easy near shared paths, all Medium/Hard) | one proven safety fact |
-| tdd | adopt | adopt | all Pi unit tests and kalshi pytest are cheap local paths |
-| show-me-your-work | long runs only | adopt for Hard, >1h, multi-board deploys, any unattended run | the decision trail Akash reviews |
-| swarm | named run only | adopt for named per-board coverage ("check all 3 Pis") | else off |
-| reflect | CTO proposal | adopt inside CTO healthcheck after Andon/repeat; proposals to CEO | CoS (the CEO seat) encodes |
-| correct | CEO monthly | adopt as the CTO friction module's monthly mistake-class pass | turns repeated corrections into structure |
-| no-comments, unslop, technical-writing, deslop | partial | adopt for code diffs and PR/commit/handoff text (not House chat voice) | PR briefing format |
-| benchmark-checklist, principle-explain-the-number | perf only | adopt for any latency/tok-s/eval number | the r106 proof already shows 6.9 s vs 2.1 s baseline claims need a limiter |
-| figure-it-out, hillclimb, autonomous-run, multi-phase-plan | skip | adopt (Hard / explicit grants) | large or unattended work needs an auditable playbook |
-| session-pickup, pause-safely | skip | adopt | resume surface after box resets (10-08, 10-10) |
-| create-verification-skill | partial | FINISHED 2026-11-28, not run (was: adopt later for a Pi `verify-openpi` skill, owned by Software) | encodes "drive the real user path" |
-| principle-* (all) | skip citing | adopt as named leaf reads per tier; principle-experience-first stays Product's | evidence line in trust card |
-| recall, teach | skip | skip | transcript mirror is frozen; teaching is Professor's seat (retired). Same for Team Kit `workflow-from-chats` and Continual Learning: fleet lessons go only through `feedback-pipeline.md`; `continual-learning` = Software, repo `AGENTS.md` on ask |
-| babysit, shipping, autopilot-full/stack, orchestrate | skip | **still off** | merge/deploy locks and CEO's no-PR-polling rule; Akash can grant per task |
-| make-bot-ui, setup-<PERSON>, automate-me, bro | skip | skip | not fleet seats |
-| ketchup | planned | not adopted by name | present in the installed copy (2026-10-21); not wired. Akash names it to adopt |
+| `poteto-mode`, `poteto-agent` | Skip | Adopt (section 5.2) | It is the intended entry point, and the Feature playbook matches the fleet's plan and execute split. |
+| `setup-pstack` | Skip | Adopt once | It writes the model rule (section 6). |
+| `architect` | Named for Medium-B and Hard | Adopt: full for Hard, lite for Medium | It requires a usage-first design and two candidates, scaled by tier. |
+| `arena` | Skip | Adopt inside a Hard `architect` run, and standalone only for a named bakeoff | Phase B of `architect` is an arena. |
+| `interrogate` | Named for Hard | Adopt for every Medium and Hard pull request (open decision 2) | It is the trust gate the owner wants. |
+| `how`, `why` | Skip (panels) | Adopt, with explorers and explainers on the default model | They ground the work before planning, and `why` handles regressions such as pull request 104. |
+| `blast-radius` | Adopt | Adopt (Easy near shared paths, and all Medium and Hard) | It gives one proven safety fact. |
+| `tdd` | Adopt | Adopt | All Pi unit tests and the kalshi pytest suite are cheap local paths. |
+| `show-me-your-work` | Long runs only | Adopt for Hard tasks, work over an hour, deploys across several boards, and any unattended run | It is the decision trail that the owner reviews. |
+| `swarm` | Named run only | Adopt for named per-board coverage, such as "check all three Pis" | Otherwise off. |
+| `reflect` | A CTO proposal | Adopt inside the CTO healthcheck after an Andon stop or a repeat, with proposals to the CEO | The Chief of Staff, which is the CEO seat, encodes them. |
+| `correct` | A monthly CEO task | Adopt as the monthly mistake-class pass of the CTO's friction module | It turns repeated corrections into structure. |
+| `no-comments`, `unslop`, `technical-writing`, `deslop` | Partial | Adopt for code diffs and for pull request, commit and handoff text, but not for the House chat voice | They set the pull request briefing format. |
+| `benchmark-checklist`, `principle-explain-the-number` | Performance only | Adopt for any latency, token-rate or eval number | The proof for release 106 shows that claims such as 6.9 seconds against a 2.1-second baseline need a stated limiter. |
+| `figure-it-out`, `hillclimb`, `autonomous-run`, `multi-phase-plan` | Skip | Adopt, for Hard tasks and explicit grants | Large or unattended work needs an auditable playbook. |
+| `session-pickup`, `pause-safely` | Skip | Adopt | They give a way to resume after box resets (10-08 and 10-10). |
+| `create-verification-skill` | Partial | Finished on 2026-11-28 and not run. It was to be adopted later for a Pi `verify-openpi` skill owned by the Software Engineer. | It encodes "drive the real user path". |
+| All `principle-*` skills | Skip, citing | Adopt as named leaf reads by tier. `principle-experience-first` stays with Product. | They supply the evidence line in the trust card. |
+| `recall`, `teach` | Skip | Skip | The transcript mirror is frozen, and teaching belonged to a retired seat. The same applies to the Team Kit `workflow-from-chats` skill and to Continual Learning. Fleet lessons go only through `feedback-pipeline.md`, and `continual-learning` is the Software Engineer's, writing the repository `AGENTS.md` on request. |
+| `babysit`, `shipping`, `autopilot-full` and `autopilot-stack`, `orchestrate` | Skip | Still off | They conflict with the merge and deploy locks and with the CEO's rule against polling pull requests. The owner can grant them per task. |
+| `make-bot-ui`, `automate-me`, `bro`, and the setup skill of a personal tool | Skip | Skip | They are not for fleet seats. |
+| `ketchup` | Planned | Not adopted by name | It is present in the installed copy (2026-10-21) but not wired. The owner names it to adopt it. |
 
-### 5.8 Precedence and conflicts (written into the core)
-- House, Shared, role Park lists and project locks override pstack Autonomy. "Just do it / use any MCP tool / team-chat updates without asking" never authorizes messaging, merging, deploying, sudo, money or deletion that our harness parks. Reversible in-lane work still proceeds (matches Never-block-on-the-human).
-- pstack "Always pause: deploys" is satisfied for Pi/kalshi host refresh by the standing practice already granted (project Locks table); every other deploy, force-push, deletion or customer message pauses.
-- A broken pstack skill mid-task: fix in its own PR upstream is not our lane; note it in the trust card and continue (CEO decides any wiring change).
-- pstack model defaults (Opus xhigh, Grok xhigh-fast) do not apply; the Shared Model pin default does (Grok 4.7, medium effort, fast mode off, 256k), unless Akash himself names another model for that task.
+## Section 5.8: Precedence and conflicts
+
+This is written into the core harness.
+
+- The House rules, the shared harness, the role park lists and the project locks override pstack's autonomy. "Just do it", "use any MCP tool" and "update the team chat without asking" never authorize messaging, merging, deploying, sudo, money or deletion that the harness parks. Reversible in-lane work still proceeds, which matches the principle of never blocking on the human.
+- pstack's rule "always pause: deploys" is satisfied for Pi and kalshi host refreshes by the standing practice already granted in the project locks table. Every other deploy, force-push, deletion or customer message pauses.
+- If a pstack skill breaks mid-task, fixing it upstream in its own pull request is not the fleet's lane. Note it in the trust card and continue. The CEO decides any change to the wiring.
+- The model defaults of pstack (Opus at extra-high effort, and Grok at extra-high effort with fast mode) do not apply. The shared model default applies (Grok 4.7, medium effort, fast mode off, 256k context), unless the owner himself names another model for that task.

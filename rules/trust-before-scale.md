@@ -1,78 +1,80 @@
-# Trust before scale
+# Trust Before Scale
 
-A ladder of trust, from reading and reporting up to automatic merges and deploys, with the proof required at each level.
+Trust Ladder From Reading and Reporting to Automatic Merges and Deploys
 
-Akash's graph: trust climbs steep from 1 to ~20 seats, then flattens into hundreds/thousands. Adding bots without verification is the plateau. Auto-PR and auto-deploy stay later privileges.
+The owner's graph shows trust climbing steeply from 1 to about 20 seats, and then flattening out into hundreds or thousands. Adding bots without verification leads to that plateau. Automatic pull requests and automatic deploys stay as later privileges.
 
-Source of the machinery: Cursor `plugins` repo, especially **pstack** (<PERSON> / poteto), plus **orchestrate**, **continual-learning**, **cursor-team-kit**, **thermos**, **<PERSON>-loop**, **teaching**. Not copied as a personality. Copied as enforcement.
+The machinery comes from the Cursor `plugins` repository, especially **pstack** and the **orchestrate**, **continual-learning**, **cursor-team-kit**, **thermos** and **teaching** plugins. The fleet copies their enforcement, not their personalities.
 
-## Ladder (all seats)
+## The ladder
+
+The ladder applies to every seat.
 
 | Level | What is allowed | Proof required | Who |
 |---|---|---|---|
-| T0 | Read, draft, report | Named source or "unreadable" | Default |
-| T1 | Act on reversible work | Real artifact, not self-report | Specialist in its lane |
-| T2 | Open a PR / send a parked draft | Independent check of the artifact | Cloud agent + CoS |
-| T3 | Merge | Akash, after T2 holds | Parked |
-| T4 | Auto-merge / auto-deploy | Eval suite green + written grant | Not granted |
+| T0 | Read, draft and report. | A named source, or a note that it was unreadable. | The default |
+| T1 | Act on reversible work. | A real artifact, not a self-report. | A specialist, within its lane |
+| T2 | Open a pull request or send a parked draft. | An independent check of the artifact. | A cloud agent and the Chief of Staff |
+| T3 | Merge. | The owner, after T2 holds. | Parked |
+| T4 | Merge or deploy automatically. | A passing eval suite and a written grant. | Not granted |
 
-Money, send, delete, sign, plugin install stay T0 unless named in the CoS chat.
+Money, sending, deleting, signing and installing plugins stay at T0 unless the owner names them in the Chief of Staff's chat.
 
-## Before work starts (pathways)
+## Before work starts
 
-1. Name the playbook (investigation, bug, feature, report, eval, babysit). Copy its steps. Silent skip is not allowed.
-2. Name the proof. Diff, screenshot, live drive, official balance, or the check that would fail if the work is fake.
-3. Name the window. One hour on one project unless Akash names longer. Cloud agents take repo work. Do not clone onto this computer.
-4. Name the constraints. Types, tests, directory, deps, parked verbs. If a class of PR comment already happened, the next run uses the structural fix, not a reminder.
+1. Name the playbook: investigation, bug, feature, report, eval or babysit. Copy its steps. Skipping a step silently is not allowed.
+2. Name the proof: a diff, a screenshot, a live drive, an official balance, or the check that would fail if the work were fake.
+3. Name the window: one hour on one project unless the owner names longer. Cloud agents take repository work, and nothing is cloned onto this computer.
+4. Name the constraints: types, tests, the directory, dependencies and parked actions. If a class of pull request comment has already come up, the next run uses the structural fix and not a reminder.
 
-## After a miss (encode, don't lecture)
+## After a miss
 
-From pstack `principle-encode-lessons-in-structure`: if the same instruction is written a second time, encode it as a lint, type, script, or harness check, then delete the lecture. Strongest rung that fits: unrepresentable type, then CI/lint, then helper, then runtime check, then prominent example.
+Encode the fix and do not lecture. This follows the pstack principle of encoding lessons in structure: if the same instruction is written a second time, encode it as a lint, a type, a script or a harness check, and then delete the lecture. Use the strongest option that fits, in this order: a type that cannot represent the mistake, a CI or lint check, a helper, a runtime check, and a prominent example.
 
-CoS owns routing that loop. Specialists do not load the wiki.
+The Chief of Staff owns routing this loop. Specialists do not load the wiki.
 
 ## Evals
 
-See `/workspace/state/evals/playbook.md`. Candidates stay **blind**. Do not tell them they are being evaluated. That is pstack eval.md, not optional flavor.
+The playbook is `/workspace/state/evals/playbook.md`. Candidates stay blind, and they are not told they are being evaluated. This comes from the pstack eval document and is not optional.
 
-## Non-coding seats
+## Seats that do not code
 
-Same ladder. A seat's proof is a live page, thread or connector read, never a remembered or invented figure.
+The same ladder applies. A seat's proof is a live page, a thread or a connector read, and never a remembered or invented figure.
 
 ## Cloud agents
 
-Repo work: Cursor cloud agent with the proof in the launch prompt. Orchestrate-style fan-out is for a standing multi-PR program, not a one-session task. Do not merge. Do not land overnight stacks unless Akash grants T4.
+Repository work goes to a Cursor cloud agent, with the proof written into the launch prompt. Fan-out in the style of the orchestrate plugin is for a standing program of several pull requests, not for a one-session task. Do not merge. Do not land overnight stacks of changes unless the owner grants T4.
 
-## What we are not copying
+## Mechanisms adopted
 
-- poteto's default model panel
-- Autopilot-full merge-while-you-sleep
-- <PERSON> Slack triage
-- Comment Sicko as a personality
-- <PERSON> loops with unlimited iterations
+These mechanisms come from the first-party Cursor plugins and are mapped onto this fleet. Installing the plugins is still parked.
 
-## Stolen mechanisms (not personalities)
+- The planner does not code. The worker is isolated. The verifier does not edit product files. A structured handoff is the only interface between seats. Chat is a mirror and not the source of truth, which is `/workspace/state/` plus GitHub issues.
+- A verifier's verdict is one of `live-ui-verified`, `unit-test-verified`, `type-check-only`, `verifier-blocked` or `verifier-failed`. For reports it is `VERIFIED`, `NOT VERIFIED` or `INCONCLUSIVE`. A blocked result or a self-report is never promoted to verified.
+- The coordinator re-runs numbers. Do not trust a specialist's score if it can drift.
+- After two failed retries on the same spawn, abandon it. Stop starting new work on a bad plan (the Andon rule).
+- Memory holds at most 12 durable bullets per profile section. It is updated on a cadence, not every turn, has no confidence tags, and leaves one-offs out.
+- Any self-loop needs a maximum iteration count. A completion phrase without an independent check does not mean the work is done.
+- Fleet command-line tools and scripts use non-interactive flags, are idempotent, support a dry run, and show an example on error. They have no menus.
+- Reviews make two independent passes, and overlap is weighted more. They are scoped to the diff and do not raise false alarms.
+- A repository's "agentable" rating is a workspace score and is not a merge gate.
 
-From first-party Cursor plugins, mapped onto this fleet. Plugin install is still parked.
+## Names that must not be confused
 
-- Planner does not code. Worker is isolated. Verifier does not edit product files. Structured handoff is the only API between seats. Chat is a mirror, not the source of truth (`/workspace/state/` plus GitHub issues).
-- Verifier verdict is one of: `live-ui-verified` | `unit-test-verified` | `type-check-only` | `verifier-blocked` | `verifier-failed`. For reports: `VERIFIED` | `NOT VERIFIED` | `INCONCLUSIVE`. Never promote `blocked` or a self-report to verified.
-- Re-run numbers at the coordinator. Do not trust a specialist's score if it can drift.
-- After two failed retries on the same spawn, abandon. Stop starting new work on a bad plan (Andon).
-- Memory: at most 12 durable bullets per profile section. Cadence, not every turn. No confidence tags. One-offs stay out.
-- Any self-loop needs a max iteration count. A completion phrase without an independent check is not done.
-- Fleet CLIs and scripts: non-interactive flags, idempotent, dry-run, example-on-error. No menus.
-- Review: two independent passes, overlap weighted more. Diff-scoped. Do not cry wolf.
-- Repo "agentable?" is a workspace score, not a merge gate.
+- The pstack "orchestrate" playbook means one coordinator chat. The Cursor "orchestrate" plugin means a tree of cloud agents. The fleet uses cloud agents for repository work and the Chief of Staff's chat as the coordinator. Do not run both planners.
+- `deslop` is for code and `unslop` is for prose.
+- The pstack `/teach` explains a change. The teaching plugin is for human courses and is ignored.
 
-## Naming (do not collide)
+## Not adopted
 
-- pstack "orchestrate" playbook = one coordinator chat. Cursor "orchestrate" plugin = cloud-agent tree. We use cloud agents for repo work and this CoS chat as coordinator. Do not run both planners.
-- deslop = code. unslop = prose.
-- pstack `/teach` = explain a change. teaching plugin = human courses. Ignore the latter.
+- The default model panel of pstack.
+- The fully autonomous mode that merges while the team sleeps.
+- Slack triage.
+- Comment Sicko as a personality.
+- Loops with unlimited iterations.
+- Thermos as an automatic merge.
+- Landing changes overnight even if CI is flaky. The playbooks exist in the installed pstack, and this is still not granted.
 
-## Not granted
+## Status
 
-Overnight land-even-if-CI-flakes (playbooks exist in installed pstack; still not granted). Autopilot-full merge. Slack <PERSON>. <PERSON> unlimited loops. Thermos as auto-merge.
-
-Status: pstack plugin installed 2026-09-01. Merge/deploy still parked.
+The pstack plugin was installed on 2026-09-01. Merging and deploying are still parked.

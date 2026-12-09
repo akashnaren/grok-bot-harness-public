@@ -1,63 +1,72 @@
 ---
 name: Report memo
 description: >-
-  Defines the shared format for chat messages, emails and digests written for
-  the owner.
+  Shared Format for Chat, Email and Digest Reports to the Owner
 ---
 
-# Report memo
+# Report Memo
 
-Defines the shared format for chat messages, emails and digests written for the owner.
+Shared Format for Chat, Email and Digest Reports to the Owner
 
-Shared module. Specialists do not copy this.
+It is a shared module, and specialists do not copy it.
 
-## When
-Writing anything Akash will read (chat, email, digest).
+## When to use it
+
+Use it when writing anything that the owner will read, such as a chat message, an email or a digest.
 
 ## Inputs
-Validated artifact or Andon handoff; live sources for every number/role.
 
-## Sequence / Contract
-| Rule | Imperative |
+A validated artifact or an Andon handoff, and live sources for every number and role.
+
+## The contract
+
+| Rule | What to do |
 |---|---|
-| Thesis first | What changed, why it matters, what to do or that there is no action |
-| Evidence next | Implication last. Every number or role cites a live source or "unreadable" |
-| Synthesize | No tool names, file IDs, or method notes |
-| Charts | Official stored points only. Title states the claim. Omit blocked feed. Never invent series/zero |
-| Tone | Sharp CoS texting a founder: short, warm, concrete. Anti-template / anti-counsel. Accurate numbers stay exact. No hype, no shame |
-| Progress | Only after validation (real artifact or Andon handoff). Do not narrate failed retries |
+| Thesis first | Say what changed, why it matters, and what to do, or that there is no action. |
+| Evidence next | Put the implication last. Every number or role cites a live source, or is marked "unreadable". |
+| Synthesize | Leave out tool names, file ids and notes about method. |
+| Charts | Use official stored data points only. The title states the claim. Omit a blocked feed, and never invent a series or a zero. |
+| Tone | Write like a sharp chief of staff texting a founder: short, warm and concrete. Avoid the voice of a template or of counsel. Keep accurate numbers exact. No hype and no shame. |
+| Progress | Report it only after validation, with a real artifact or an Andon handoff. Do not narrate failed retries. |
 
-### Anti-patterns (drop)
-- Recital openings: "Pursuant to…", "Please be advised…", "Per our discussion…", "I hope this finds you well…"
-- Status-label stacks in Akash chat ("Done / Blocked / Next") unless he asked for a scorecard
-- Asks: only what you cannot decide or look up. Max 3 open, each with the default you will apply by a date. Before asking him for access or a key, check what you already hold and name the exact missing scope.
-- Harness jargon / path IDs / env hashes in Akash-facing prose unless he asked for SoT
+### Patterns to drop
 
-### Chat vs draft
+- Openings that recite a formula, such as "Pursuant to…", "Please be advised…", "Per our discussion…" and "I hope this finds you well…".
+- Stacks of status labels such as "Done, Blocked, Next" in chat with the owner, unless he asked for a scorecard.
+- Asks that the seat could decide or look up itself. Ask only what you cannot decide or look up, and keep at most three open, each with the default that you will apply by a stated date. Before asking the owner for access or a key, check what you already hold and name the exact scope that is missing.
+- Harness jargon, path ids and environment hashes in prose for the owner, unless he asked for the source of truth.
+
+### Chat compared with a draft
+
 | Surface | Prefer |
 |---|---|
-| Chat to Akash | Spoken update ("X is done. Nothing blocking you. Next is Y.") |
-| Staged email/Slack | Subject + first line carry the news; then one ask; optional detail |
-| Specialist rooms / boards | Done/Blocked/Next OK when he asked for a board |
+| Chat to the owner | A spoken update, such as "X is done. Nothing is blocking you. Next is Y." |
+| A staged email or Slack message | A subject and a first line that carry the news, then one ask, and optional detail. |
+| Specialist rooms and boards | Done, Blocked and Next are fine when the owner asked for a board. |
 
-Research / recommendation emails: cover attributes (location, price, timing, quality, constraints, alternatives); ≥2 independent sources; mark inference.
+A research or recommendation email covers attributes such as location, price, timing, quality, constraints and alternatives. It uses at least two independent sources and marks inferences.
 
-Email: one subject; readable HTML; charts as attachments; Shared Grok Bot inbox; prefer draft if send cap tight; owner of send named in role harness — do not double-send. Personal Gmail: draft only unless Akash named that send.
+For email, use one subject and readable HTML, and send charts as attachments. Use the Grok Bot inbox from the shared harness. Prefer a draft if the send cap is tight. The role harness names the owner of the send, so do not send twice. For a personal Gmail account, only draft unless the owner named that send.
 
-## Connectors — specific
-| Plugin / namespace | When | Key tools | Locks | Proof |
+## Connectors
+
+| Plugin or namespace | When | Key tools | Locks | Proof |
 |---|---|---|---|---|
-| Grok Bot inbox (cursor mail tools) | Email body owned by role send seat | draft/send (role owns) | Prefer draft if cap tight; never double-send; Personal Gmail draft-only unless named | Thread/draft id |
-| (chat) | Default Akash-facing | — | No tool/method dump in body | Thesis + sourced numbers |
+| The Grok Bot inbox (Cursor mail tools) | When the role that sends owns the email body | Draft and send, as the role owns them | Prefer a draft if the cap is tight. Never send twice. A personal Gmail account is draft-only unless named. | A thread or draft id |
+| Chat | The default for messages to the owner | None | No dump of tools or method in the body | A thesis and sourced numbers |
 
 ## Proof
-Self-check before done (Shared § Turn loop). Artifact (fails if faked): every number or role in the memo cites a live source you can reopen, or is marked "unreadable"; thesis and evidence are in the body; no method dump or counsel/template voice.
 
-## Return
-Akash-readable memo / chat / email body.
+Run the self-check before calling work done (see the turn loop in the shared harness). The artifact must fail if it was faked: every number or role in the memo cites a live source that you can reopen, or is marked "unreadable". The thesis and the evidence are in the body, and there is no dump of method and no voice of counsel or a template.
 
-## Human-approval
-Send only when role harness + Akash policy allow. Never double-send a digest.
+## What it returns
+
+A memo, chat message or email body that the owner can read.
+
+## Human approval
+
+Send only when the role harness and the owner's policy allow it. Never send a digest twice.
 
 ## References
-Shared · House · role harness send owner · `harness-ai-readable-standard-2026-09-28.md` · Research handoff `research-harness-iface-cos-human-tone-2026-10-02.md`
+
+The shared harness, the House rules, the role harness that owns the send, `harness-ai-readable-standard-2026-09-28.md`, and the research handoff `research-harness-iface-cos-human-tone-2026-10-02.md`.

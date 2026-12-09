@@ -1,34 +1,46 @@
 # M3: Friction
 
-Healthcheck module that finds friction and repeated corrections in run transcripts.
+Friction and Repeated Corrections in Run Transcripts
 
 ## Triggers
-healthcheck module M3 (friction); Mon 08:49 PT routine-healthcheck run or on event.
+
+Healthcheck module M3 (friction). It runs in the Monday 8:49 am Pacific routine healthcheck, or on an event.
 
 ## Checks
-transcripts via cursor ReadTranscript(agent_id) for each owned seat in <teammates>: sample the last 7 days of turns (limit<=200, page with `before`; write_to_file; skip routine-only noise); if a seat read fails, mark that seat `BLIND: <error>` and continue. Disk `agent-transcripts/` is frozen 2026-09-29, so don't use it; Andon, decisions.tsv, feedback/log.tsv, reverted PRs, failed proofs; monthly `correct` pass
+
+- Read transcripts through the Cursor `ReadTranscript` tool, using the agent id of each seat the CTO oversees. Sample the last 7 days of turns, with a limit of at most 200 per call, paging with `before`, and writing results to a file. Skip noise from routine-only runs.
+- If reading a seat fails, mark that seat as blind, with the error, and continue.
+- Do not use the `agent-transcripts/` directory on disk. It has been frozen since 2026-09-29.
+- Also review the Andon log, `decisions.tsv`, `feedback/log.tsv`, reverted pull requests and failed proofs.
+- Run the `correct` pass once a month.
 
 ## Facts
+
 | Item | Value |
 |---|---|
-| Absorbs | `transcript-healthcheck` (routine deleted 2026-10-17) |
-| Findings go to | CEO train, owning seat |
-| ttl facts to stamp | corpus max timestamp 24h |
-| Output | `/workspace/state/handoffs/cto-healthcheck-YYYY-MM-DD.md` (one note; capsule <=8 lines to Akash only when something needs him; else a dated quiet line) |
-| Rule | findings card to the owner (<=1 SendToAgent per owner); CTO never edits another seat's routines/files/harness |
+| Absorbs | The `transcript-healthcheck` routine, which was deleted on 2026-10-17. |
+| Findings go to | The CEO's training run and the owning seat. |
+| Facts to date-stamp | The newest timestamp in the corpus (24 hours). |
+| Output | A single note at `/workspace/state/handoffs/cto-healthcheck-YYYY-MM-DD.md`. A capsule of at most 8 lines goes to the owner only when something needs him. Otherwise the note carries a dated quiet line. |
+| Rule | Send findings to the owning seat in a single card, with at most one message per owner. The CTO never edits another seat's routines, files or harness. |
 
-## Retired text from `transcript-healthcheck` (moved verbatim for the lock audit; history only: CTO produces findings, CEO encodes)
-9. Quiet on standing wake when nothing — do not send "(no change.)".
-| Plugin / namespace | When | Key tools | Locks | Proof |
-| Live transcripts (ReadTranscript) | Friction audit | cursor ReadTranscript/SearchTranscripts per seat, last 7 days; NEVER the disk `agent-transcripts/` mirror (frozen; 2nd freeze 2026-11-19) | Skip subagent and routine-only noise | Evidence quote + proposal tag |
-| Subagents | Fan-out slices | parallel | Main keeps findings only | Capsule ≤5 bullets |
-Follow `feedback-pipeline.md` tiers. AUTO High/Med thin patches without waiting. ASK: CreateAgent, new standing routine, plugin install, safety/park/money. First import: ask cadence once (default weekday morning). Prefer Grok pin; Hard cross-fleet → Shared Difficulty then snap pin.
+## Earlier routine text, kept for the lock audit
 
-## Re-verify (run before each run)
-Re-read the module inputs named in Checks; stamp LAST-VERIFIED; state window and corpus age before mining.
+This text came from the original `transcript-healthcheck` routine. It is history only. The CTO produces findings and the CEO encodes them.
+
+- Stay quiet on a standing wake-up when there is nothing to report. Do not send "(no change.)".
+
+| Topic | Rule |
+|---|---|
+| Live transcripts | Use `ReadTranscript` and `SearchTranscripts` for each seat over the last 7 days. Never use the frozen `agent-transcripts/` mirror on disk (it froze a second time on 2026-11-19). Skip subagent and routine-only noise. Back each finding with a quoted line and a proposal tag. |
+| Subagents | Use them to fan out slices of the work in parallel. The main agent keeps only the findings, as a capsule of at most 5 bullets. |
+
+Follow the tiers in the feedback pipeline. Apply high and medium thin patches automatically without waiting. Ask first for CreateAgent, a new standing routine, a plugin install, and anything about safety, parking or money. On the first import, ask once about the cadence (the default is weekday mornings). Prefer the Grok model pin. For a hard fleet-wide task, follow the shared Difficulty rule and then snap back to the pin.
+
+## Re-verify
+
+Before each run, re-read the module inputs named under Checks and stamp the last-verified date. State the window and the age of the corpus before mining it.
 
 ## Unknowns
-None recorded yet.
 
-## Changelog
-- 2026-10-11 created.
+None recorded yet.

@@ -1,163 +1,130 @@
-# Plugin integration
+# Plugin Integration
 
-Record of how several Cursor plugins were reviewed and wired into the fleet's harnesses.
+Cursor Plugin Review and Harness Wiring
 
-One combined batch for CoS: Software's signed-off Team Kit / CLI / SDK diffs (fixed, referenced, not redrafted) plus the CTO's Continual Learning and fleet-wide additions for non-SWE roles. Plugins stay unmodified. No routine changes. No lock text touched.
-Software's patch (fixed): `/workspace/state/software/plugin-integration-2026-10-21.md` §4 (diffs), §5 (launch-prompt lines for Software's own sub-harnesses).
+The review is condensed here. It combines the Software Engineer's signed-off patches for Team Kit, the CLI for Agents plugin and the Cursor SDK with the CTO's additions for Continual Learning and for the roles other than the Software Engineer. The plugins stay unmodified. No routine changed, and no lock text was touched. The Software Engineer's patch is in `/workspace/state/software/plugin-integration-2026-10-21.md`, in sections 4 (the diffs) and 5 (the launch-prompt lines).
 
-## 0. Where the files actually are
-- **Continual Learning is installed** (Skill loader loads it, like cursor-team-kit, cli-for-agents and cursor-sdk) but its files are not visible to Shell, so `find` returns nothing. Behaviour notes come from upstream `cursor/plugins/continual-learning` v1.0.0 (copy in `/workspace/tmp/cto/src/continual-learning/`). Resolve plugin names through the skill catalog, never `find`. Owner: Software only, on ask (Akash 2026-10-21).
-- **Team Kit, CLI for Agents and Cursor SDK** also aren't on the box (Software §0). Scratch copies are in `/workspace/tmp/software/src/`.
-- **Agent Compatibility (`check-agent-compatibility`) *is* on the box**, at `/home/box/agent-data/plugins/cache/cursor-public/agent-compatibility/<ID>/`. It's a separate plugin from cli-for-agent, and Software's patch doesn't cover it. It's covered below.
-- **PR Review Canvas (standalone)** is on the box, at `…/cursor-public/pr-review-canvas/`. Decision: it wins over the Team Kit copy, and runs only when Akash asks.
-- **pstack** is on the box, auto-updating and never pinned. It now ships `ketchup`, so the `pstack-wiring.md` row that calls it "not found" is stale (see 4f).
-- **Disk transcripts:** `~/.cursor/projects/workspace/agent-transcripts/` has 18 CLI-probe sessions, the newest from 2026-10-16 23:38 PT (e.g. "Reply with exactly: CLI_OK"). They aren't fleet-seat chats. The live fleet corpus is cursor `ReadTranscript`, which CTO M3 already uses.
+## Where the plugin files are
 
-## (a) What each plugin contains
-1. **Continual Learning v1.0.0** (<PERSON>, MIT) has three parts:
-   - a `stop` hook (`bun run hooks/continual-learning-stop.ts`). It counts completed turns and, after ≥10 turns, ≥120 min and an advanced transcript mtime, emits a `followup_message` telling the agent to run the skill. Trial mode (3 turns / 15 min for 24 h) applies only if `CONTINUAL_LEARNING_TRIAL_MODE` is set. It writes state to `./.cursor/hooks/state/continual-learning.json` in the **current working directory**;
-   - the skill `continual-learning` (`disable-model-invocation: true`: explicit or hook-triggered only), which is orchestration-only and just calls the subagent;
-   - the subagent `agents-memory-updater` (model inherit). It reads or creates **`AGENTS.md` in cwd**, scans only new or changed `~/.cursor/projects/<workspace-slug>/agent-transcripts/*`, and keeps two sections, `## Learned User Preferences` and `## Learned Workspace Facts`, with ≤12 plain bullets each and no metadata. It refreshes `.cursor/hooks/state/continual-learning-index.json`, excludes secrets, PII and one-offs, and otherwise replies exactly `No high-signal memory updates.`
-   It has no rules, commands or MCP. **Net:** it's a Cursor-IDE/CLI-session memory loop for one repo's AGENTS.md. It can't see fleet seat transcripts, it never writes skills, and it would create two new files in whatever cwd the hook fires in.
-2. **pstack** (already fused; SoT `trust/pstack-wiring.md`). The learning-related skills are:
-   - `reflect`: 3 reviewers over the *active* transcript, with learnings routed to edits on existing skills;
-   - `correct`: makes repeated mistake classes impossible, trying architecture → types → lint → test, with docs last;
-   - `automate-me`: writes a personal `-mode` skill from transcripts;
-   - `recall`: a context brief from your own chats plus the shared record.
-   All four are `disable-model-invocation`. It auto-updates and is never pinned.
-3. **Cursor Team Kit 1.2.0** has 18 skills, 2 agents (`ci-watcher`, `thermo-nuclear-code-quality-review`) and 2 alwaysApply rules (`no-inline-imports`, `typescript-exhaustive-switch`). Full table: Software §1. The only learning skill is `workflow-from-chats`, which mines the last 7 days of Cursor chats into skills, rules or docs, with confidence ratings.
-4. **CLI for Agents 1.0.0** is one skill, `cli-for-agents`: a design and review checklist for agent-friendly CLIs (flags, layered `--help`, stdin, actionable errors, idempotency, `--dry-run`/`--yes`). **Agent Compatibility** is one skill, `check-agent-compatibility`, plus 4 fast read-only agents (scan via the published CLI, startup, validation, docs reliability). It returns one `Agent Compatibility Score` and `Top fixes`, and it needs a checkout.
-5. **Cursor SDK 1.0.0** is one skill, `cursor-sdk`, with 7 references for `@cursor/sdk` (Agent.prompt/create/resume, runtimes, auth with `CURSOR_API_KEY`, streaming, MCP, CI/webhook patterns). It's **reference-only**; CloudAgent stays the only launcher.
+| Plugin | Location and notes |
+|---|---|
+| Continual Learning | Installed and loaded by the skill loader, but its files are not visible to the shell, so `find` returns nothing. Its behavior comes from upstream version 1.0.0, with a copy in `/workspace/tmp/cto/src/continual-learning/`. Resolve plugin names through the skill catalog and never through `find`. |
+| Team Kit, CLI for Agents, Cursor SDK | Also not on the box. Scratch copies are in `/workspace/tmp/software/src/`. |
+| Agent Compatibility (`check-agent-compatibility`) | On the box, under the plugin cache. It is a separate plugin from CLI for Agents, and the Software Engineer's patch does not cover it. |
+| PR Review Canvas (standalone) | On the box. It wins over the Team Kit copy, and runs only when the owner asks. |
+| pstack | On the box, auto-updating and never pinned. It now ships `ketchup`, so the `pstack-wiring.md` row that calls it "not found" was stale. |
+| Disk transcripts | The directory `~/.cursor/projects/workspace/agent-transcripts/` holds 18 CLI probe sessions, the newest from 2026-10-16. They are not fleet-seat chats. The live fleet corpus is the Cursor `ReadTranscript` tool, which the CTO's module M3 already uses. |
 
-## (b) Ownership (one owner per job)
-| Skill | Owning bot | When used | Harness line |
-|---|---|---|---|
-| Team Kit author-side skills (loop-on-ci, fix-ci, review-and-ship, make-pr-easy-to-review, deslop, fix-merge-conflicts, check-compiler-errors, control-cli/ui, run-smoke-tests, verify-this, thermo-nuclear) | Software (in the cloud VM). Integration's and Research's PRs go through the same launch prompt only if their harness names them | per launch, on the `skills:` line | SWE Connectors row (Software 4a) |
-| `get-pr-comments` | CTO (gate input) · Software (author follow-up) | before `interrogate` | cto-harness (Software 4b) + merge-gate.md (4c) |
-| `interrogate` (pstack) | CTO verdict; Software runs it | Medium/Hard PRs | unchanged (merge-gate step 1-2) |
-| PR Review Canvas (standalone plugin) | CTO | only when Akash asks for a big-PR walkthrough | cto-harness (Software 4b) |
-| `cli-for-agents` | Software (scripts and CLIs) and Integration (when a plugin scaffold adds a CLI); Akash 2026-10-28: "Integration keeps cli-for-agents as well" | when a CLI or script changes | SWE row (Software 4a); Integration harness row 40 |
-| `check-agent-compatibility` | Integration (primary) · Software on ask for its repos | Integration: before the publish ask (step 4). Software: on ask only | Integration row (4d) + SWE row (4e) |
-| `cursor-sdk` | nobody (reference only) | never as a launcher; SDK use = separate proposal + Akash's yes | SWE row (Software 4a) |
-| **`continual-learning` + `agents-memory-updater`** | **Software** (repo `AGENTS.md` only) | on ask only (Akash/CTO/CoS), on a named repo | SWE row (4e) + cloud-launch guard (4g) |
-| fleet harness/skill learning | CoS via `feedback-pipeline.md`; Research harness-iface critiques | existing Fri optimize + CTO Mon M3 | feedback-pipeline line (4h) |
-| `reflect` / `correct` (pstack) | CTO healthcheck (after an Andon or repeat / monthly M3); CoS encodes | unchanged | pstack-wiring rows 81-82 (unchanged) |
-| `workflow-from-chats`, `automate-me`, `recall`, `weekly-review`, `what-did-i-get-done`, `new-branch-and-pr`, `ci-watcher`, TK `pr-review-canvas` | nobody (not wired) | – | pstack-wiring rows (4f) |
+## What each plugin contains
 
-**Continual Learning owner = Software Engineer, repo-scoped, on ask only.** Reasons:
-- Its only output is a repo-root `AGENTS.md`, which is product-repo content. Software owns `/Application/Software/cloud-PR` and the repos (Pi, kalshi-mcp), so it fits an existing leaf with no tree edit. The resulting PR goes through the normal gate.
-- It can't see fleet transcripts. It reads `~/.cursor/projects/<slug>/agent-transcripts`, and on the box those are frozen CLI probes; in a fresh cloud VM it sees only that session. So it can't be the fleet learning loop.
-- Research harness-iface is critique-only, never writes, and its target is `workflows/`, not repos.
-- CoS already owns fleet learning (`feedback-pipeline` → UpdateMemory / harness encode). Giving CoS AGENTS.md as well would create a second memory surface, which breaks growth rule 5 ("each rule lives once").
+**Continual Learning 1.0.0** has three parts.
 
-## (c) Overlap resolutions (one winner per job)
-| Job | Winner | Losers / role |
+- A `stop` hook. It counts completed turns and, after at least 10 turns, at least 120 minutes and a newer transcript, it asks the agent to run the skill. A trial mode (3 turns and 15 minutes, for 24 hours) applies only if `CONTINUAL_LEARNING_TRIAL_MODE` is set. It writes its state to `./.cursor/hooks/state/continual-learning.json` in the current working directory.
+- The skill `continual-learning`, which runs only when invoked explicitly or by the hook. It only calls the subagent.
+- The subagent `agents-memory-updater`. It reads or creates `AGENTS.md` in the working directory and scans only new or changed transcripts. It keeps two sections, "Learned User Preferences" and "Learned Workspace Facts", with at most 12 plain bullets each. It excludes secrets, personal information and one-offs, and otherwise replies "No high-signal memory updates."
+
+In short, it is a memory loop for one repository's `AGENTS.md`, driven by Cursor IDE and CLI sessions. It cannot see fleet seat transcripts, it never writes skills, and it would create two new files in whatever directory the hook fires in.
+
+**pstack** is already fused into the harness, and `pstack-wiring.md` is its source of truth. Its learning skills are `reflect` (three reviewers over the active transcript, with learnings routed to edits of existing skills), `correct` (makes repeated classes of mistake impossible, trying architecture, then types, lint and tests, with documentation last), `automate-me` (writes a personal skill from transcripts) and `recall` (a context brief from your own chats and the shared record). All four run only when invoked, and pstack auto-updates and is never pinned.
+
+**Cursor Team Kit 1.2.0** has 18 skills, 2 agents (`ci-watcher` and `thermo-nuclear-code-quality-review`) and 2 always-on rules (`no-inline-imports` and `typescript-exhaustive-switch`). Its only learning skill is `workflow-from-chats`, which mines the last 7 days of Cursor chats into skills, rules or documents, with confidence ratings.
+
+**CLI for Agents 1.0.0** is one skill, `cli-for-agents`. It is a design and review checklist for agent-friendly command-line tools covering flags, layered help, stdin, actionable errors, idempotency, and `--dry-run` and `--yes`.
+
+**Agent Compatibility** is one skill, `check-agent-compatibility`, with four fast read-only agents that scan with the published CLI and check startup, validation and documentation reliability. It returns one Agent Compatibility Score and a list of top fixes, and it needs a checkout.
+
+**Cursor SDK 1.0.0** is one skill, `cursor-sdk`, with 7 references for `@cursor/sdk`: creating, resuming and prompting agents, runtimes, authentication with `CURSOR_API_KEY`, streaming, MCP, and CI and webhook patterns. It is reference only, and CloudAgent remains the only launcher.
+
+## Ownership
+
+Each job has one owner.
+
+| Skill | Owner | When it is used |
 |---|---|---|
-| Fleet lessons → harness/skill/routing | `feedback-pipeline.md` (CoS encodes; CTO M3 + `reflect`/`correct` feed it; Research iface critiques) | `continual-learning`, `workflow-from-chats` and `automate-me` never write `workflows/`, skills or fleet memory |
-| Akash's preferences across conversations | Grok Bot memory (UpdateMemory / RecallMemory) | the `Learned User Preferences` bullets in a repo AGENTS.md must hold repo-relevant conventions only. Akash-personal prefs get dropped in PR review (the plugin itself is unchanged) |
-| A repeated agent mistake on a repo | pstack `correct` (structure: arch/type/lint/test) | `continual-learning` is only for residual durable facts that can't be enforced. Order on an ask: `check-agent-compatibility` → `correct` → `continual-learning` |
-| A one-session lesson after an Andon | pstack `reflect` (CTO, proposals → CoS) | `continual-learning` isn't a reflect substitute |
-| Catch-up / resume | pstack `session-pickup` (adopted) | `recall` stays skip (corpus frozen) |
-| PR review verdict | `interrogate` (+ `get-pr-comments` as input) | Team Kit review skills are author-side (Software §3) |
-| Big-PR walkthrough | standalone PR Review Canvas, on Akash's ask | Team Kit `pr-review-canvas` isn't used |
-| Repo agent-readiness score | `check-agent-compatibility` | `cli-for-agents` = CLI-specific checklist (complementary) |
-| Agent launching | CloudAgent tool | `cursor-sdk` is reference only |
+| Team Kit author-side skills (`loop-on-ci`, `fix-ci`, `review-and-ship`, `make-pr-easy-to-review`, `deslop`, `fix-merge-conflicts`, `check-compiler-errors`, `control-cli`, `control-ui`, `run-smoke-tests`, `verify-this` and `thermo-nuclear`) | The Software Engineer, in the cloud VM. Pull requests from the Integration and Research seats use them only if those seats' harnesses name them. | Per launch, on the `skills:` line. |
+| `get-pr-comments` | The CTO, as a gate input, and the Software Engineer for author follow-up | Before `interrogate`. |
+| `interrogate` (pstack) | The CTO gives the verdict, and the Software Engineer runs it | Medium and Hard pull requests. This is unchanged. |
+| PR Review Canvas (standalone plugin) | The CTO | Only when the owner asks for a walkthrough of a big pull request. |
+| `cli-for-agents` | The Software Engineer for scripts and CLIs, and the Integration Engineer when a plugin scaffold adds a CLI. On 2026-10-28 the owner said that Integration keeps `cli-for-agents` as well. | When a CLI or script changes. |
+| `check-agent-compatibility` | The Integration Engineer, primarily, and the Software Engineer on request for its repositories | Integration runs it before the publish request. Software runs it on request only. |
+| `cursor-sdk` | Nobody, because it is reference only | Never as a launcher. Using the SDK needs a separate proposal and the owner's yes. |
+| `continual-learning` and `agents-memory-updater` | The Software Engineer, for a repository's `AGENTS.md` only | On request only (from the owner, the CTO or the Chief of Staff), on a named repository. |
+| Learning for the fleet's harnesses and skills | The Chief of Staff, through `feedback-pipeline.md`, with the Research Engineer's harness interface critiques | The existing Friday optimization and the CTO's Monday module M3. |
+| `reflect` and `correct` (pstack) | The CTO's healthcheck, after an Andon stop or a repeat, and monthly in M3. The Chief of Staff encodes. | Unchanged. |
+| `workflow-from-chats`, `automate-me`, `recall`, `weekly-review`, `what-did-i-get-done`, `new-branch-and-pr`, `ci-watcher` and the Team Kit `pr-review-canvas` | Nobody, because they are not wired | Not used. |
 
-## (d) Patch text — one batch. Apply order: 4a-4c (Software, fixed) → 4d-4i (CTO additions)
-| # | File | Applies | Akash? | Lock check |
-|---|---|---|---|---|
-| 4a | `workflows/software-engineer-harness/SKILL.md` | CoS | no | not a locked file |
-| 4b | `workflows/cto-harness/SKILL.md` (2 lines) | CoS | no | not locked |
-| 4b' | `workflows/shared-agent-harness/SKILL.md` (1 pointer line) | CoS | no | locked file: simulated insert → 47/47 lock lines still match (2026-10-21 15:38 PT) |
-| 4c | `cto/projects/merge-gate.md` | CTO (own sub-harness, growth rule 7) — APPLIED 2026-10-21 | no | not locked; the Gate steps and Pi sentence are left verbatim |
-| 4d | `workflows/integration-engineer-harness/SKILL.md` | CoS | no | not locked |
-| 4e | `workflows/software-engineer-harness/SKILL.md` (+1 row, after Software's rows) | CoS | no | not locked |
-| 4f | `trust/pstack-wiring.md` | CoS | no | not locked |
-| 4g | `cto/projects/cloud-launch.md` | CTO (own) — APPLIED 2026-10-21 | no | not locked |
-| 4h | `trust/feedback-pipeline.md` | CoS | no | not locked |
-| 4i | `workflows/cto-healthcheck/SKILL.md` + `cto/projects/healthcheck/M8-rules.md` | CoS (skill, pending) · CTO (M8 file — APPLIED 2026-10-21) | no | not locked |
+### Why the Software Engineer owns Continual Learning
 
-**4a, 4b, 4b'**: exactly as in Software §4a, §4b and §4c. The Shared pointer line already says "e.g." and "each role harness says when", so it covers Continual Learning and Agent Compatibility too. **No second Shared line.**
+It is repository-scoped and runs on request only, for these reasons:
 
-### 4c. merge-gate.md (the two gate lines, same text as 4b)
-```diff
-@@ ## Gate (all true; plan v2 5.6, verbatim)
- 5. After merge on Pi: **deploy-proof is a second gate** (the #104 lesson): …
-+
-+## Plugin inputs (CTO 2026-10-21; same two lines as cto-harness Park)
-+- Gate input: run `get-pr-comments` (cursor-github MCP reads) before `interrogate`. Team Kit review-and-ship/fix-ci/loop-on-ci/make-pr-easy-to-review are author-side, never a second gate; `pr-review-canvas` only on Akash's big-PR walkthrough ask.
-+- On overlap `interrogate` wins and decides the verdict; the trust card `Review:` line notes any conflicting Team Kit finding. No Team Kit skill runs in the Mon healthcheck; M8 only checks skill references are consistent.
-@@ ## Changelog
-+- 2026-10-21 plugin inputs added (plugin-integration-2026-10-21.md).
-```
-(This duplicates two lines between core and sub-harness, which the parent directed. M8 check 7 keeps them byte-identical.)
+- Its only output is a repository-root `AGENTS.md`, which is product-repository content. The Software Engineer owns `/Application/Software/cloud-PR` and the repositories, so the work fits an existing leaf without a tree edit, and the resulting pull request goes through the normal gate.
+- It cannot see fleet transcripts. It reads `~/.cursor/projects/<slug>/agent-transcripts`, which holds only frozen CLI probes on the box, and in a fresh cloud VM it sees only that session. So it cannot be the fleet's learning loop.
+- The Research Engineer's harness interface review only critiques and never writes, and its target is `workflows/`, not repositories.
+- The Chief of Staff already owns fleet learning through `feedback-pipeline`, `UpdateMemory` and harness encodes. Giving it `AGENTS.md` as well would create a second memory surface, which breaks growth rule 5 ("each rule lives once").
 
-### 4d. integration-engineer-harness (+1 Connectors row)
-```diff
-@@ ## Connectors — Specific
- | Cursor CLI `agent` | Long scaffold loops | CLI | Launch-prompt shape | Scaffold proof |
-+| Agent Compatibility + cli-for-agents (names only) | Before step 4 publish ask on a plugin repo (bambu-mcp, kalshi-mcp package); `cli-for-agents` when a scaffold adds a CLI | cloud VM, `skills:` line | Read-only scan; fixes go via a normal PR; never publish | `Agent Compatibility Score` + Top fixes in the handoff |
-```
+## Overlaps and winners
 
-### 4e. software-engineer-harness (+1 Connectors row, after Software's Cursor SDK row)
-```diff
-+| Continual Learning + Agent Compatibility (on ask only) | Named repo agent-readiness: `check-agent-compatibility` → pstack `correct` for repeat mistakes → `continual-learning` for leftover durable facts | cloud VM, `skills:` line | One PR touching only `AGENTS.md`; never commit `.cursor/hooks/state/`; no secrets/PII/Akash-personal prefs (those stay in Grok Bot memory); never fleet skills/`workflows/` | PR diff + Gate |
-```
+| Job | Winner | Others |
+|---|---|---|
+| Turning fleet lessons into harness, skill or routing changes | `feedback-pipeline.md`. The Chief of Staff encodes, and the CTO's M3, `reflect`, `correct` and the Research Engineer's critiques feed it. | `continual-learning`, `workflow-from-chats` and `automate-me` never write `workflows/`, skills or fleet memory. |
+| The owner's preferences across conversations | Grok Bot memory (`UpdateMemory` and `RecallMemory`) | The "Learned User Preferences" bullets in a repository's `AGENTS.md` must hold repository conventions only. Personal preferences of the owner are dropped in pull request review, and the plugin itself is unchanged. |
+| A repeated agent mistake on a repository | pstack `correct`, which fixes structure through architecture, types, lint and tests | `continual-learning` is only for leftover durable facts that cannot be enforced. The order on a request is `check-agent-compatibility`, then `correct`, then `continual-learning`. |
+| A one-session lesson after an Andon stop | pstack `reflect`, run by the CTO, with proposals to the Chief of Staff | `continual-learning` is not a substitute for `reflect`. |
+| Catching up or resuming | pstack `session-pickup`, which is adopted | `recall` stays skipped, because the corpus is frozen. |
+| The verdict on a pull request review | `interrogate`, with `get-pr-comments` as an input | The Team Kit review skills are author-side. |
+| A walkthrough of a big pull request | The standalone PR Review Canvas, on the owner's request | The Team Kit `pr-review-canvas` is not used. |
+| A score for a repository's readiness for agents | `check-agent-compatibility` | `cli-for-agents` is a complementary, CLI-specific checklist. |
+| Launching agents | The CloudAgent tool | `cursor-sdk` is reference only. |
 
-### 4f. pstack-wiring.md §5.7 (edit 2 rows, add 1 row)
-```diff
--| recall, teach | skip | skip | transcript mirror is frozen; teaching is Professor's seat (retired) |
-+| recall, teach | skip | skip | transcript mirror is frozen; teaching is Professor's seat (retired). Same for Team Kit `workflow-from-chats` and Continual Learning: fleet lessons go only through `feedback-pipeline.md`; `continual-learning` = Software, repo `AGENTS.md` on ask |
--| ketchup | planned | not adopted by name | [UNKNOWN] not found in the installed 0.15.15 copy; auto-update will surface it if it exists |
-+| ketchup | planned | not adopted by name | present in the installed copy (2026-10-21); not wired. Akash names it to adopt |
-```
-(`automate-me` is already in the `make-bot-ui, setup-<PERSON>, automate-me, bro` skip row. No change there.)
+## The patch batch
 
-### 4g. cloud-launch.md (Constraints + pstack rows)
-```diff
--| Constraints | Parked verbs, account/repo locks, **env id** matched to the repo |
-+| Constraints | Parked verbs, account/repo locks, **env id** matched to the repo; no `.cursor/hooks/state/` and no unrequested `AGENTS.md` edit in the diff (Continual Learning stop hook) |
--| pstack | `pstack: /poteto-mode; skills: <names only>` (never versions) |
-+| pstack | `pstack: /poteto-mode; skills: <names only>` (never versions; pstack and plugin skills per the seat's harness) |
-```
+The patches apply in order: 4a to 4c (the Software Engineer's, fixed) and then 4d to 4i (the CTO's additions). None needs the owner's approval, because no locks or routines are touched.
 
-### 4h. feedback-pipeline.md (1 line after the Sources table)
-```diff
- | Andon / Stuck→route miss | on event | handoffs |
-+Plugin chat-miners (Continual Learning, Team Kit `workflow-from-chats`, pstack `automate-me`) are not training sources and never write `workflows/`, skills or bot memory; repo `AGENTS.md` = Software on ask (pstack-wiring §5.7).
-```
+| Patch | File | Applied by | Lock check |
+|---|---|---|---|
+| 4a | `workflows/software-engineer-harness/SKILL.md` | Chief of Staff | Not a locked file. |
+| 4b | `workflows/cto-harness/SKILL.md` (2 lines) | Chief of Staff | Not locked. |
+| 4b' | `workflows/shared-agent-harness/SKILL.md` (1 pointer line) | Chief of Staff | A locked file. A simulated insert left all 47 of 47 lock lines matching (2026-10-21). |
+| 4c | `cto/projects/merge-gate.md` | The CTO, applied on 2026-10-21 | Not locked. The Gate steps and the Pi sentence are left verbatim. |
+| 4d | `workflows/integration-engineer-harness/SKILL.md` | Chief of Staff | Not locked. |
+| 4e | `workflows/software-engineer-harness/SKILL.md` (one extra row after the Software Engineer's rows) | Chief of Staff | Not locked. |
+| 4f | `trust/pstack-wiring.md` | Chief of Staff | Not locked. |
+| 4g | `cto/projects/cloud-launch.md` | The CTO, applied on 2026-10-21 | Not locked. |
+| 4h | `trust/feedback-pipeline.md` | Chief of Staff | Not locked. |
+| 4i | `workflows/cto-healthcheck/SKILL.md` and `cto/projects/healthcheck/M8-rules.md` | The Chief of Staff for the skill (pending), and the CTO for the M8 file (applied on 2026-10-21) | Not locked. |
 
-### 4i. CTO healthcheck M8: plugin reference consistency
-`workflows/cto-healthcheck/SKILL.md` (CoS):
-```diff
--| M8 rules consistency (contradictions, duplicates, stale refs, lock hashes) | `healthcheck/M8-rules.md` | CoS (the CEO seat) encodes; removals → Akash |
-+| M8 rules consistency (contradictions, duplicates, stale refs, lock hashes, plugin refs) | `healthcheck/M8-rules.md` | CoS (the CEO seat) encodes; removals → Akash |
-```
-`cto/projects/healthcheck/M8-rules.md` (CTO):
-```diff
- 6. Known contradictions from 2026-10-17 must stay fixed: …
-+7. Plugin references: every plugin skill named in a harness, `pstack-wiring.md`, `merge-gate.md` or `cloud-launch.md` resolves in the Skill loader / agent skill catalog (the skills list the seat sees at runtime). Plugin skills are not visible to Shell, so never use `find` for this; a name missing from the catalog is listed UNRESOLVED. Gate lines in cto-harness and merge-gate.md are byte-identical. No harness copies plugin content or pins a version. `interrogate` is the only gate. No stray `/workspace/AGENTS.md` or `.cursor/hooks/state/` on the box.
-```
+Patches 4a, 4b and 4b' are exactly as in the Software Engineer's sections 4a, 4b and 4c. The shared pointer line already says "e.g." and "each role harness says when", so it also covers Continual Learning and Agent Compatibility, and no second shared line is needed.
 
-## (e) Routine changes
-**None.**
-- Continual Learning runs on ask inside Software's existing cloud-launch path, not on a cadence.
-- The M8 check rides the existing Mon 08:49 PT healthcheck.
-- No new review surface.
-- I didn't consider "external platform first", because no routine is being created.
+### What each remaining patch changes
+
+- **4c, merge gate.** Adds a "Plugin inputs" section with two lines, the same as the CTO harness's park list. First, run `get-pr-comments` before `interrogate`. The Team Kit skills `review-and-ship`, `fix-ci`, `loop-on-ci` and `make-pr-easy-to-review` are author-side and never a second gate, and `pr-review-canvas` runs only on the owner's request for a big-pull-request walkthrough. Second, on overlap `interrogate` wins and decides the verdict, and the trust card's Review line notes any conflicting Team Kit finding. No Team Kit skill runs in the Monday healthcheck, and M8 only checks that skill references are consistent. The two lines are duplicated between the core and the sub-harness on the parent's direction, and M8 check 7 keeps them byte-identical.
+- **4d, Integration Engineer harness.** Adds a row to its connector-specific section for Agent Compatibility and `cli-for-agents`, by name only. They run before the publish request on a plugin repository (bambu-mcp or the kalshi-mcp package), and `cli-for-agents` runs when a scaffold adds a CLI. The scan is read-only, fixes go through a normal pull request, and nothing is ever published. The proof is the Agent Compatibility Score and the top fixes in the handoff.
+- **4e, Software Engineer harness.** Adds a row for Continual Learning and Agent Compatibility, on request only. For a named repository, the order is `check-agent-compatibility`, then pstack `correct` for repeated mistakes, then `continual-learning` for leftover durable facts. It runs in the cloud VM on the `skills:` line. It produces one pull request that touches only `AGENTS.md`, never commits `.cursor/hooks/state/`, contains no secrets, personal information or personal preferences of the owner (those stay in Grok Bot memory), and never touches fleet skills or `workflows/`. The proof is the pull request diff and the gate.
+- **4f, pstack wiring.** Edits two rows of section 5.7 and adds one. The `recall` and `teach` row gains the note that the Team Kit `workflow-from-chats` skill and Continual Learning are excluded, that fleet lessons go only through `feedback-pipeline.md`, and that `continual-learning` belongs to the Software Engineer for a repository's `AGENTS.md` on request. The `ketchup` row now says that it is present in the installed copy (2026-10-21) but not wired, and that the owner names it to adopt it.
+- **4g, cloud launch.** The Constraints field adds that the diff must not contain `.cursor/hooks/state/` or an unrequested `AGENTS.md` edit, because of the Continual Learning stop hook. The pstack field now says that pstack and plugin skills come from the seat's harness.
+- **4h, feedback pipeline.** Adds one line after the sources table. The plugin chat miners (Continual Learning, the Team Kit `workflow-from-chats` and pstack's `automate-me`) are not training sources and never write `workflows/`, skills or bot memory. A repository's `AGENTS.md` is written by the Software Engineer on request.
+- **4i, CTO healthcheck M8.** The M8 row in the healthcheck skill adds plugin references to its list of checks. The M8 document gains check 7, on plugin references, which is described in the M8 document itself.
+
+## Routine changes
+
+There are none. Continual Learning runs on request inside the Software Engineer's existing cloud-launch path, and not on a schedule. The M8 check rides the existing Monday 8:49 am Pacific healthcheck, and there is no new review surface. An external platform was not considered, because no routine is being created.
 
 ## Totals
-- Harness core lines added: SWE +3 (Software) +1 (4e); CTO +2; Shared +1; Integration +1; cto-healthcheck 0 (one row edited).
-- State files: merge-gate.md +4, M8 +1, feedback-pipeline +1, pstack-wiring 2 rows edited, cloud-launch 2 rows edited.
-- No lock line changes. No routine changes.
 
-## Needs Akash
-1. **Continual Learning's stop hook fires in any Cursor session where the plugin is enabled.** That includes his own IDE, where it will write `AGENTS.md` + `.cursor/hooks/state/` into whatever repo he has open. If cloud envs enable it, that's the same unknown as U7. Keep, or disable it for cloud envs? Enabling or disabling plugins is a parked plugin change.
-2. Whether to allow a new `AGENTS.md` in `<HANDLE>/raspberry-pi-fun` (there's none today) and kalshi-mcp. The default here is no file until someone asks.
-3. None of the batch needs approval: no locks or routines are touched. CoS can apply 4a-4i.
+- Lines added to harness cores: Software Engineer, 3 from its own patch and 1 from 4e. CTO, 2. Shared, 1. Integration, 1. The `cto-healthcheck` skill, 0, because one row was edited.
+- State files: 4 lines added to `merge-gate.md`, 1 to M8, and 1 to `feedback-pipeline.md`. 2 rows edited in `pstack-wiring.md` and 2 in `cloud-launch.md`.
+- No lock line changed, and no routine changed.
+
+## Decisions for the owner
+
+1. The stop hook of Continual Learning fires in any Cursor session where the plugin is enabled. That includes the owner's own IDE, where it writes `AGENTS.md` and `.cursor/hooks/state/` into whichever repository he has open. If cloud environments enable it, the same unknown applies as for item U7. Should it be kept, or disabled for cloud environments? Enabling or disabling plugins is a parked change.
+2. Whether to allow a new `AGENTS.md` in the raspberry-pi-fun repository (there is none today) and in kalshi-mcp. The default is no file until someone asks.
+3. None of the batch needs approval, because no locks or routines are touched. The Chief of Staff can apply patches 4a to 4i.
 
 ## Re-verify
-Resolve plugin skill names through the Skill loader / agent skill catalog (Shell can't see plugin files) and diff the loaded skill text against `/workspace/tmp/cto/src/` (upstream @699e1e74) and `/workspace/tmp/software/src/` when it's readable. Before applying 4b', re-run the lock check (47/47).
+
+Resolve plugin skill names through the skill loader and the agent skill catalog, because the shell cannot see plugin files. Diff the loaded skill text against `/workspace/tmp/cto/src/` (upstream commit 699e1e74) and `/workspace/tmp/software/src/` when it is readable. Before applying patch 4b', run the lock check again (47 of 47).
 
 ## Applied log
-- 2026-10-21 ~15:20 PT CTO applied 4c merge-gate.md, 4g cloud-launch.md, 4i M8-rules.md check 7 (reworded: resolve via Skill loader / agent skill catalog, not `find`, because plugin skills aren't visible to Shell). Lock check re-run after apply.
+
+On 2026-10-21 at about 3:20 pm Pacific, the CTO applied patch 4c (`merge-gate.md`), patch 4g (`cloud-launch.md`) and check 7 of patch 4i (`M8-rules.md`). Check 7 was reworded to resolve names through the skill loader and the agent skill catalog and not through `find`, because plugin skills are not visible to the shell. The lock check was run again after the changes were applied.

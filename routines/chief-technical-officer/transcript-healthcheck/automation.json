@@ -1,6 +1,6 @@
 {
   "name": "transcript-healthcheck",
-  "prompt": "Run [Transcript healthcheck](sand-workflow:transcript-healthcheck) for the last 24h (or since last weekday run). Mine fleet transcripts for friction and repeated corrections. Classify each hit for the feedback pipeline (/workspace/state/trust/feedback-pipeline.md): skill | bot | routine | routing. Propose only — do not CreateAgent, write skills, or create routines until Akash picks. If nothing to propose, stay silent (no filler). If there are proposals, tell Akash a short capsule (≤5 bullets) plus tagged proposals. Partner CEO when harness/routing encodes are needed; I own new-bot design and routine-efficacy.",
+  "prompt": "Run the transcript healthcheck for the last 24 hours, or since the last weekday run. Mine the fleet's transcripts for friction and repeated corrections.\n\nClassify each hit for the feedback pipeline as a skill, bot, routine or routing change. Propose only. Do not create an agent, write a skill or create a routine until the owner chooses.\n\nIf there is nothing to propose, stay silent and send no filler. If there are proposals, send the owner a short capsule of no more than five bullets, followed by the tagged proposals.\n\nPartner with the CEO when harness or routing encodes are needed. The CTO owns new-bot design and routine efficacy.",
   "schedule": "44 8 * * 1-5",
   "triggerPresentation": {
     "version": 1,

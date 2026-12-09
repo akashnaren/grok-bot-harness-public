@@ -1,134 +1,150 @@
-# Feedback pipeline
+# Feedback Pipeline
 
-How a correction becomes a lasting change to a rule, skill, route or routine.
+How Corrections Become Lasting Rule, Skill, Route and Routine Changes
 
-Not weight fine-tuning. Fleet learns like FSD: **interventions** (friction) → **clips** (evidence packs) → **policy update** (harness/skill/routing/routine patch) → **shadow validate** → keep or roll back.
+It is not weight fine-tuning. The fleet learns the way a self-driving system does. An intervention (a point of friction) becomes a clip (a pack of evidence), which produces a policy update (a patch to a harness, skill, route or routine), which is validated in shadow mode and then either kept or rolled back. This document is the source of truth for learning, and tables elsewhere point to it.
 
-SoT for learning. Tables elsewhere **point** here.
+## The analogy
 
-## Analogy
-| FSD | Fleet |
+| Self-driving system | Fleet |
 |---|---|
-| Intervention / disengage | Akash correction, friction quote, Andon, wrong owner |
-| Training clip | Row in `feedback/log.tsv` + evidence under `feedback/interventions/` |
-| Neural net update | Harness / skill / routing / routine rewrite |
-| Safety envelope | Parked verbs, money locks, account ids — **never auto** |
-| Shadow / replay | Next routine fire or blind organic check |
-| Fleet training night | Fri: workforce review → harness optimize consumes open interventions |
+| An intervention or disengagement | A correction from the owner, a quoted point of friction, an Andon stop, or the wrong owner |
+| A training clip | A row in `feedback/log.tsv` with evidence under `feedback/interventions/` |
+| A neural network update | A rewrite of a harness, skill, route or routine |
+| The safety envelope | Parked actions, money locks and account ids. These are never automatic. |
+| Shadow mode or replay | The next routine run, or a blind organic check |
+| The fleet training night | On Friday, the workforce review and the harness optimization consume the open interventions. |
 
 ## Who owns what
+
 | Step | Owner |
 |---|---|
-| Capture miss | Any seat → append log + hand CoS |
-| Label + train pack | **CoS** |
-| Auto-encode (High) | **CoS** same day or Fri train night |
-| Propose-only (Low / safety) | CoS → Akash widget |
-| New bot / exclusive lane | CTO designs (census first); CoS harness |
-| Routine efficacy flags | CTO (healthcheck M2); CoS encode |
-| Blind validate | CoS rubric; candidate blind |
-| Safety / money / park changes | **Akash only** |
+| Capture a miss | Any seat appends to the log and hands it to the Chief of Staff. |
+| Label and build the training pack | The Chief of Staff. |
+| Automatic encode (high confidence) | The Chief of Staff, on the same day or on the Friday training night. |
+| Propose only (low confidence or safety) | The Chief of Staff proposes, and the owner decides through a widget. |
+| A new bot or an exclusive lane | The CTO designs it, after a census, and the Chief of Staff writes the harness. |
+| Flags on routine efficacy | The CTO raises them in healthcheck module M2, and the Chief of Staff encodes. |
+| Blind validation | The Chief of Staff provides the rubric, and the candidate stays blind. |
+| Changes to safety, money or parked actions | The owner only. |
 
-## Pipeline
-```
-Perceive  — friction sources (below)
-    │
-Judge   — class + confidence tier (auto vs ask)
-    │
-Act     — encode strongest fit OR propose
-    │
-Feedback — validate next run; keep if cheaper/safer else roll back
-```
+## The pipeline
 
-### 1. Capture (intervention)
-One line in `/workspace/state/feedback/log.tsv`:
-`ts | seat | expected | actual | class | encode_path | status`
+1. **Perceive.** Collect the friction from the sources below.
+2. **Judge.** Assign a class and a confidence tier, which decides whether to act automatically or ask.
+3. **Act.** Encode the strongest fit, or propose it.
+4. **Feedback.** Validate on the next run. Keep the change if it is cheaper or safer, and otherwise roll it back.
 
-Optional pack: `/workspace/state/feedback/interventions/YYYY-MM-DD-<slug>.md`
-(expected, actual, evidence quotes, candidate patch, confidence).
+### Step 1: Capture
 
-**Sources (training data):**
-| Source | Cadence | Path / owner |
+Each intervention is one line in `/workspace/state/feedback/log.tsv`, with the fields timestamp, seat, expected, actual, class, encode path and status.
+
+An optional pack goes in `/workspace/state/feedback/interventions/YYYY-MM-DD-<slug>.md`. It holds the expected and actual behavior, evidence quotes, a candidate patch and the confidence.
+
+| Source | Cadence | Where it goes |
 |---|---|---|
-| CTO healthcheck M3 (friction; transcripts only if corpus live, else BLIND once) | Mon 08:49 PT | `handoffs/cto-healthcheck-*` (old: `feedback/transcript-health-*`) |
-| CTO healthcheck M2 (routine efficacy + single responsibility) | Mon 08:49 PT | `handoffs/cto-healthcheck-*` (old: `trust/routine-healthcheck-*.md`) |
-| Workforce review | Fri 7:26pm PT | chat + handoffs |
-| Live correction | on event | chat → log |
-| `diff:` / bad model pick | on event | handoffs |
-| Andon / Stuck→route miss | on event | handoffs |
-Plugin chat-miners (Continual Learning, Team Kit `workflow-from-chats`, pstack `automate-me`) are not training sources and never write `workflows/`, skills or bot memory; repo `AGENTS.md` = Software on ask (pstack-wiring §5.7).
+| CTO healthcheck module M3 (friction). It reads transcripts only if the corpus is live, and otherwise marks itself blind once. | Mondays at 8:49 am Pacific | `handoffs/cto-healthcheck-*` (formerly `feedback/transcript-health-*`) |
+| CTO healthcheck module M2 (routine efficacy and single responsibility) | Mondays at 8:49 am Pacific | `handoffs/cto-healthcheck-*` (formerly `trust/routine-healthcheck-*.md`) |
+| Workforce review | Fridays at 7:26 pm Pacific | Chat and handoffs |
+| A live correction | On the event | From chat to the log |
+| A `diff:` rating or a bad model choice | On the event | Handoffs |
+| An Andon stop, or a miss when routing a stuck task | On the event | Handoffs |
 
-### 2. Classify
+Plugin chat miners are not training sources. These are Continual Learning, the Team Kit `workflow-from-chats` skill and the pstack `automate-me` skill. They never write to `workflows/`, skills or bot memory. The repository `AGENTS.md` is written by the Software Engineer on request (pstack-wiring, section 5.7).
+
+### Step 2: Classify
+
 | Class | Meaning |
 |---|---|
-| one-off | Log wiki note; no skill unless pattern forms |
-| recurring | ≥2 same miss or same instruction restated |
-| wrong-owner | Routing edge + handoff |
-| new-ability | Ladder below |
-| waste | Routine quiet/coarsen/kill rewrite |
+| One-off | Write a wiki note. Create no skill unless a pattern forms. |
+| Recurring | The same miss happened at least twice, or the same instruction was restated. |
+| Wrong owner | Fix the routing edge and write a handoff. |
+| New ability | Follow the ladder below. |
+| Waste | Quiet, coarsen, kill or rewrite the routine. |
 
-### 3. Confidence → act (autonomy)
-| Tier | Criteria | Act |
+### Step 3: Confidence and action
+
+| Tier | Criteria | Action |
 |---|---|---|
-| **High — AUTO** | recurring ≥2 **or** same fix already proposed once + clear owner; patch is thin (harness one-liner, quiet-rule, coarsen, routing edge, CU→script ≥2); **not** safety | Patch now; status=`encoded`; brief Akash after validate (or Fri digest) |
-| **Med — AUTO soft** | One strong evidence + clear owner; no safety | Patch + one-line notice to Akash |
-| **Low — ASK** | New bot, merge/cut seats, plugin install, unclear owner, novel ability | Widget; wait yes |
-| **Safety — NEVER AUTO** | Parked verbs, money move, account locks, Delete-agent, personal Gmail send, Agentic trade caps | Akash only |
+| High (automatic) | The miss recurred at least twice, or the same fix was already proposed once and the owner is clear. The patch is thin: a one-line harness change, a quiet rule, a coarsened routine, a routing edge, or turning a computer-use path used at least twice into a script. It does not touch safety. | Patch now and set the status to `encoded`. Brief the owner after validation, or in the Friday digest. |
+| Medium (automatic, soft) | There is one piece of strong evidence and a clear owner, and no safety issue. | Patch, with a one-line notice to the owner. |
+| Low (ask) | A new bot, merging or cutting seats, a plugin install, an unclear owner, or a novel ability. | Show a widget and wait for a yes. |
+| Safety (never automatic) | Parked actions, moving money, account locks, deleting an agent, sending from the owner's personal Gmail, and caps on automated trading. | The owner only. |
 
-### 4. Encode (strongest fit)
-wiki pattern PROBLEM+ROOT+FIX → harness one-liner (prefer Shared/House) → script/check → routine rewrite → new bot only if standing + no seat (CTO new-bot).
+### Step 4: Encode
 
-### 5. Validate
-- Name proof **before** done
-- Next fire or blind organic when behavior changed
-- Keep only if cheaper/safer; else roll back skill (wiki stays)
-- Log status: `encoded` | `validated` | `rolled-back` | `propose`
+Use the strongest fit, in this order:
 
-### 6. Close
-Tell Akash once (or Fri train digest). Delete the lecture.
+1. A wiki pattern that records the problem, root cause and fix.
+2. A one-line change to a harness, preferring the shared harness and the House rules.
+3. A script or a check.
+4. A routine rewrite.
+5. A new bot, only if the need is standing and no seat covers it (the CTO's new-bot process).
 
-## New ability ladder
-1. Thin skill/harness patch on existing seat → CoS (AUTO if High)
-2. Standing + cadence → routine on that seat (AUTO quiet/coarsen; ASK create standing)
-3. No exclusive lane → new bot (ASK)
-4. Never invent bot for one-shot
+### Step 5: Validate
 
-## Training night (Friday)
-| Order | Routine | Does |
+- Name the proof before calling the work done.
+- Check on the next run, or with a blind organic check if behavior changed.
+- Keep the change only if it is cheaper or safer. Otherwise roll the skill back. The wiki stays.
+- Log the status as `encoded`, `validated`, `rolled-back` or `propose`.
+
+### Step 6: Close
+
+Tell the owner once, or include it in the Friday training digest. Delete the lecture.
+
+## Ladder for a new ability
+
+1. A thin patch to a skill or harness on an existing seat. The Chief of Staff applies it automatically if confidence is high.
+2. A standing need with a cadence becomes a routine on that seat. Quieting and coarsening are automatic, and creating a standing routine needs approval.
+3. A need with no exclusive lane becomes a new bot, which needs approval.
+4. Never create a bot for a one-shot task.
+
+## Friday training night
+
+| Order | Routine | What it does |
 |---|---|---|
-| 1 | Workforce review 7:26pm | Ingest week's interventions; top misses; **apply High/Med AUTO**; ASK widget for Low/Safety; roster keep/park proposals only |
-| 2 | Harness skill optimize 4:15pm *(before or same Fri window — if both fire, optimize consumes open `encoded`/`propose` packs + Neural judgment bar)* | Patch workflows from train packs; score real-world decision quality; scorecard under handoffs |
+| 1 | Workforce review, 7:26 pm | Ingests the week's interventions and the top misses. Applies the high and medium automatic items. Shows a widget for low and safety items. Only proposes roster decisions to keep or park a seat. |
+| 2 | Harness and skill optimization, 4:15 pm | Patches workflows from the training packs and scores the quality of real-world decisions. Writes a scorecard under handoffs. If both routines fire in the same window, the optimization consumes the open `encoded` and `propose` packs and applies the neural judgment bar. |
 
-Note: optimize fires earlier Fri afternoon; workforce evening. Optimize still pulls open log rows; workforce closes the week + roster asks.
+The optimization fires earlier on Friday afternoon, and the workforce review in the evening. The optimization still pulls the open log rows, and the workforce review closes the week and asks the roster questions.
 
 ## Files
+
 | File | Role |
 |---|---|
-| `/workspace/state/feedback/log.tsv` | Intervention index |
-| `/workspace/state/feedback/interventions/` | Clip packs |
-| `/workspace/state/feedback/training-runs/YYYY-MM-DD.md` | Fri train digest |
-| `/workspace/state/wiki/patterns/` | Encoded patterns |
-| `/workspace/state/trust/routing-graph.json` | Owner edges |
-| `/workspace/state/trust/validation-pipeline.md` | Blind check |
-| `/workspace/state/handoffs/harness-skill-optimize-*.md` | Fri optimize scorecard |
+| `/workspace/state/feedback/log.tsv` | The index of interventions. |
+| `/workspace/state/feedback/interventions/` | The clip packs. |
+| `/workspace/state/feedback/training-runs/YYYY-MM-DD.md` | The Friday training digest. |
+| `/workspace/state/wiki/patterns/` | The encoded patterns. |
+| `/workspace/state/trust/routing-graph.json` | The owner edges. |
+| `/workspace/state/trust/validation-pipeline.md` | The blind check. |
+| `/workspace/state/handoffs/harness-skill-optimize-*.md` | The Friday optimization scorecard. |
 
-## How Akash gives feedback (low curve)
-- "Wrong owner: X should do Y" → routing (often AUTO)
-- "Never do Z again" → House/Shared park (**ASK** if new park)
-- "When A, do B" → skill/routine (AUTO if recurring)
-- "New bot for …" → CTO new-bot (**ASK**)
+## How the owner gives feedback
 
-One correction → one encode. You should not re-explain the same miss.
+| The owner says | It becomes |
+|---|---|
+| "Wrong owner: X should do Y" | A routing change, often automatic. |
+| "Never do Z again" | A parked action in the House rules or the shared harness. A new parked action needs approval. |
+| "When A, do B" | A skill or routine, automatic if it recurs. |
+| "New bot for …" | The CTO's new-bot process, which needs approval. |
+
+One correction leads to one encode, so the owner should not have to explain the same miss again.
 
 ## Discovery loops
-| Loop | Cadence | Auto? |
+
+| Loop | Cadence | Automatic? |
 |---|---|---|
-| CTO healthcheck M3 (friction) | Mon 08:49 PT | High/Med AUTO encode; Low propose |
-| CTO healthcheck M2 (routines) | Mon 08:49 PT | findings card to owner; removals → CoS then Akash; new-bot ASK |
-| Workforce review | Fri ~5pm (merged into team reports 2026-10-14) | Train night close + ASK widget |
-| Harness optimize | Fri 4:15pm | Consume packs; Neural judgment score |
-| After-miss encode | on event | High AUTO same day |
+| CTO healthcheck M3 (friction) | Mondays at 8:49 am Pacific | High and medium items are encoded automatically. Low items are proposed. |
+| CTO healthcheck M2 (routines) | Mondays at 8:49 am Pacific | Findings go to the owning seat in a card. Removals go to the Chief of Staff and then the owner. A new bot needs approval. |
+| Workforce review | Fridays at about 5 pm. It was merged into the team reports on 2026-10-14. | Closes the training night and shows a widget for approvals. |
+| Harness optimization | Fridays at 4:15 pm | Consumes the packs and scores neural judgment. |
+| Encode after a miss | On the event | High-confidence items are automatic on the same day. |
 
-Computer-use warehouse: `/workspace/state/scripts/` — promote ≥2 UI paths; never invent metrics.
+The warehouse of computer-use scripts is `/workspace/state/scripts/`. Promote a UI path that was used at least twice, and never invent metrics.
 
+## Update of 2026-10-11
 
-Update 2026-10-11 (Akash-approved rollout): the CTO owns ALL healthchecks as one weekly run (`cto-healthcheck`, modules M1-M7, Fri 09:13 PT + on event; **superseded 2026-10-19 (Akash): Mon 08:49 PT `routine-healthcheck` = full M1-M8 (M8 added 2026-10-17); Fri 09:13 PT `cto-tech-status` = tech status only**); CTO produces findings, CoS encodes (`/Executive/train`); the two old healthcheck skills are superseded by `cto-healthcheck` (pointer stubs, never deleted).
+The owner approved a rollout in which the CTO owns all healthchecks as one weekly run. That run is `cto-healthcheck`, with modules M1 to M7, on Fridays at 9:13 am Pacific and on events. The owner superseded this on 2026-10-19. The Monday 8:49 am Pacific `routine-healthcheck` is now the full run of modules M1 to M8 (M8 was added on 2026-10-17), and the Friday 9:13 am Pacific `cto-tech-status` covers tech status only.
+
+The CTO produces findings and the Chief of Staff encodes them (`/Executive/train`). The two older healthcheck skills are superseded by `cto-healthcheck`. They remain as pointer stubs and are never deleted.

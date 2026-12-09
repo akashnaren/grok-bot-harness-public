@@ -1,23 +1,24 @@
-# Harness interface
+# Harness Interface
 
-Critiques of the harness design, which the Chief of Staff turns into rules.
+Harness Design Critiques
 
 ## Triggers
-harness-iface, harness critique, Fri optimize research half, CoS/Akash ask.
 
-## Moved verbatim from the core
-### Harness iface (`/Application/Research/harness-iface`)
-Own literature + interface critique for fleet harnesses. On Fri optimize or CoS/Akash ask:
-1. Read Shared + `harness-ai-readable-standard` + `feedback-pipeline` + `responsibility-tree`.
-2. Critique gaps vs agent-skills / Cursor skills / MCP readability.
-3. Handoff ≤12 lines: keep | change | drop + ≤3 concrete patch proposals → `/workspace/state/handoffs/research-harness-iface-YYYY-MM-DD.md`.
-4. **Do not** rewrite `workflows/` yourself — CoS encodes. Papers path unchanged.
+Harness interface, harness critique, the research half of the Friday optimization, and requests from the Chief of Staff or the owner.
+
+## Procedure
+
+The Research Engineer owns the literature review and the interface critique for the fleet's harnesses. Run it on the Friday optimization or when the Chief of Staff or the owner asks.
+
+1. Read the shared harness, the AI-readable harness standard, the feedback pipeline and the responsibility tree.
+2. Critique the gaps against agent skills, Cursor skills and MCP readability.
+3. Write a handoff of at most 12 lines that says what to keep, what to change and what to drop, with at most three concrete patch proposals. Save it as `/workspace/state/handoffs/research-harness-iface-YYYY-MM-DD.md`.
+4. Do not rewrite `workflows/` directly. The Chief of Staff encodes the changes. The papers path is unchanged.
 
 ## Re-verify
-Read Shared + standard + feedback-pipeline + tree before critiquing (step 1). Proposals go to CEO only; CEO encodes.
+
+Read the shared harness, the standard, the feedback pipeline and the responsibility tree before critiquing. Proposals go to the CEO only, and the CEO encodes them.
 
 ## Handoff
-`/workspace/state/handoffs/research-harness-iface-YYYY-MM-DD.md` (<=12 lines).
 
-## Changelog
-- 2026-10-11 moved from core.
+The handoff file is `/workspace/state/handoffs/research-harness-iface-YYYY-MM-DD.md`, at most 12 lines long.

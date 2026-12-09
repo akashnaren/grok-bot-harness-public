@@ -1,55 +1,71 @@
-# Monday disk hygiene
+# Monday Disk Hygiene
 
-Monday disk hygiene check that reports disk health and lists cleanup candidates for approval.
+Monday Disk Health Report and Cleanup Candidates
 
-Copied verbatim from the routine file (the routine file itself is NOT edited). NEVER list = checklist item 4.
-
-## Age rule 2026-11-20 (replaces Hold 2026-11-09)
-Age rules (7-day keep, 14-day unused models, 60-day archive, cloud-agent-artifacts >7d) count from the date written inside the file, or from a real write after the latest restore (2026-11-19 03:28 PST). Box restores on 2026-11-06 and 2026-11-19 reset nearly all /workspace mtimes. A file with no in-file date and no write after the latest restore is kept and listed in the proof, never purged on mtime alone. A new big mtime cluster means another restore: treat it the same and tell the CTO. Execute SoT: routine checklist agents/<ID>/automations/KEEP-PRESSURE-monday.md. `/workspace/state/scripts/box-disk-health.sh` /tmp clean stays report-only. Scorecard: /workspace/state/handoffs/harness-skill-optimize-2026-11-20.md.
+It summarizes the routine checklist in `routines/storage-engineer/KEEP-PRESSURE-monday.md`, which stays unchanged. The list of protected paths in step 4 of that checklist is the rule for what must never be deleted.
 
 ## Triggers
-Monday disk hygiene, KEEP-PRESSURE, df, cache purge, TTL purge, box-disk-health.
 
-## Routine file (verbatim)
-# Monday keep-pressure (Disk Saver owns execute)
-# Source: /workspace/state/handoffs/research-disk-keep-pressure-2026-09-28.md
-# Server routine: weekly-disk-hygiene — Mon 7:59 PT (America/Los_Angeles)
-# CoS weekly-box-disk-health = audit/status only; quiet if same-day proof exists.
+Monday disk hygiene, keep-pressure, `df`, cache purge, TTL purge, and `box-disk-health`.
 
-## Checklist
-1. df -h / — note use%; ≥80% warn + skip heavy pulls; ≥90% Shared stop
-2. Auto-clean regenerable caches:
-   - cursor-agent versions NOT linked from ~/.local/bin/cursor-agent
-   - ~/.cursor/projects/workspace/agent-tools/ contents
-   - ~/.config/google-chrome-headless/scoped_dir*
-   - bun install cache only
-   - ~/mcp/*.bak-* when live sibling exists
-3. TTL purge:
-   - /workspace/*-tmp and /workspace/tmp (models unused >14d; else >7d)
-   - cloud-agent-artifacts/<id> mtime >7d with no open PR/handoff cite
-4. NEVER: agent-data/workflows, managed-skills, sand-data/transcripts, secrets,
-   chrome-profile forks, live MCP, spend-snapshots, trust/kalshi/handoffs<30d,
-   finance keepers, .bambu.env, ~/.hf-cli unless Akash signed
-5. Flag ≥200MB regenerable outside auto lists before delete
-6. Proof: write /workspace/state/scripts/proof/box-disk-health-YYYY-MM-DD.txt
-7. Delivery: tell Akash if cleaned or use%≥80%; else silent if free≥5G and use%≤70%
+## Age rule
 
-## Changes pending Akash OK (NOT applied)
-FOLD the read half of `weekly-disk-hygiene` into CTO healthcheck M5; Storage keeps executing approved items (Storage + CEO ack).
+The CEO set this rule on 2026-11-20. It replaces the hold of 2026-11-09.
 
-## Shared keep-pressure rules 2, 3, 5, 7 (moved verbatim from Shared § Computer + disk; Shared keeps rules 1, 4, 6)
-2. **7d TTL:** `*-tmp/`, uncited `cloud-agent-artifacts/`, OCR/build trees — Monday may delete.
-5. **One-copy caches** — no dupe under `/home/box/.cache` and `/workspace`; Monday drops the duplicate.
-7. **End-of-task:** clear agent-tools dumps, headless `scoped_dir*`, bun install cache, and MCP `.bak` you created; Monday hygiene sweeps leftovers.
+Every age rule counts from the date written inside the file, or from a real write after the latest restore (2026-11-19 at 03:28 PST). The age rules are the 7-day keep, the 14-day limit for unused models, the 60-day archive, and the 7-day limit for cloud-agent artifacts. Box restores on 2026-11-06 and 2026-11-19 reset nearly all modification times under `/workspace`.
+
+- A file with no date inside it and no write after the latest restore is kept and listed in the proof. It is never purged on its modification time alone.
+- A new large cluster of modification times means another restore. Treat it the same way and tell the CTO.
+- Cleaning `/tmp` in `/workspace/state/scripts/box-disk-health.sh` stays report-only.
+- The scorecard is `/workspace/state/handoffs/harness-skill-optimize-2026-11-20.md`.
+
+## Routine
+
+The server routine is `weekly-disk-hygiene`. It runs on Mondays at 7:59 am Pacific. The source is `/workspace/state/handoffs/research-disk-keep-pressure-2026-09-28.md`. The Chief of Staff's `weekly-box-disk-health` routine audits and reports status only, and stays quiet if a proof file for the same day exists. The Storage Engineer executes the cleanup.
+
+### Checklist
+
+1. Run `df -h /` and note the percentage used. At 80% or more, warn and skip heavy downloads. At 90% or more, the shared stop rule applies.
+2. Automatically clean regenerable caches:
+   - Cursor agent versions that are not linked from `~/.local/bin/cursor-agent`.
+   - The contents of `~/.cursor/projects/workspace/agent-tools/`.
+   - `~/.config/google-chrome-headless/scoped_dir*`.
+   - The bun install cache only.
+   - `~/mcp/*.bak-*` when the live sibling exists.
+3. Purge by age:
+   - `/workspace/*-tmp` and `/workspace/tmp`. Models unused for more than 14 days, and anything else older than 7 days.
+   - `cloud-agent-artifacts/<id>` older than 7 days with no open pull request or handoff that cites it.
+4. Never delete: `agent-data/workflows`, managed skills, `sand-data/transcripts`, secrets, forks of the Chrome profile, live MCP servers, spend snapshots, `trust/kalshi/handoffs` newer than 30 days, finance keepers, `.bambu.env`, and `~/.hf-cli`, unless the owner has signed off.
+5. Flag any regenerable item of 200 MB or more outside the automatic lists before deleting it.
+6. Write the proof to `/workspace/state/scripts/proof/box-disk-health-YYYY-MM-DD.txt`.
+7. Tell the owner if anything was cleaned or if usage is 80% or more. Otherwise stay silent when at least 5 GB is free and usage is 70% or less.
+
+## Change awaiting approval
+
+This change has not been applied. Fold the read half of `weekly-disk-hygiene` into healthcheck module M5 of the CTO, while the Storage Engineer keeps executing approved items. It needs the owner's approval and the acknowledgement of the Storage Engineer and the CEO.
+
+## Shared keep-pressure rules
+
+The shared harness keeps rules 1, 4 and 6 of its Computer and disk section. Rules 2, 3, 5 and 7 were moved here without changes in meaning.
+
+| Rule | Text |
+|---|---|
+| 2 | Apply a 7-day time to live to `*-tmp/` folders, `cloud-agent-artifacts/` that nothing cites, and OCR and build trees. The Monday run may delete them. |
+| 5 | Keep one copy of each cache. Do not duplicate a cache under both `/home/box/.cache` and `/workspace`. The Monday run drops the duplicate. |
+| 7 | At the end of a task, clear the agent-tools dumps, the headless `scoped_dir*` folders, the bun install cache, and any MCP `.bak` files you created. The Monday run sweeps up what is left. |
 
 ## Re-verify
-`df -h /` (read-only); newest `/workspace/state/scripts/proof/box-disk-health-*.txt`; script `/workspace/state/scripts/box-disk-health.sh`.
+
+Run `df -h /` (read-only). Read the newest `/workspace/state/scripts/proof/box-disk-health-*.txt` and the script `/workspace/state/scripts/box-disk-health.sh`.
 
 ## Unknowns
-Server routine prompt text is not on disk: UNKNOWN beyond this file.
+
+The text of the server routine prompt is not on disk, so it is unknown beyond this document.
 
 ## Changelog
-- 2026-10-11 created.
-- 2026-11-09 HOLD: paused all mtime-based age cleanup until CEO encodes dates-inside-file-win-over-mtime at Friday optimize.
-- 2026-11-21 Hold replaced by CEO-encoded age rule (in-file date or write after latest restore 2026-11-19 03:28 PST; else keep and list).
-- 2026-12-01: added event-driven watchdog between Monday passes.
+
+| Date | Change |
+|---|---|
+| 2026-11-09 | Paused all age cleanup that relies on modification times until the CEO encoded the rule that dates inside a file win over modification times. |
+| 2026-11-21 | Replaced the hold with the age rule above. |
+| 2026-12-01 | Added an event-driven watchdog between the Monday runs. |
