@@ -1,0 +1,666 @@
+{
+  "nodes": [
+    {
+      "id": "cos",
+      "kind": "seat",
+      "owns": [
+        "cadence",
+        "escalate_to_akash",
+        "evals",
+        "feedback_pipeline",
+        "fsd_train_loop",
+        "harnesses",
+        "parked_verbs",
+        "responsibility_tree",
+        "routing",
+        "trust_ladder",
+        "wiki"
+      ],
+      "responsibilities": [
+        "/Executive/routing",
+        "/Executive/harnesses",
+        "/Executive/train",
+        "/Executive/cadence"
+      ]
+    },
+    {
+      "id": "secretary",
+      "kind": "seat",
+      "owns": [],
+      "name": "Executive Secretary",
+      "responsibilities": []
+    },
+    {
+      "id": "profile",
+      "kind": "seat",
+      "owns": [],
+      "name": "Profile Engineer",
+      "responsibilities": []
+    },
+    {
+      "id": "cfo",
+      "kind": "seat",
+      "owns": [],
+      "responsibilities": []
+    },
+    {
+      "id": "product",
+      "kind": "seat",
+      "owns": [
+        "issue_constraints",
+        "pi_mesh_models_spec",
+        "product_spec",
+        "ship_no_ship",
+        "temporal_board"
+      ],
+      "responsibilities": [
+        "/Application/Product/spec",
+        "/Application/Product/ship",
+        "/Application/Product/Pi-0.2-High (FINISHED 2026-11-28, reference only)"
+      ],
+      "deprecated_owns": [
+        "raspberry_pi_engineering_product_loop"
+      ]
+    },
+    {
+      "id": "software",
+      "kind": "seat",
+      "owns": [
+        "cloud_agent_implement",
+        "kalshi_mcp_repo_auto_merge_host",
+        "merge_parked_except_kalshi_mcp_and_gated_pi_squash_merge",
+        "pr_evidence",
+        "berrymind_day_to_day",
+        "berrymind_prs",
+        "berrymind_mesh_tailscale_ssh_deploy_status",
+        "red_green_proof"
+      ],
+      "name": "Software Engineer",
+      "responsibilities": [
+        "/Application/Software/cloud-PR",
+        "/Application/Software/Pi-mesh (OpenPi finished 2026-11-28; pi4 iCloud tunnel still Software)",
+        "/Application/Software/kalshi-mcp"
+      ],
+      "note": "Implements via Cursor cloud agent on named repo; red->green proof on PR; squash-merges kalshi-mcp (after CFO PASS); OpenPi FINISHED 2026-11-28 (reference only; repo, Pis, data stay); pi4 iCloud tunnel infra still Software; Temporal and every other repo merge-parked"
+    },
+    {
+      "id": "grokbot_inbox",
+      "kind": "source",
+      "owns": [],
+      "responsibilities": []
+    },
+    {
+      "id": "gmail",
+      "kind": "source",
+      "owns": [],
+      "responsibilities": []
+    },
+    {
+      "id": "drive",
+      "kind": "source",
+      "owns": [],
+      "responsibilities": []
+    },
+    {
+      "id": "calendar",
+      "kind": "source",
+      "owns": [],
+      "responsibilities": []
+    },
+    {
+      "id": "mac_mini",
+      "kind": "source",
+      "owns": [],
+      "responsibilities": []
+    },
+    {
+      "id": "github",
+      "kind": "source",
+      "owns": [
+        "product_issues",
+        "cloud_prs",
+        "stage_labels",
+        "merge_parked"
+      ]
+    },
+    {
+      "id": "integration",
+      "kind": "seat",
+      "owns": [
+        "api_to_plugin_wrap",
+        "ask_once_publish_affiliation",
+        "local_prove",
+        "mcp_skills_scaffold"
+      ],
+      "responsibilities": [
+        "/Application/Integration/API-plugin"
+      ]
+    },
+    {
+      "id": "research",
+      "kind": "seat",
+      "name": "Research Engineer",
+      "owns": [
+        "open_ai_problems",
+        "<HANDLE>_research_repo",
+        "model_research_cloud_env",
+        "harness_iface_critique",
+        "agent_interface_research",
+        "ideas_radar"
+      ],
+      "responsibilities": [
+        "/Application/Research/harness-iface",
+        "/Application/Research/ideas-radar"
+      ],
+      "deprecated_owns": [
+        "minishop_paper",
+        "arxiv_drafts",
+        "/Application/Research/papers (retired 2026-11-10, Akash)"
+      ]
+    },
+    {
+      "id": "cto",
+      "kind": "seat",
+      "name": "Chief Technical Officer",
+      "owns": [
+        "akash_tech_status",
+        "blockers",
+        "bot_persona_design",
+        "create_agent",
+        "healthchecks_all_m1_m8",
+        "merge_call",
+        "merge_gate_trust_card_gate_pass_hold",
+        "plan_blockers",
+        "plan_status_to_akash",
+        "berrymind_plan_merge_blockers",
+        "routine_efficacy_m2",
+        "task_controller_seat_name",
+        "tech_status_to_akash"
+      ],
+      "note": "plan/merge gate/blockers + ALL healthchecks (full M1-M8 Mon 08:49 PT routine-healthcheck, skill cto-healthcheck; Fri 09:13 PT cto-tech-status = tech status only) + new-bot design; OpenPi FINISHED 2026-11-28 (reference only); not Raspberry Pi Engineering worker; pi4 iCloud tunnel infra still Software; CoS owns cadence/harness encode. Task Controller / agent_master = same seat (folded 2026-10-11)",
+      "responsibilities": [
+        "/Executive/tech-status",
+        "/Executive/merge-blockers",
+        "/Executive/healthchecks",
+        "/Fleet/Task-Controller/new-bot"
+      ]
+    },
+    {
+      "id": "all_hands",
+      "role": "channel",
+      "name": "All Hands",
+      "channel_id": "<ID>",
+      "owns": [
+        "cross_seat_chat"
+      ],
+      "note": "Only group chat (Akash 2026-12-01). Old numeric id <ID>. Removed: Application Team <ID>, Operations <ID>, Executive Team <ID>, Finance Team <ID>."
+    },
+    {
+      "id": "triage",
+      "kind": "seat",
+      "name": "Triage Engineer",
+      "owns": [
+        "ops_ticket_pass",
+        "akash_issue_route",
+        "out_of_lane_intake_any_seat",
+        "handoff_packaging",
+        "owner_wake"
+      ],
+      "responsibilities": [
+        "/Ops/Triage/ticket-pass"
+      ],
+      "note": "Ops ticket passer not leaf Owner; intake = Akash issues/updates + out-of-lane handoffs from any seat (Akash 2026-10-17) + GitHub events and weekday/Monday sweeps (Akash 2026-12-01); write handoffs/ + ping Owner; never fix; never take Secretary lanes; CoS encodes missing leaves"
+    },
+    {
+      "id": "social",
+      "kind": "seat",
+      "name": "Social Lead",
+      "owns": [],
+      "responsibilities": []
+    },
+    {
+      "id": "storage",
+      "kind": "seat",
+      "name": "Storage Engineer",
+      "owns": [
+        "disk_execute_approved_items",
+        "keep_pressure_monday",
+        "no_delete_without_owner_and_akash"
+      ],
+      "responsibilities": [
+        "/Ops/Storage/disk"
+      ],
+      "note": "executes approved archive/delete only; CTO checks disk read (M5); never edits workflows/; no twin (Shared § Composition 6)"
+    }
+  ],
+  "edges": [
+    {
+      "from": "cos",
+      "to": "secretary",
+      "signal": "<withheld>",
+      "action": "<withheld>"
+    },
+    {
+      "from": "cos",
+      "to": "secretary",
+      "signal": "<withheld>",
+      "action": "<withheld>"
+    },
+    {
+      "from": "cos",
+      "to": "profile",
+      "signal": "<withheld>",
+      "action": "<withheld>"
+    },
+    {
+      "from": "cos",
+      "to": "profile",
+      "signal": "<withheld>",
+      "action": "<withheld>"
+    },
+    {
+      "from": "cos",
+      "to": "cfo",
+      "signal": "<withheld>",
+      "action": "<withheld>"
+    },
+    {
+      "from": "cos",
+      "to": "product",
+      "signal": "product_spec_or_ship",
+      "action": "delegate_temporal_issue_spec_constraints"
+    },
+    {
+      "from": "cos",
+      "to": "software",
+      "signal": "implement_pr",
+      "action": "launch_cloud_agent_with_named_proof"
+    },
+    {
+      "from": "cos",
+      "to": "cto",
+      "signal": "create_agent_or_persona",
+      "action": "delegate_persona_createagent_cos_keeps_harness"
+    },
+    {
+      "from": "secretary",
+      "to": "drive",
+      "signal": "<withheld>",
+      "action": "<withheld>"
+    },
+    {
+      "from": "secretary",
+      "to": "profile",
+      "signal": "<withheld>",
+      "action": "<withheld>"
+    },
+    {
+      "from": "secretary",
+      "to": "calendar",
+      "signal": "<withheld>",
+      "action": "<withheld>"
+    },
+    {
+      "from": "secretary",
+      "to": "mac_mini",
+      "signal": "<withheld>",
+      "action": "<withheld>"
+    },
+    {
+      "from": "secretary",
+      "to": "grokbot_inbox",
+      "signal": "<withheld>",
+      "action": "<withheld>"
+    },
+    {
+      "from": "profile",
+      "to": "gmail",
+      "signal": "<withheld>",
+      "action": "<withheld>"
+    },
+    {
+      "from": "profile",
+      "to": "drive",
+      "signal": "<withheld>",
+      "action": "<withheld>"
+    },
+    {
+      "from": "cfo",
+      "to": "grokbot_inbox",
+      "signal": "<withheld>",
+      "action": "<withheld>"
+    },
+    {
+      "from": "product",
+      "to": "github",
+      "signal": "open_or_label_issue",
+      "action": "write_constraints_before_implement"
+    },
+    {
+      "from": "product",
+      "to": "software",
+      "signal": "implement_ready",
+      "action": "handoff_issue_url_constraints_named_proof"
+    },
+    {
+      "from": "software",
+      "to": "github",
+      "signal": "cloud_pr",
+      "action": "open_pr_with_proof_andon_after_two_fails_merge_only_per_locks"
+    },
+    {
+      "from": "cto",
+      "to": "cos",
+      "signal": "harness_needed",
+      "action": "cos_patches_harness_or_gates_createagent"
+    },
+    {
+      "from": "secretary",
+      "to": "cos",
+      "signal": "<withheld>",
+      "action": "<withheld>"
+    },
+    {
+      "from": "profile",
+      "to": "cos",
+      "signal": "<withheld>",
+      "action": "<withheld>"
+    },
+    {
+      "from": "cfo",
+      "to": "cos",
+      "signal": "<withheld>",
+      "action": "<withheld>"
+    },
+    {
+      "from": "product",
+      "to": "cos",
+      "signal": "andon_or_parked",
+      "action": "escalate_two_fails_or_parked_verb"
+    },
+    {
+      "from": "software",
+      "to": "cos",
+      "signal": "andon_or_parked",
+      "action": "escalate_two_fails_or_no_seat_or_merge_ask"
+    },
+    {
+      "from": "cto",
+      "to": "cos",
+      "signal": "andon_or_parked",
+      "action": "escalate_two_fails_or_parked_verb"
+    },
+    {
+      "from": "software",
+      "to": "cos",
+      "signal": "handoff_complete",
+      "action": "status_via_handoff_or_issue_no_duplicate_watch"
+    },
+    {
+      "from": "product",
+      "to": "cos",
+      "signal": "handoff_complete",
+      "action": "status_via_handoff_or_issue_no_duplicate_watch"
+    },
+    {
+      "from": "secretary",
+      "to": "cos",
+      "signal": "<withheld>",
+      "action": "<withheld>"
+    },
+    {
+      "from": "cos",
+      "to": "integration",
+      "signal": "api_to_cursor_plugin",
+      "action": "delegate_wrap_mcp_skills_local_prove"
+    },
+    {
+      "from": "integration",
+      "to": "cos",
+      "signal": "andon_or_parked",
+      "action": "escalate_two_fails_or_publish_without_ok"
+    },
+    {
+      "from": "integration",
+      "to": "cos",
+      "signal": "handoff_complete",
+      "action": "status_via_handoff_no_duplicate_watch"
+    },
+    {
+      "from": "cos",
+      "to": "research",
+      "signal": "research_topic_memo",
+      "action": "delegate_research_engineer_not_temporal"
+    },
+    {
+      "from": "research",
+      "to": "cos",
+      "signal": "andon_or_parked",
+      "action": "escalate_two_fails_or_parked_verb"
+    },
+    {
+      "from": "research",
+      "to": "cos",
+      "signal": "handoff_complete",
+      "action": "status_via_handoff_no_duplicate_watch"
+    },
+    {
+      "from": "research",
+      "to": "github",
+      "signal": "research_repo_pr",
+      "action": "cloud_agent_on_<HANDLE>_research_only"
+    },
+    {
+      "signal": "bambu_mcp_wrap",
+      "owner": "integration",
+      "action": "scaffold_only_after_named_api"
+    },
+    {
+      "signal": "berrymind_maintenance_implement",
+      "owner": "software",
+      "action": "cloud_agent_on_berrymind",
+      "note": "OpenPi FINISHED 2026-11-28 (reference only); repo is now <HANDLE>/berrymind under Software (maintenance only); Software still owns pi4 iCloud tunnel infra; other seats follow in All Hands; <PROJECT> surfaces retired"
+    },
+    {
+      "signal": "berrymind_merge_call_or_blocker",
+      "owner": "cto",
+      "action": "cto_plan_merge_call_or_blocker_only",
+      "note": "OpenPi FINISHED 2026-11-28 (reference only); BerryMind maintenance merges are Software (standing OK); CTO for blockers/merge calls only; pi4 iCloud tunnel infra still Software; CTO is not the worker"
+    },
+    {
+      "signal": "berrymind_chat_or_pi_day_to_day",
+      "owner": "all_hands",
+      "action": "status_in_all_hands_software_owns_remaining_pi_infra",
+      "note": "OpenPi FINISHED 2026-11-28 (reference only); BerryMind/Pi-infra status in All Hands; Software owns remaining Pi infra (pi4 iCloud tunnel); CTO is not the worker"
+    },
+    {
+      "signal": "berrymind_day_to_day_chat",
+      "owner": "all_hands",
+      "action": "software_led_status_in_all_hands (OpenPi FINISHED 2026-11-28, reference only)"
+    },
+    {
+      "from": "cos",
+      "to": "cfo",
+      "signal": "<withheld>",
+      "action": "<withheld>"
+    },
+    {
+      "from": "cos",
+      "to": "research",
+      "signal": "harness_iface_review",
+      "action": "Research critiques SoTs/harnesses; returns keep|change|drop handoff; CoS encodes"
+    },
+    {
+      "from": "research",
+      "to": "cos",
+      "signal": "harness_iface_proposals_ready",
+      "action": "CoS applies High/Med AUTO patches; ASK Low/Safety"
+    },
+    {
+      "from": "cos",
+      "to": "social",
+      "signal": "<withheld>",
+      "action": "<withheld>"
+    },
+    {
+      "from": "social",
+      "to": "secretary",
+      "signal": "<withheld>",
+      "action": "<withheld>"
+    },
+    {
+      "from": "secretary",
+      "to": "social",
+      "signal": "<withheld>",
+      "action": "<withheld>"
+    },
+    {
+      "from": "social",
+      "to": "profile",
+      "signal": "<withheld>",
+      "action": "<withheld>"
+    },
+    {
+      "signal": "<withheld>",
+      "owner": "social",
+      "action": "<withheld>"
+    },
+    {
+      "signal": "event_rsvp_or_ticket_spend",
+      "owner": "parked",
+      "action": "ask_akash_named_event_only"
+    },
+    {
+      "from": "cos",
+      "to": "triage",
+      "signal": "akash_issue_or_update",
+      "action": "delegate_ticket_pass_handoff_pack_and_owner_ping"
+    },
+    {
+      "from": "triage",
+      "to": "cos",
+      "signal": "missing_or_dual_owned_leaf",
+      "action": "ask_cos_encode_do_not_invent"
+    },
+    {
+      "from": "*",
+      "to": "triage",
+      "signal": "ops_issue_needs_route",
+      "action": "triage_matches_path_writes_handoff_wakes_owner"
+    },
+    {
+      "from": "*",
+      "to": "triage",
+      "signal": "out_of_lane_task",
+      "action": "hand_task_with_context_pack_ask_source_evidence_deadline_triage_routes_never_absorbs"
+    },
+    {
+      "signal": "ops_ticket_pass",
+      "owner": "triage",
+      "action": "handoff_file_plus_owner_ping_never_absorb"
+    },
+    {
+      "from": "cos",
+      "to": "product",
+      "signal": "<withheld>",
+      "action": "<withheld>"
+    },
+    {
+      "from": "product",
+      "to": "integration",
+      "signal": "<withheld>",
+      "action": "<withheld>"
+    },
+    {
+      "from": "product",
+      "to": "software",
+      "signal": "<withheld>",
+      "action": "<withheld>"
+    },
+    {
+      "from": "integration",
+      "to": "software",
+      "signal": "<withheld>",
+      "action": "<withheld>"
+    },
+    {
+      "from": "triage",
+      "to": "product",
+      "signal": "<withheld>",
+      "action": "<withheld>"
+    },
+    {
+      "signal": "<withheld>",
+      "owner": "product",
+      "action": "<withheld>"
+    },
+    {
+      "from": "cto",
+      "to": "storage",
+      "signal": "disk_finding_approved_item",
+      "action": "storage_executes_approved_archive_or_delete_only"
+    },
+    {
+      "from": "storage",
+      "to": "cos",
+      "signal": "andon_or_parked",
+      "action": "escalate_two_fails_or_parked_verb"
+    },
+    {
+      "from": "cto",
+      "to": "cos",
+      "signal": "healthcheck_finding_needs_encode",
+      "action": "cos_encodes_workflows_tree_graph_cto_never_edits"
+    },
+    {
+      "from": "secretary",
+      "to": "secretary",
+      "signal": "<withheld>",
+      "action": "<withheld>"
+    },
+    {
+      "from": "triage",
+      "to": "cfo",
+      "signal": "<withheld>",
+      "action": "<withheld>"
+    },
+    {
+      "from": "triage",
+      "to": "software",
+      "signal": "<withheld>",
+      "action": "<withheld>"
+    },
+    {
+      "from": "triage",
+      "to": "profile",
+      "signal": "<withheld>",
+      "action": "<withheld>"
+    },
+    {
+      "from": "triage",
+      "to": "cto",
+      "signal": "tailscale_device_offline_over_a_day",
+      "action": "ticket_pass_to_cto"
+    },
+    {
+      "from": "triage",
+      "to": "ceo",
+      "signal": "x_mentions_or_fleet_intake",
+      "action": "ticket_pass_to_ceo"
+    }
+  ],
+  "responsibility_tree": "/workspace/state/trust/responsibility-tree.md",
+  "responsibility_tree_note": "Folder paths are SoT for who owns each leaf; owns[] are machine tags; responsibilities[] list paths.",
+  "notes_note": "Dated changelog lines moved to CONTINUITY.md on 2026-10-17 (rules prune T18); only the Pi merge-gate lock pointer stays in notes[].",
+  "notes": [
+    "2026-10-11 Akash-approved Pi merge authority: see CONTINUITY 2026-10-11 and responsibility-tree miss class 'Pi PR merged without gate'; Temporal + every other repo merge-parked except kalshi-mcp"
+  ],
+  "rules": [
+    {
+      "id": "out-of-lane-intake",
+      "date": "2026-10-17",
+      "source": "Akash",
+      "rule": "Any seat given a task outside its own leaf hands it to Triage Engineer <ID> with a context pack; in-lane work stays with the seat; Triage routes, never absorbs."
+    }
+  ]
+}

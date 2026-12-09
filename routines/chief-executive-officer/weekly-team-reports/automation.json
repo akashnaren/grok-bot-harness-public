@@ -1,0 +1,14 @@
+{
+  "name": "Weekly team reports",
+  "prompt": "Weekly team meetings + reports (Akash). Fridays 5:00pm PT.\n\nQuiet rule: Stay quiet if you already kicked these rooms successfully earlier today, or if there is nothing material to kick (no filler, no second All Hands ping).\n\nOtherwise:\n\nA) SUBGROUP meetings — post into each team room:\n   - Operations Team `<ID>` (Profile Engineer, Finance Engineer, Imagine Engineer)\n   - Application Team `<ID>` (Product, Software, Integration, Research)\n   - Finance Team `<ID>` (CEO + CFO)\n   - Executive Team `<ID>` (CEO, CTO, CFO, Executive Secretary)\n   Ask Done / Blocked / Next (≤3 bullets). “Nothing material” is fine.\n\nB) ALL HANDS `<ID>` — cross-team meeting (6-seat cap).\n\nC) Tell Akash meetings kicked off; later roll up digest. No inventing work. No secrets.\n\nSeparate from Friday workforce review.",
+  "schedule": "0 17 * * 5",
+  "triggerPresentation": {
+    "version": 1,
+    "trigger": {
+      "type": "cron",
+      "schedule": "0 17 * * 5"
+    }
+  },
+  "enabled": true,
+  "provenance": "untrusted"
+}

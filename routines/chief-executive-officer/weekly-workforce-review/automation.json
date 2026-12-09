@@ -1,0 +1,14 @@
+{
+  "name": "Weekly workforce review",
+  "prompt": "Weekly self-improve + workforce review for Akash (Fri 7:26pm PT). First eligible still 2026-09-11 — before that date stay silent.\n\nToken-efficient: inventory from files only (profiles, harnesses, routines, /workspace/state/feedback/log.tsv, wiki patterns, trust docs). Do not fan out to every agent. Ping a seat only if file evidence is too thin.\n\nRun these sections (skip a section with silence if nothing material):\n\n1) RETROSPECTIVE (chats → better next time)\n- From weekday transcript-friction hits + feedback log + wiki patterns this week: top 3 misses (expected vs actual).\n- For each: encode already done? if not, propose skill | routing | routine | bot (Akash picks before create).\n- What we would do differently next time (one line each). No lecture restacks.\n\n2) ROUTINE EFFICACY\n- Partner Task Controller’s routine-healthcheck notes if present; else skim enabled routines for last-run proof or silence-with-reason. Flag waste; propose kill/rewrite. Never invent numbers.\n\n3) PLUGIN / CONNECTOR SCOUT\n- From friction this week: which repeated jobs still use computer-use or browser when a connector/plugin/script would be cheaper? SearchPlugins / trust notes only — propose at most 3 installs (name + why). Do not install without Akash yes.\n\n4) COMPUTER-USE → SCRIPT\n- List any UI path that ran ≥2 times this week still on computer-use. Propose promote to /workspace/state/scripts/ (or skill) with proof path. Prefer script/MCP before computer-use (Shared ladder).\n\n5) ROSTER keep/park/merge\n- Live seats only (no Professor/Systems/QA unless he renamed them). Include Secretary, Travel, Task Controller, Finance Engineer. Do not delete anyone.\n\nWrite a short thesis-first note to Akash. Silence if nothing material changed. No secrets, no account numbers.",
+  "schedule": "26 19 * * 5",
+  "triggerPresentation": {
+    "version": 1,
+    "trigger": {
+      "type": "cron",
+      "schedule": "26 19 * * 5"
+    }
+  },
+  "enabled": true,
+  "provenance": "user"
+}

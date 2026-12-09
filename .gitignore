@@ -1,0 +1,22 @@
+# Secrets and credentials: never commit
+*.env
+.env*
+*secret*
+!scripts/secret-scan.sh
+!scripts/secret_scan.py
+.secrets/
+box-secrets.json
+host-secrets.json
+*.key
+*.pem
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+
+# Backups and scratch
+*.bak
+*.bak-*
+*.bak.*
+*.tsv
+__pycache__/

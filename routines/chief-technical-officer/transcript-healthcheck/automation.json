@@ -1,0 +1,14 @@
+{
+  "name": "transcript-healthcheck",
+  "prompt": "Run [Transcript healthcheck](sand-workflow:transcript-healthcheck) for the last 24h (or since last weekday run). Mine fleet transcripts for friction and repeated corrections. Classify each hit for the feedback pipeline (/workspace/state/trust/feedback-pipeline.md): skill | bot | routine | routing. Propose only — do not CreateAgent, write skills, or create routines until Akash picks. If nothing to propose, stay silent (no filler). If there are proposals, tell Akash a short capsule (≤5 bullets) plus tagged proposals. Partner CEO when harness/routing encodes are needed; I own new-bot design and routine-efficacy.",
+  "schedule": "44 8 * * 1-5",
+  "triggerPresentation": {
+    "version": 1,
+    "trigger": {
+      "type": "cron",
+      "schedule": "44 8 * * 1-5"
+    }
+  },
+  "enabled": true,
+  "provenance": "user"
+}
