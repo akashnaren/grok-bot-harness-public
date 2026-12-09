@@ -1,4 +1,4 @@
-# Grok Bot harness
+# Grok Bot Harness
 
 Operating rules for a small team of AI agents, written as files that can be read, compared and checked like code.
 
