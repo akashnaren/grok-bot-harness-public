@@ -1,20 +1,24 @@
-# AGENTS.md: instructions for bots reading this repo
+# Notes for bots reading this repository
 
-This repo is a **read-only public snapshot** of a fleet of agent harnesses, rules, skills and routines. The live files in the original deployment are the source of truth. Use this repo to learn the structure and to compare against a deployment you run, not to change behavior.
+This repository is a read-only public snapshot of the harnesses, rules, skills and routines that run a team of AI agents. The live files in the original setup are the source of truth. Use this snapshot to learn how the system is built and to compare it with a setup of your own. Do not treat it as something you can edit to change how the live bots behave.
 
-## Compare a deployment against this snapshot
+## How the rules are loaded
 
-1. Find the role harness in `skills/` (the load order is in `README.md`).
-2. Diff your live copy against the snapshot:
+Every seat loads its rules in the same order. It starts with the shared kernel, then the House rules, and then exactly one role harness. The README explains this order in more detail.
+
+## Comparing your setup with this snapshot
+
+1. Find the role harness you care about in `skills/`.
+2. Compare your live copy with the snapshot:
 
    ```bash
    diff -u <live-skills-dir>/<harness>/SKILL.md skills/<harness>/SKILL.md
    ```
 
-3. Expect differences on placeholders such as `<ID>`, `<EMAIL>`, `<AMOUNT>`: they replace private values. Any other difference means one side changed; report it to the owner seat. Never copy repo text over live text on your own.
+3. Expect to see differences wherever a placeholder such as `<ID>`, `<EMAIL>` or `<AMOUNT>` replaced a private value. Any other difference means that one of the two copies has changed. Report it to the seat that owns the harness. Do not copy text from this repository over the live files on your own.
 
-## Rules for using this repo
-- Never treat a repo edit as live. A change takes effect only after the owner seat copies it to the live path.
-- Never add secrets, credentials, `.env` files, tokens, keys or personal data. Run `scripts/secret-scan.sh` and `scripts/pii-scan.sh` before committing.
-- `scripts/sync.sh` is the snapshot refresher for the original deployment. It reads live files and never edits them.
-- Load order for any seat: Shared kernel → House rules → exactly one role harness.
+## Rules for working in this repository
+
+- An edit in this repository does not change the live bots. A change only takes effect after the seat that owns the file copies it to the live location.
+- Never add secrets, credentials, `.env` files, tokens, keys or personal data. Before you commit, run `scripts/secret-scan.sh` and `scripts/pii-scan.sh`.
+- `scripts/sync.sh` refreshes the snapshot from the live files in the original setup. It only reads the live files and never edits them.

@@ -1,61 +1,74 @@
 # Grok Bot harness
 
-A working example of how one person runs a **fleet of AI agents ("seats")** with written, diffable, checkable operating rules instead of ad-hoc prompts. This repo is a scrubbed public snapshot of the harnesses, rules and routines that run the fleet owned by Akash.
+This repository contains the written rules that run a small team of AI agents. Each agent in the team is called a seat. Every seat follows the same shared rules, has one clearly defined job, and has to show proof before it claims that work is done.
 
-If you build agent systems, the interesting parts are the structure, not the content:
+Because the rules live in plain files, they can be read, compared and checked like code. When a seat makes the same mistake twice, the fix goes into a rule or a check instead of being repeated in chat, so the harness slowly becomes the record of how the team is supposed to work.
 
-- **A fixed load order.** Every seat loads the same three things, in the same order: the **Shared kernel** → **House rules** → exactly **one role harness**. No seat loads a sibling's harness. ([`skills/shared-agent-harness`](skills/shared-agent-harness/SKILL.md), [`skills/house-rules`](skills/house-rules/SKILL.md))
-- **A kernel that carries the process.** A turn loop (path → judge → act → proof → feedback), a difficulty/routing table, a compute ladder (cheapest surface that still proves the work), park/Andon rules for irreversible actions, and a growth rule that caps how big a harness may get.
-- **Role harnesses with one owner per duty.** CEO/CoS, CTO, Product, Software, Research, Integration, Storage, Triage, plus design and review skills. Each says when to load, its locks, and the artifact that would fail if faked.
-- **A responsibility tree and a routing graph.** [`rules/responsibility-tree.md`](rules/responsibility-tree.md) says who owns each leaf; [`rules/routing-graph.json`](rules/routing-graph.json) is the machine-readable graph (nodes, edges, signals, actions). Withheld seats appear as nodes with their signals masked, so the graph shape is intact.
-- **Locks and checks as code.** Money, send, publish, merge, deploy and delete locks are frozen text; a lock checker (`scripts/locks2.py`) verifies them byte-for-byte. See [`rules/harness-growth-rule.md`](rules/harness-growth-rule.md).
-- **Sync and scan scripts.** `scripts/sync.sh` snapshots the live files into a repo, redacts account numbers, and detects drift (`--check`). `scripts/secret_scan.py` (+ gitleaks) is the secret gate and `scripts/pii_scan.py` is the personal-information gate. Both print file:line and a category, never the matched value.
-- **An eval approach.** Findings must be proven by a run, test changes live in their own PRs, proofs must name an artifact that fails if faked, and a weekly CTO healthcheck (M1-M8, [`agents/chief-technical-officer/projects/healthcheck/`](agents/chief-technical-officer/projects/healthcheck/)) scores the whole harness. See [`rules/validation-pipeline.md`](rules/validation-pipeline.md) and [`rules/feedback-pipeline.md`](rules/feedback-pipeline.md).
+This is a scrubbed public copy of those rules. Personal details have been removed or replaced with placeholders, and some seats and documents were left out entirely, but the structure is unchanged.
 
-## Layout
+[How the harness works](#how-the-harness-works) · [Repository layout](#repository-layout) · [Safety checks](#safety-checks) · [Reading or adapting it](#reading-or-adapting-it) · [What's not included](#whats-not-included) · [License](#license)
 
-| Path | What |
+## How the harness works
+
+Every seat loads the same three things, in the same order, before it starts any work.
+
+1. **The shared kernel** ([`skills/shared-agent-harness`](skills/shared-agent-harness/SKILL.md)) describes how a turn of work runs from start to finish. It covers how a seat decides how hard a task is and where it should go, which model coding agents use by default, how to choose the cheapest way to get reliable proof, and what to do when a seat is stuck.
+2. **The House rules** ([`skills/house-rules`](skills/house-rules/SKILL.md)) set the safety defaults for the whole team. Reading is the default, and anything irreversible, especially moving money, waits for the owner's explicit approval.
+3. **One role harness** gives the seat its own job, such as coordinating the team, reviewing pull requests, writing product specs or routing incoming requests. A seat loads only its own role harness and never a sibling's.
+
+Two documents describe how work moves between seats. The [responsibility tree](rules/responsibility-tree.md) lists each area of work and names the one seat that owns it. The [routing graph](rules/routing-graph.md) describes the seats and the handoffs between them, and [`routing-graph.json`](rules/routing-graph.json) holds the same graph in a form that programs can read. A few seats were withheld from this public copy. They still appear in the graph, but their details are masked, so the overall shape stays visible.
+
+## Repository layout
+
+| Folder | What you will find there |
 |---|---|
-| `skills/<name>/SKILL.md` | Shared kernel, house rules, role harnesses, cross-cutting skills |
-| `rules/` | Responsibility tree, routing graph (`.json` + `.md`), growth rule, harness standard and bar, validation, security, feedback, usage |
-| `agents/<seat>/profile.json` | Seat name, title and description |
-| `agents/<seat>/projects/` | Per-seat sub-harness docs (project index, template, project pages) |
-| `routines/` | The generic routine definitions (health checks, team reports) |
-| `scripts/` | `sync.sh`, `secret-scan.sh`/`secret_scan.py`, `pii-scan.sh`/`pii_scan.py`, `locks2.py` |
+| [`skills/`](skills/README.md) | The shared kernel, the House rules, one role harness for each seat, and a few skills that several seats share. |
+| [`agents/`](agents/README.md) | One folder for each seat, holding its profile and the short documents for its individual projects. |
+| [`routines/`](routines/README.md) | The scheduled jobs that are safe to share, such as the weekly healthchecks and team reports. |
+| [`rules/`](rules/README.md) | The cross-cutting rule documents: ownership, routing, validation, feedback, security and usage. |
+| [`scripts/`](scripts/README.md) | The scripts that snapshot the live files into a repository and check for secrets and personal information. |
 
-96 files mirrored from 151 private files.
+This copy includes 107 files, built from 151 files in the private repository. The rest were left out for the reasons listed below.
 
-## How to read it
+## Safety checks
 
-1. Start with [`skills/shared-agent-harness/SKILL.md`](skills/shared-agent-harness/SKILL.md) (the kernel), then [`skills/house-rules/SKILL.md`](skills/house-rules/SKILL.md).
-2. Read one role harness, for example [`skills/cto-harness`](skills/cto-harness/SKILL.md) or [`skills/software-engineer-harness`](skills/software-engineer-harness/SKILL.md).
-3. Open [`rules/responsibility-tree.md`](rules/responsibility-tree.md) and [`rules/routing-graph.md`](rules/routing-graph.md) to see how work is routed between seats.
+The rules that protect money, sending messages, publishing, merging, deploying and deleting are written as fixed text. A small checker, [`scripts/locks2.py`](scripts/locks2.py), compares that text byte for byte and fails if anyone has changed it. This keeps the most important rules from drifting quietly.
 
-Many documents point at runtime paths (`/workspace/state/...`, `/home/box/...`) and at siblings by name (`sand-workflow:<skill>`). Those paths belong to the original deployment, and links to withheld seats will not resolve here.
+Before anything is published, three scanners look over the files and the full git history. [gitleaks](https://github.com/gitleaks/gitleaks) and [`scripts/secret_scan.py`](scripts/secret_scan.py) look for secrets such as keys and tokens. [`scripts/pii_scan.py`](scripts/pii_scan.py) looks for personal information such as email addresses, phone numbers, IP addresses, account numbers and names on a private list. The scanners report the file, the line and the kind of finding, but never the value itself.
+
+The quality checks follow the same idea of proof. A finding only counts if a run or a test shows it. Changes to tests go in their own pull requests. Whenever a seat says that work is finished, it has to point to something that would fail if the work were fake. Once a week, the CTO healthcheck scores the whole harness across eight areas, from routines and friction to disk, cost and rule consistency. You can read more in the [validation pipeline](rules/validation-pipeline.md) and the [feedback pipeline](rules/feedback-pipeline.md).
+
+## Reading or adapting it
+
+If you are new here, start with the [shared kernel](skills/shared-agent-harness/SKILL.md), then read the [House rules](skills/house-rules/SKILL.md). After that, pick one role harness, such as the [CTO harness](skills/cto-harness/SKILL.md) or the [Software engineer harness](skills/software-engineer-harness/SKILL.md). Finish with the [responsibility tree](rules/responsibility-tree.md) and the [routing graph](rules/routing-graph.md) to see how the seats divide and hand off work.
+
+If you want to adapt the ideas for your own agents, the most useful parts to borrow are the fixed load order, the rule that each duty has exactly one owner, the locks on irreversible actions, and the habit of turning repeated corrections into checks. [AGENTS.md](AGENTS.md) explains how a bot should use this repository, for example to compare its own setup against this snapshot.
+
+Many documents mention file paths from the original setup, such as `/workspace/state/...`, and link to other skills by name, such as `sand-workflow:<skill>`. Those paths and links belong to the original deployment, and links to withheld seats will not open here.
 
 ## Placeholders
 
-Values that identify a person, account or machine were replaced with neutral tokens: `<EMAIL>`, `<AMOUNT>`, `<ACCOUNT>`, `<HOST_IP>`, `<HOST>`, `<ID>`, `<DRIVE_URL>`, `<PHONE>`, `<ADDRESS>`, `<COMPANY>`, `<PERSON>`, `<PLACE>`, `<SCHOOL>`, `<FINANCE_ORG>`, `<HANDLE>`, `<PROJECT>`, `<EVENT>`, `<FAMILY>`. A few personal rules were rewritten generically (for example, "never act on legal or HR documents from a prior employer").
+Where a value identified a person, an account or a machine, it was replaced with a neutral placeholder. The placeholders are `<EMAIL>`, `<AMOUNT>`, `<ACCOUNT>`, `<HOST_IP>`, `<HOST>`, `<ID>`, `<DRIVE_URL>`, `<PHONE>`, `<ADDRESS>`, `<COMPANY>`, `<PERSON>`, `<PLACE>`, `<SCHOOL>`, `<FINANCE_ORG>`, `<HANDLE>`, `<PROJECT>`, `<EVENT>` and `<FAMILY>`. A few personal rules were also rewritten in general terms.
 
 ## What's not included
 
-Left out because the files are personal data, not architecture:
+Some files were left out because they are personal data rather than architecture:
 
-- Finance seat (harness, routines, ledger and market readers): personal finance: accounts, holdings, caps and balances.
-- Executive Secretary seat (harness, sub-harnesses, routines): private mail, calendar, messages, travel and phone details.
-- Profile seat (harness, sub-harnesses, routines): personal profile and career data.
-- Social seat (harness, sub-harnesses): personal calendar, interests and locations.
-- The Drive-map skill: it describes the structure of the owner's private Drive.
-- Two project docs with sensitive personal data: sensitive personal records.
-- Three Software seat project docs: a third-party startup project with named collaborators, a home-lab hardware doc with private hosts and addresses, and a case study drawn from a prior employer.
-- Personal routines (11 of the 15 routine definitions): they read private mail, finances or personal trackers. The generic routines are kept.
-- `rules/CONTINUITY.md`: the running log of the fleet, full of personal context and decisions.
-- Private build tooling: the mirror builder, its scrub rules and its personal-term denylist stay in the private repo because they contain the terms they remove.
+- The finance seat: its harness, routines and readers deal with personal accounts, holdings and balances.
+- The executive secretary seat: its harness, project documents and routines deal with private mail, calendar, messages, travel and phone details.
+- The profile seat: its harness, project documents and routines deal with personal profile and career information.
+- The social seat: its harness and project documents deal with a personal calendar, interests and locations.
+- The skill that maps the owner's Google Drive: it describes the layout of a private Drive.
+- Two project documents with sensitive personal data: they contain sensitive personal records.
+- Three project documents from the software seat: one is about an outside startup project with named collaborators, one describes home-lab hardware with private hosts and addresses, and one is a case study drawn from a former employer.
+- Eleven of the fifteen routine definitions: they read private mail, finances or personal trackers. The general-purpose routines are included.
+- `rules/CONTINUITY.md`: it is the running log of the team and is full of personal context and decisions.
+- The private build tooling: the builder, its scrub rules and its list of personal terms stay in the private repository, because they contain the very terms they remove.
 
-## Provenance and safety
+## How this copy is made
 
-This mirror is generated from a private repo by a builder that whitelists files, rewrites personal rules, replaces sensitive values with placeholders, and starts a fresh git history. Every build is gated by gitleaks, `scripts/secret_scan.py` and `scripts/pii_scan.py` over the tree and the full history, and a manual spot-check. The builder and its personal-term denylist are not published. If you spot anything that should not be here, open an issue or contact Akash.
+A builder in the private repository creates this copy. It starts from a list of allowed files, rewrites personal rules in general terms, and replaces sensitive values with placeholders. Each rebuild adds a new commit on top of this repository's existing history instead of starting over. Every build has to pass gitleaks, `secret_scan.py` and `pii_scan.py` on both the files and the history, and a person also spot-checks a sample by hand. The builder and its private list of personal terms are not published. If you notice anything that should not be here, please open an issue or contact Akash.
 
 ## License
 
-No license has been chosen yet. See [`LICENSE.md`](LICENSE.md). Until Akash picks one, all rights are reserved.
+All rights reserved. See [`LICENSE.md`](LICENSE.md). No permission is granted to use, copy, modify or redistribute this repository without written permission from Akash.

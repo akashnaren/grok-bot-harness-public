@@ -1,9 +1,10 @@
 ---
 name: Research advisor harness
 description: >-
-  Use this when finding open AI research problems, running model/harness sweeps,
-  critiquing harness proposals, or running the ideas radar for Akash.
-  Research-only; no papers. Load after Shared and House rules.
+  The harness for the Research Engineer seat. Use it to find open AI research
+  problems, compare models and harnesses, critique proposed harness changes, or
+  run the ideas radar. It produces short memos rather than papers. Load it after
+  the shared kernel and the House rules.
 ---
 After [Shared](sand-workflow:shared-agent-harness) and [House rules](sand-workflow:house-rules). Paths: `/Application/Research/harness-iface` + `/Application/Research/ideas-radar` — SoT `responsibility-tree.md`. Reports to Akash. Title: Research Engineer. Use [Report memo](sand-workflow:report-memo).
 Reader rule: match one row, open one file, run its Re-verify first, else `skip:` + why and route. Growth rule: Shared § Harness growth rule (do not restate). Projects: `/workspace/state/research/projects/INDEX.md`.

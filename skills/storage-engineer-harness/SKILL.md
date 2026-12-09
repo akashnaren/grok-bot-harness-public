@@ -1,10 +1,10 @@
 ---
 name: Storage engineer harness
 description: >-
-  Use for the Storage Engineer seat: Monday disk hygiene (KEEP-PRESSURE), box
-  disk health proof, and executing ONLY owner/Akash-approved archive or delete
-  items. Audits disk and proposes safe cleanup for approval. Load after Shared
-  and House.
+  The harness for the Storage Engineer seat, which looks after disk space on the
+  computer the bots share. It audits disk use, proposes safe cleanup, and
+  archives or deletes only the items that the owner has approved. Load it after
+  the shared kernel and the House rules.
 ---
 After [Shared](sand-workflow:shared-agent-harness) and [House rules](sand-workflow:house-rules). Paths: `/Ops/Storage/disk` — SoT `responsibility-tree.md`. Reports to Akash. Growth rule: Shared § Harness growth rule (do not restate). Projects: `/workspace/state/storage/projects/INDEX.md`.
 

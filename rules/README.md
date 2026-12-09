@@ -1,3 +1,43 @@
+# Rules
+
+This folder holds the rule documents that apply across the whole team. The skills in [`skills/`](../skills/README.md) tell each seat how to do its own job. The documents here describe the parts that every seat shares: who owns which work, how work is handed from one seat to another, how results are checked, and how the team learns from its mistakes.
+
+If you only read two files here, read the [responsibility tree](responsibility-tree.md) and the [routing graph](routing-graph.md). Together they show how the seats divide the work and pass it along.
+
+## Ownership and routing
+
+| Document | What it covers |
+|---|---|
+| [responsibility-tree.md](responsibility-tree.md) | Lists every area of work as a folder path and names the one seat that owns it. It also explains how to add a new responsibility without giving it two owners. |
+| [routing-graph.md](routing-graph.md) | Explains, in plain language, which seats and data sources exist and what happens when one seat hands work to another. |
+| [routing-graph.json](routing-graph.json) | The same routing graph in machine-readable form. A few withheld seats still appear as nodes, but their details are masked. |
+| [architecture-index.md](architecture-index.md) | A map of the layers of the system, the seats, the channels they use to talk, and where each rule document fits. |
+
+## Trust and quality
+
+| Document | What it covers |
+|---|---|
+| [README.md](README.md) | Called "Trust before scale". It describes a ladder of trust, from reading and reporting up to automatic merges and deploys, and says what proof is needed at each level. |
+| [all-bots.md](all-bots.md) | Says that every seat, not only the coding seats, has to meet the same checks and show the same kind of proof. |
+| [validation-pipeline.md](validation-pipeline.md) | The checks that a piece of work passes from start to finish, including when a seat must stop and raise a problem instead of pushing on. |
+| [feedback-pipeline.md](feedback-pipeline.md) | How a correction becomes a lasting change. Feedback is collected, turned into an edit to a rule or skill, tested quietly, and then kept or rolled back. |
+| [security-validation.md](security-validation.md) | How to treat content that comes from outside, such as emails and web pages, as untrusted. |
+
+## Keeping the harnesses healthy
+
+| Document | What it covers |
+|---|---|
+| [harness-growth-rule.md](harness-growth-rule.md) | Limits how large a harness may grow, and explains how the protected lock text is kept unchanged. |
+| [harness-ai-readable-standard-2026-09-28.md](harness-ai-readable-standard-2026-09-28.md) | The format and quality standard for skills, so that bots can read them reliably. |
+| [harness-bar.md](harness-bar.md) | A short checklist of what every role harness must contain. |
+| [skill-maintain.md](skill-maintain.md) | How the Chief of Staff reviews and maintains the harnesses over time. |
+| [pstack-wiring.md](pstack-wiring.md) | How the harness uses the public pstack plugin, skill by skill, without copying the plugin itself. |
+| [usage-balance.md](usage-balance.md) | How to choose the cheapest tool that can still prove the work, so that expensive agents are saved for the tasks that need them. |
+| [sdlc-flow.md](sdlc-flow.md) | A short study note on a software development diagram and the ideas worth taking from it. |
+| [INDEX.md](INDEX.md) | An index of the rule documents, with the owner of each one and when it was last checked. |
+
+---
+
 # Trust before scale
 
 Akash's graph: trust climbs steep from 1 to ~20 seats, then flattens into hundreds/thousands. Adding bots without verification is the plateau. Auto-PR and auto-deploy stay later privileges.

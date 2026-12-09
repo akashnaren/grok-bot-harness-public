@@ -1,8 +1,9 @@
 ---
 name: Report memo
 description: >-
-  Use this when writing anything Akash will read (chat, email, digest). Shared
-  report contract so specialists do not restate it.
+  The shared format for anything written for the owner to read, whether that is
+  a chat message, an email or a digest. Because every seat follows the same
+  format, each specialist does not have to invent its own.
 ---
 Shared module. Specialists do not copy this.
 

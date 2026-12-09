@@ -1,12 +1,11 @@
 ---
 name: Shared agent harness
 description: >-
-  Load at the start of every seat's work, before difficulty pick, Stuck→route,
-  Cursor cloud/CLI launch, park/Andon, or cross-seat handoff. Fleet kernel:
-  responsibility path, Neural judgment, routing table (difficulty for judgment
-  only; default Easy), Model pin (Cursor default: Grok 4.7, medium effort, fast
-  mode off, 256k), Compute ladder, growth rule, train loop. Then House rules,
-  then one role harness only.
+  The shared kernel that every seat loads first. It describes how a turn of work
+  runs from start to finish, how a seat judges how hard a task is and where to
+  route it, which model coding agents use by default, and how to pick the
+  cheapest way to get reliable proof. After it, a seat loads the House rules and
+  then exactly one role harness.
 ---
 **Load order (the only copy; House and roles point here):** this kernel → [House rules](sand-workflow:house-rules) → [Report memo](sand-workflow:report-memo) only when writing to Akash → **only** your role harness. Do not load sibling roles, wiki, or pstack skill dump. Raw traces are immutable.
 pstack: use skills by name per `/workspace/state/trust/pstack-wiring.md` (never pin, install or update).

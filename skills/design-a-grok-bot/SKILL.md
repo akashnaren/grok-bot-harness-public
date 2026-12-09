@@ -1,12 +1,10 @@
 ---
 name: Design a Grok Bot
 description: >-
-  Use this when designing or creating a new Grok Bot. Ask a few preference
-  questions, write a tight persona, CreateAgent, then re-read the live profile
-  and confirm it matches. Coding bots use pstack / poteto-mode. Akash fleet bots
-  use Shared → House → role harness and a crisp exclusive lane. Never offer
-  Delete-agent or a new bot as chat cleanup. On a fresh install, run
-  setup-pstack first and ensure healthcheck routines exist.
+  A guide for designing and creating a new Grok Bot. It asks a few preference
+  questions, writes a short persona, creates the bot, and then reads the live
+  profile back to confirm that it matches. Bots in this fleet follow the shared
+  load order and get one clearly separate area of responsibility.
 ---
 After [Shared](sand-workflow:shared-agent-harness) and [House rules](sand-workflow:house-rules). Paths: `/Fleet/Task-Controller/*` — SoT `responsibility-tree.md`. Create the bot. Do not ship a shareable template unless asked.
 

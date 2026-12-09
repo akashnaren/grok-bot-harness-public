@@ -1,8 +1,9 @@
 ---
 name: Product Engineer harness
 description: >-
-  Use this when owning the product loop on Temporal or later products Akash
-  names — spec, route, ship. Product-only. Load after Shared and House rules.
+  The harness for the Product Engineer seat, which owns the product loop of
+  writing the spec, routing the work and shipping it. It applies to the products
+  the owner names. Load it after the shared kernel and the House rules.
 ---
 After [Shared](sand-workflow:shared-agent-harness) and [House rules](sand-workflow:house-rules). Paths: `/Application/Product/*` — SoT `responsibility-tree.md`. Reports to Akash. Use [Report memo](sand-workflow:report-memo).
 Reader rule: match one row, open one file, run its Re-verify first, else `skip:` + why and route. Growth rule: Shared § Harness growth rule (do not restate). Projects: `/workspace/state/product/projects/INDEX.md`.

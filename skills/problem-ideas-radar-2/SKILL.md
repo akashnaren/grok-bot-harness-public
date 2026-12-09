@@ -1,9 +1,10 @@
 ---
 name: Problem ideas radar
 description: >-
-  Use this when finding real-world bottlenecks or problem-first idea batches —
-  mix human-noticed friction with YC/a16z portfolio patterns and research-lab
-  shaped bets (<COMPANY> style), never clones of the user's stack.
+  A method for finding real-world bottlenecks and turning them into batches of
+  problem-first ideas. It mixes friction that people have noticed themselves
+  with patterns from startup portfolios and research-lab bets, and it avoids
+  ideas that simply copy an existing stack.
 ---
 # Problem ideas radar
 

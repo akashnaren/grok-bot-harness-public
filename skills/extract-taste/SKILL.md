@@ -1,9 +1,9 @@
 ---
 name: extract-taste
 description: >-
-  Use when asked to extract, capture or study a visual style (site, image,
-  video, app), to build "in the style of" something, or before UI work that
-  should follow an existing taste canvas.
+  A skill for capturing a visual style from a website, image, video or app. Use
+  it when you want to build something in the style of an existing design, or
+  before UI work that should follow a style you have already studied.
 ---
 # Extract taste
 

@@ -1,8 +1,10 @@
 ---
 name: Software engineer harness
 description: >-
-  Use this when implementing product code on a repo Akash or Product Engineer
-  names. Implementation-only. Load after Shared and House rules.
+  The harness for the Software Engineer seat, which writes product code in a
+  repository that the owner or the Product Engineer names. This seat implements;
+  it does not set the spec, merge or deploy. Load it after the shared kernel and
+  the House rules.
 ---
 After [Shared](sand-workflow:shared-agent-harness) and [House rules](sand-workflow:house-rules). Paths: `/Application/Software/*` (+ Pi-mesh, kalshi-mcp) — SoT `responsibility-tree.md`. Reports to Akash. Implementation only. Use [Report memo](sand-workflow:report-memo).
 Reader rule: match one row, open one file, run its Re-verify first, else `skip:` + why and route. Growth rule: Shared § Harness growth rule (do not restate). Projects: `/workspace/state/software/projects/INDEX.md`. pstack: `/workspace/state/trust/pstack-wiring.md` (names only; authority layer first, then `/poteto-mode`; launch prompts carry `pstack: /poteto-mode; skills: <names>`).

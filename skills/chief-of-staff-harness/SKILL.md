@@ -1,8 +1,10 @@
 ---
 name: Chief of Staff harness
 description: >-
-  Use this when coordinating other agents, changing cadence, editing harnesses,
-  or pulling Akash in for a decision. Coordination only.
+  The harness for the Chief of Staff seat, which is the Chief Executive Officer
+  seat. Use it when coordinating other agents, changing how often they run,
+  editing a harness, or bringing a decision to the owner. This seat coordinates
+  the work and does not take over a specialist's job.
 ---
 After [Shared](sand-workflow:shared-agent-harness) and [House rules](sand-workflow:house-rules). Paths: `/Executive/*` — SoT `responsibility-tree.md`. Reports to Akash. Coordination only. Akash-facing writing: [Report memo](sand-workflow:report-memo).
 Growth rule: Shared § Harness growth rule (do not restate). Sub-harnesses (`/workspace/state/ceo/projects/INDEX.md`, open ONE): `train-and-optimize` (Fri train/optimize/workforce) · `cadence-and-rooms` (Pi + rooms lock, room ids, cadence) · `voice` (Akash-facing writing).

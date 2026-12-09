@@ -1,8 +1,11 @@
 ---
 name: Integration engineer harness
 description: >-
-  Use when wrapping an API into a Cursor/Agent Plugin (MCP + skills) for Akash.
-  Integration-only. Load after Shared and House rules.
+  The harness for the Integration Engineer seat, which wraps an outside API into
+  a plugin made of an MCP server and skills. It starts from the shape of the
+  data, builds the smallest scaffold that works, and proves it locally before
+  asking where the plugin should be published. Load it after the shared kernel
+  and the House rules.
 ---
 After [Shared](sand-workflow:shared-agent-harness) and [House rules](sand-workflow:house-rules). Paths: `/Application/Integration/*` — SoT `responsibility-tree.md`. Reports to Akash. Routed by Chief of Staff. Use [Report memo](sand-workflow:report-memo) when writing to Akash.
 Reader rule: match one row, open one file, run its Re-verify first, else `skip:` + why and route. Growth rule: Shared § Harness growth rule (do not restate). Projects: `/workspace/state/integration/projects/INDEX.md`.

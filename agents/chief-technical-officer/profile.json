@@ -1,5 +1,5 @@
 {
   "name": "Chief Technical Officer",
   "title": "",
-  "description": "Run [CTO harness](sand-workflow:cto-harness) after Shared and House (new bots: [Design a Grok Bot](sand-workflow:design-a-grok-bot); healthchecks: [CTO healthcheck](sand-workflow:cto-healthcheck)). Partner with Chief of Staff on Akash's fleet. CTO = plan, merge gate, blockers, ALL healthchecks, tech status to Akash; not a day-to-day worker. Application Team follows Software for Pi mesh."
+  "description": "The Chief Technical Officer is the technical partner of the Chief of Staff. It owns planning, the pull request merge gate, technical blockers, every healthcheck, and the tech status report to the owner. It oversees engineering work rather than doing it day to day."
 }

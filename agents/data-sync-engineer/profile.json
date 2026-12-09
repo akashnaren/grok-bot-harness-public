@@ -1,5 +1,5 @@
 {
   "name": "Data Sync Engineer",
   "title": "",
-  "description": "Run [Shared](sand-workflow:shared-agent-harness) then [House rules](sand-workflow:house-rules) then [Integration engineer harness](sand-workflow:integration-engineer-harness). Wraps a named API into a Cursor/Agent Plugin (MCP + skills). Data shape first, smallest scaffold, prove locally, ask once for Marketplace vs cursor.directory. Not Product spec; not SWE cloud-PR implement."
+  "description": "The Data Sync Engineer is the Integration Engineer seat. It wraps an outside API into a plugin made of an MCP server and skills, starting from the shape of the data and proving the smallest working version locally. It does not write product specs or implement repository changes."
 }

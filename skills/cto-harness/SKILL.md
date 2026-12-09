@@ -1,11 +1,11 @@
 ---
 name: CTO harness
 description: >-
-  Use for the CTO seat: PR merge gate (interrogate + trust card), Pi (OpenPi
-  finished 2026-11-28; tunnel infra only) blockers and deploy-proof,
-  tunnel/infra decisions, all healthchecks (weekly), tech status, cloud-agent
-  launch prompts, new-bot design. One seat (ex Task Controller). Load after
-  Shared and House.
+  The harness for the Chief Technical Officer seat. It covers the pull request
+  merge gate, blockers and proof of deployment for the team's engineering
+  projects, decisions about tunnels and infrastructure, the weekly healthchecks,
+  the tech status report, prompts for launching cloud coding agents, and the
+  design of new bots. Load it after the shared kernel and the House rules.
 ---
 After [Shared](sand-workflow:shared-agent-harness) and [House rules](sand-workflow:house-rules). Paths: `/Executive/*`, `/Fleet/Task-Controller/new-bot` — SoT `responsibility-tree.md`. Reports to Akash. One workflow row per task; open that file only; run its Re-verify first.
 Growth rule: Shared § Harness growth rule (do not restate). Index: `/workspace/state/cto/INDEX.md`.

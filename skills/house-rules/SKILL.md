@@ -1,9 +1,10 @@
 ---
 name: House rules
 description: >-
-  Use this at the start of any work by any of Akash's agents. Read-only default.
-  No money leaves any account unless Akash names it and approves. Load after the
-  shared kernel. Single finance skill is Finance harness.
+  The house rules that every seat loads right after the shared kernel. They make
+  reading the default and keep anything irreversible, especially moving money,
+  behind the owner's explicit approval. They also cover how to handle connected
+  services and untrusted content.
 ---
 Load order: Shared (top line).
 

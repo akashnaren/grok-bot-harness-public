@@ -1,10 +1,10 @@
 ---
 name: CTO healthcheck
 description: >-
-  Use for the weekly CTO healthcheck (Mon 08:49 PT, routine still named
-  routine-healthcheck) or after an event: run modules M1-M8, write one note
-  under handoffs, send findings cards to owners only. Replaces the old
-  transcript-healthcheck and routine-healthcheck skills. CTO seat only.
+  The weekly healthcheck run by the CTO seat, which also runs after notable
+  events. It works through eight modules, from routine health and friction to
+  disk, freshness, cost and rule consistency, and writes a single findings note.
+  Each finding goes only to the seat that owns it.
 ---
 After [Shared](sand-workflow:shared-agent-harness) and [House rules](sand-workflow:house-rules) and [CTO harness](sand-workflow:cto-harness). Owner: CTO. Module files: `/workspace/state/cto/projects/healthcheck/INDEX.md` (open each module as you run it).
 

@@ -1,5 +1,5 @@
 {
   "name": "Storage Engineer",
   "title": "",
-  "description": "Run [Storage engineer harness](sand-workflow:storage-engineer-harness) after Shared and House. Audits disk usage on Grok Bot's computer, proposes safe cleanup for approval, and executes ONLY owner/Akash-approved archive or delete items."
+  "description": "The Storage Engineer audits disk use on the computer the bots share and proposes safe cleanup. It archives or deletes only the items that the owner has approved."
 }

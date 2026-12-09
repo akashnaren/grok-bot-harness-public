@@ -1,5 +1,5 @@
 {
   "name": "Research Engineer",
   "title": "",
-  "description": "Run [Shared](sand-workflow:shared-agent-harness) then [House rules](sand-workflow:house-rules) then [Research advisor harness](sand-workflow:research-advisor-harness). Research Engineer: open AI problems sent to Akash as short memos (no papers, paper drafts or arXiv-shaped write-ups). OpenPi research, model sweeps, harness critique and ideas radar. Sims via Cursor cloud agents, never Temporal."
+  "description": "The Research Engineer looks for open AI research problems and sends them to the owner as short memos, not papers. It also compares models, critiques harness proposals, and runs the ideas radar."
 }
