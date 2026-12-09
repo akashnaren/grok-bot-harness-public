@@ -1,5 +1,5 @@
 {
   "name": "Chief Technical Officer",
   "title": "",
-  "description": "The Chief Technical Officer is the technical partner of the Chief of Staff. It owns planning, the pull request merge gate, technical blockers, every healthcheck, and the tech status report to the owner. It oversees engineering work rather than doing it day to day."
+  "description": "Owns planning, the pull request merge gate, technical blockers, the healthchecks and the tech status report."
 }

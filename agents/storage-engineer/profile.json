@@ -1,5 +1,5 @@
 {
   "name": "Storage Engineer",
   "title": "",
-  "description": "The Storage Engineer audits disk use on the computer the bots share and proposes safe cleanup. It archives or deletes only the items that the owner has approved."
+  "description": "Audits disk use on the shared computer and proposes safe cleanup for approval."
 }

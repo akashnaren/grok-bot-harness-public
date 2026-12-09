@@ -1,14 +1,17 @@
-# keep-pressure-monday   | owner: Storage Engineer | status: active (routine file; server routine weekly-disk-hygiene Mon 7:59 PT) | LAST-VERIFIED: 2026-10-11 ~11:55 PT by executor against agents/<ID>/automations/KEEP-PRESSURE-monday.md (copied verbatim below)
+# Monday disk hygiene
+
+Monday disk hygiene check that reports disk health and lists cleanup candidates for approval.
+
 Copied verbatim from the routine file (the routine file itself is NOT edited). NEVER list = checklist item 4.
 
-## Age rule 2026-11-20 (replaces HOLD 2026-11-09)
+## Age rule 2026-11-20 (replaces Hold 2026-11-09)
 Age rules (7-day keep, 14-day unused models, 60-day archive, cloud-agent-artifacts >7d) count from the date written inside the file, or from a real write after the latest restore (2026-11-19 03:28 PST). Box restores on 2026-11-06 and 2026-11-19 reset nearly all /workspace mtimes. A file with no in-file date and no write after the latest restore is kept and listed in the proof, never purged on mtime alone. A new big mtime cluster means another restore: treat it the same and tell the CTO. Execute SoT: routine checklist agents/<ID>/automations/KEEP-PRESSURE-monday.md. `/workspace/state/scripts/box-disk-health.sh` /tmp clean stays report-only. Scorecard: /workspace/state/handoffs/harness-skill-optimize-2026-11-20.md.
 
 ## Triggers
 Monday disk hygiene, KEEP-PRESSURE, df, cache purge, TTL purge, box-disk-health.
 
 ## Routine file (verbatim)
-# Monday KEEP-PRESSURE (Disk Saver owns execute)
+# Monday keep-pressure (Disk Saver owns execute)
 # Source: /workspace/state/handoffs/research-disk-keep-pressure-2026-09-28.md
 # Server routine: weekly-disk-hygiene — Mon 7:59 PT (America/Los_Angeles)
 # CoS weekly-box-disk-health = audit/status only; quiet if same-day proof exists.

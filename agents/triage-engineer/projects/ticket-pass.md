@@ -1,4 +1,7 @@
-# ticket-pass   | owner: Triage | status: active | LAST-VERIFIED: 2026-10-11 ~11:55 PT by executor against triage-ticket-pass pre-edit lines 11-55 (moved verbatim)
+# Ticket pass
+
+How Triage matches an incoming issue or update to an owner and hands it over with a full context pack.
+
 Moved out of the core (growth rule: core <=30, even one workflow keeps a sub-harness). The Quick map is RETIRED and kept only for the lock audit: `responsibility-tree.md` is the SoT for owners; do not route from the map below.
 
 ## Triggers
@@ -12,8 +15,8 @@ route Akash issue/update, ticket pass, handoff pack, wake Owner.
 - Stuck→route: team room for that path → Exec Team → CoS → Akash last
 - CoS owns harness/routing encodes; ping CoS if a leaf is missing or dual-owned
 
-## RETIRED quick map (moved verbatim; stale: read the tree instead)
-## Quick map (path → Owner)
+## Retired quick map (moved verbatim; stale: read the tree instead)
+## Quick map (path → owner)
 - `/Ops/Triage/ticket-pass` → Triage (coord CoS) — this skill
 - `/Ops/Imagine/*` → Imagine
 - `/Application/Product/*` → Product; `/Application/Software/*` → Software; `/Application/Integration/*` → Integration; `/Application/Research/*` → Research (MiniShop DEPRECATED)

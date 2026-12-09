@@ -1,4 +1,7 @@
-# openpi-oversight   | owner: CTO | status: active | LAST-VERIFIED: 2026-10-11 ~11:55 PT by executor against plan v2 3a, harness-audit-cto-and-coverage 2.1
+# OpenPi oversight
+
+How the Chief Technical Officer tracks blockers and checks proof of deployment for the OpenPi project.
+
 THIN: points to Software `/workspace/state/software/projects/openpi-pi.md`; never copies Pi facts (one owner).
 
 ## Triggers

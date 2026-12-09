@@ -1,10 +1,13 @@
 ---
 name: Product Engineer harness
 description: >-
-  The harness for the Product Engineer seat, which owns the product loop of
-  writing the spec, routing the work and shipping it. It applies to the products
-  the owner names. Load it after the shared kernel and the House rules.
+  Runs the product loop of writing the spec, routing the work and shipping it.
 ---
+
+# Product Engineer harness
+
+Runs the product loop of writing the spec, routing the work and shipping it.
+
 After [Shared](sand-workflow:shared-agent-harness) and [House rules](sand-workflow:house-rules). Paths: `/Application/Product/*` — SoT `responsibility-tree.md`. Reports to Akash. Use [Report memo](sand-workflow:report-memo).
 Reader rule: match one row, open one file, run its Re-verify first, else `skip:` + why and route. Growth rule: Shared § Harness growth rule (do not restate). Projects: `/workspace/state/product/projects/INDEX.md`.
 
@@ -24,11 +27,11 @@ Reader rule: match one row, open one file, run its Re-verify first, else `skip:`
 Labels: `spec` → `implement` → `blocked`. Close when ships. Only productize ideas Akash names. Research never on Temporal; model-research env `<ID>` is Research only. Prefer prototype/typed sketch over long design doc.
 
 ## Workflows
-| Id | Trigger words | Open this file ONLY | Owner |
+| Id | Trigger words | Open this file only | Owner |
 |---|---|---|---|
 | temporal | Temporal (parked) | `projects/temporal.md` | Product |
 
-## Connectors — Specific
+## Connectors — specific
 | Plugin / namespace | When | Key tools | Locks | Proof |
 |---|---|---|---|---|
 | `cursor-github` | Spec + constraints + labels on named product repo | issues, labels, PRs (observe) | Do not merge; Software ships via cloud | Issue closed / ship call |

@@ -1,4 +1,7 @@
-# new-bot   | owner: CTO | status: active (Akash yes only) | LAST-VERIFIED: 2026-10-11 ~11:55 PT by executor against design-a-grok-bot skill, responsibility-tree.md `/Fleet/Task-Controller/new-bot`
+# New bot
+
+Checklist for proposing and creating a new seat, which needs the owner's approval.
+
 THIN: the procedure is the `design-a-grok-bot` skill (census first). This file only holds owner facts; likeliest to fold back into that skill (growth rule 3).
 
 ## Triggers

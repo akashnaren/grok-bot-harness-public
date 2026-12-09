@@ -1,10 +1,12 @@
-# Responsibility tree (folder layout)
+# Responsibility tree
+
+Lists every area of work as a folder path and names the one seat that owns it.
 
 Every live duty lives in **one folder path**. Owner executes; coordinator routes/escalates; proof proves. Machine mirror: `routing-graph.json` `owns[]` + `responsibilities[]`. Human triage: this file → then role harness.
 
 Form rules (AI-readable): tables only; one owner per leaf; never duplicate a leaf under two owners. Cross-links use **Handoff** not dual-own.
 
-Lanes for withheld seats (finance, mail/travel, social) are omitted from this public copy. SoT companions: `routing-graph.md` · `architecture-index.md` · `feedback-pipeline.md` · `harness-ai-readable-standard-2026-09-28.md`
+See also: `routing-graph.md` · `architecture-index.md` · `feedback-pipeline.md` · `harness-ai-readable-standard-2026-09-28.md`
 
 ---
 

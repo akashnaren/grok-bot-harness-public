@@ -1,4 +1,6 @@
-# M2 routines   | owner: CTO | status: active (since 2026-10-19 per Akash: Monday 08:49 PT routine-healthcheck = full M1–M8 run; Fri 09:13 PT = tech status only) | LAST-VERIFIED: 2026-12-07 by CTO executor
+# M2: Routines
+
+Healthcheck module that checks whether scheduled routines are doing useful work.
 
 ## Triggers
 healthcheck module M2 (routines); Mon 08:49 PT routine-healthcheck run or on event.
@@ -15,7 +17,7 @@ proof per routine (artifact), owner == tree leaf owner, relays, folds; STALE gua
 | Output | `/workspace/state/handoffs/cto-healthcheck-YYYY-MM-DD.md` (one note; capsule <=8 lines to Akash only when something needs him; else a dated quiet line) |
 | Rule | findings card to the owner (<=1 SendToAgent per owner); CTO never edits another seat's routines/files/harness |
 
-## Retired text from `routine-healthcheck` (moved verbatim for the lock audit; HISTORY ONLY: superseded by the findings-card rule in plan v2 10.1, no AUTO autonomy)
+## Retired text from `routine-healthcheck` (moved verbatim for the lock audit; history only: superseded by the findings-card rule in plan v2 10.1, no auto autonomy)
 Scan routines for waste/SRP/efficacy. Feed FSD train (`feedback-pipeline.md`). **High AUTO:** quiet-rule, coarsen, kill/rewrite ineffective on **this** seat; SendToAgent concrete updates for other seats when Akash/workforce already approved pattern. **ASK:** new bot, Delete-agent. CoS harness encodes. Own with CoS on Fri train night.
 | Chat growth | Quiet-rule → coarsen → offload state → keep. **No** fresh bot unless Akash opts in. Never Delete-agent cleanup |
 | Plugin / namespace | When | Key tools | Locks | Proof |

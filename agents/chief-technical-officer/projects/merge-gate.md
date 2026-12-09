@@ -1,4 +1,6 @@
-# merge-gate   | owner: CTO | status: active | LAST-VERIFIED: 2026-10-11 ~11:55 PT by executor against plan v2 5.5-5.6; harness-audit-cto-and-coverage 2.1; CONTINUITY 2026-10-11
+# Merge gate
+
+How the Chief Technical Officer reviews a pull request and decides whether it is ready to merge.
 
 ## Triggers
 PR, merge, review, interrogate, trust card, gate, revert.

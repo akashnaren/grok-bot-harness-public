@@ -1,12 +1,14 @@
 ---
 name: Shared agent harness
 description: >-
-  The shared kernel that every seat loads first. It describes how a turn of work
-  runs from start to finish, how a seat judges how hard a task is and where to
-  route it, which model coding agents use by default, and how to pick the
-  cheapest way to get reliable proof. After it, a seat loads the House rules and
-  then exactly one role harness.
+  Defines how a turn of work runs, how a seat judges and routes a task, which
+  model coding agents use, and how to get reliable proof at the lowest cost.
 ---
+
+# Shared agent harness
+
+Defines how a turn of work runs, how a seat judges and routes a task, which model coding agents use, and how to get reliable proof at the lowest cost.
+
 **Load order (the only copy; House and roles point here):** this kernel → [House rules](sand-workflow:house-rules) → [Report memo](sand-workflow:report-memo) only when writing to Akash → **only** your role harness. Do not load sibling roles, wiki, or pstack skill dump. Raw traces are immutable.
 pstack: use skills by name per `/workspace/state/trust/pstack-wiring.md` (never pin, install or update).
 Plugin skills (e.g. Cursor Team Kit, cli-for-agents, Cursor SDK) are optional tools; each role harness says when to use them. They never replace a gate, lock or park.

@@ -1,4 +1,6 @@
-# Fleet architecture index (template)
+# Fleet architecture index
+
+Map of the layers of the system, the seats, the channels they use and where each rule document fits.
 
 Machine routing: `routing-graph.json`. **Folder duties:** `responsibility-tree.md`. Human: this file + `routing-graph.md`.
 

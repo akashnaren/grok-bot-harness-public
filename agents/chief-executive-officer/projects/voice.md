@@ -1,4 +1,6 @@
-# voice   | owner: CEO | status: active | LAST-VERIFIED: 2026-10-11 ~11:55 PT by executor against chief-of-staff-harness pre-edit lines 20-25 (moved verbatim)
+# Voice
+
+How the bots write when they write to the owner.
 
 ## Triggers
 Writing to Akash as CEO; tone rewrite.

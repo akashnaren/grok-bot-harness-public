@@ -1,4 +1,6 @@
-# M8 rules consistency   | owner: CTO | status: active (added 2026-10-17 per Akash) | LAST-VERIFIED: 2026-12-07 baseline = /workspace/state/cto/rules-prune-review-2026-10-17.md
+# M8: Rules consistency
+
+Healthcheck module that finds contradictions, duplicates and stale references in the rules.
 
 ## Triggers
 healthcheck module M8; Monday 08:49 PT routine-healthcheck (full M1–M8 run; Friday is tech status only, Akash 2026-10-19), or on event (any Shared/House/harness edit).

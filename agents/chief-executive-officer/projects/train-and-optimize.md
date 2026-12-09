@@ -1,4 +1,6 @@
-# train-and-optimize   | owner: CEO | status: active | LAST-VERIFIED: 2026-10-11 ~11:55 PT by executor against chief-of-staff-harness pre-edit line 18, plan v2 11.2
+# Train and optimize
+
+How feedback and corrections become lasting improvements to the fleet.
 
 ## Triggers
 Fri train night, harness optimize, workforce review, feedback log.

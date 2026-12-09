@@ -1,11 +1,14 @@
 ---
 name: Design a Grok Bot
 description: >-
-  A guide for designing and creating a new Grok Bot. It asks a few preference
-  questions, writes a short persona, creates the bot, and then reads the live
-  profile back to confirm that it matches. Bots in this fleet follow the shared
-  load order and get one clearly separate area of responsibility.
+  Designs and creates a new Grok Bot, then confirms that its live profile
+  matches the intended persona.
 ---
+
+# Design a Grok Bot
+
+Designs and creates a new Grok Bot, then confirms that its live profile matches the intended persona.
+
 After [Shared](sand-workflow:shared-agent-harness) and [House rules](sand-workflow:house-rules). Paths: `/Fleet/Task-Controller/*` — SoT `responsibility-tree.md`. Create the bot. Do not ship a shareable template unless asked.
 
 ## Own / Do not
@@ -24,7 +27,7 @@ After [Shared](sand-workflow:shared-agent-harness) and [House rules](sand-workfl
 
 `CreateAgent` = name + description only **after census**. Prove via `/home/box/agent-data/agents/<id>/profile.json`. Prefer reuse of existing same-name/role seat; never twin.
 
-## Connectors — Specific
+## Connectors — specific
 | Plugin / namespace | When | Key tools | Locks | Proof |
 |---|---|---|---|---|
 | Agent platform (CreateAgent / profile) | After job clear | CreateAgent, read `profile.json` | Name + description only; no delete tool | Live profile path |

@@ -1,4 +1,6 @@
-# tunnel-infra   | owner: CTO | status: active (Funnel live; Software owns OpenPi infra end to end) | LAST-VERIFIED: 2026-10-19 by CTO (Akash confirmed in chat 2026-10-19; Funnel URL 200 + /healthz ok 2026-10-18)
+# Tunnel infrastructure
+
+Decisions about tunnels, private networking and access rules.
 
 ## Triggers
 tunnel, trycloudflare, cloudflared, named tunnel, workers.dev, Tailscale, ACL, box reset, recovery kit.

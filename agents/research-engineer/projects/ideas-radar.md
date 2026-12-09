@@ -1,4 +1,6 @@
-# ideas-radar   | owner: Research | status: active (on ask, no standing daily) | LAST-VERIFIED: 2026-10-11 ~11:55 PT by executor against research-advisor-harness, responsibility-tree.md, CONTINUITY 2026-10-02/05 (doc read only; no live check)
+# Ideas radar
+
+Batches of problem-first ideas, produced when the owner asks.
 
 ## Triggers
 ideas radar, problem ideas, bottlenecks batch.

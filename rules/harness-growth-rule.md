@@ -1,4 +1,7 @@
-# Harness growth rule (full text)
+# Harness growth rule
+
+Limits how large a harness may grow and keeps the protected lock text unchanged.
+
 Owner: CoS (Chief Executive Officer seat). LAST-VERIFIED: 2026-10-23. Re-verify: compare against the Shared core pointer and the lock check before editing.
 Moved out of `shared-agent-harness` on 2026-10-23 because the Shared core was 117 lines (over its own 100-line cap). Item 4 (locks) stays byte-identical in the core.
 

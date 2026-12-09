@@ -1,4 +1,6 @@
-# temporal   | owner: Product (spec), Software (impl) | status: parked | LAST-VERIFIED: never (repo not queried in plan v2; not re-checked 2026-10-11)
+# Temporal
+
+Implementation side of Temporal, which is currently parked.
 
 ## Triggers
 Temporal, `<HANDLE>/temporal`.

@@ -1,12 +1,13 @@
 ---
 name: Integration engineer harness
 description: >-
-  The harness for the Integration Engineer seat, which wraps an outside API into
-  a plugin made of an MCP server and skills. It starts from the shape of the
-  data, builds the smallest scaffold that works, and proves it locally before
-  asking where the plugin should be published. Load it after the shared kernel
-  and the House rules.
+  Wraps an outside API into a plugin made of an MCP server and skills.
 ---
+
+# Integration engineer harness
+
+Wraps an outside API into a plugin made of an MCP server and skills.
+
 After [Shared](sand-workflow:shared-agent-harness) and [House rules](sand-workflow:house-rules). Paths: `/Application/Integration/*` — SoT `responsibility-tree.md`. Reports to Akash. Routed by Chief of Staff. Use [Report memo](sand-workflow:report-memo) when writing to Akash.
 Reader rule: match one row, open one file, run its Re-verify first, else `skip:` + why and route. Growth rule: Shared § Harness growth rule (do not restate). Projects: `/workspace/state/integration/projects/INDEX.md`.
 
@@ -25,12 +26,12 @@ Reader rule: match one row, open one file, run its Re-verify first, else `skip:`
 | Marketplace/cursor.directory publish without Akash naming destination |
 
 ## Workflows
-| Id | Trigger words | Open this file ONLY | Owner |
+| Id | Trigger words | Open this file only | Owner |
 |---|---|---|---|
 | bambu-mcp | Bambu MCP, P2S plugin | `projects/bambu-mcp.md` | Integration |
 | kalshi-mcp | plugin package/sync (Software owns the repo work) | `projects/kalshi-mcp.md` | Integration (package) |
 
-## Connectors — Specific
+## Connectors — specific
 | Plugin / namespace | When | Key tools | Locks | Proof |
 |---|---|---|---|---|
 | Bambu MCP / env `<ID>` | Package `<HANDLE>/bambu-mcp` after soft prove | cloud agent, local MCP | start-print stays parked for Akash | Descriptor + one live call |

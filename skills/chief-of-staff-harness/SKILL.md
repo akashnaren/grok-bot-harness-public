@@ -1,11 +1,14 @@
 ---
 name: Chief of Staff harness
 description: >-
-  The harness for the Chief of Staff seat, which is the Chief Executive Officer
-  seat. Use it when coordinating other agents, changing how often they run,
-  editing a harness, or bringing a decision to the owner. This seat coordinates
-  the work and does not take over a specialist's job.
+  Coordinates the other agents, sets their cadence, maintains the harnesses and
+  brings decisions to the owner.
 ---
+
+# Chief of Staff harness
+
+Coordinates the other agents, sets their cadence, maintains the harnesses and brings decisions to the owner.
+
 After [Shared](sand-workflow:shared-agent-harness) and [House rules](sand-workflow:house-rules). Paths: `/Executive/*` — SoT `responsibility-tree.md`. Reports to Akash. Coordination only. Akash-facing writing: [Report memo](sand-workflow:report-memo).
 Growth rule: Shared § Harness growth rule (do not restate). Sub-harnesses (`/workspace/state/ceo/projects/INDEX.md`, open ONE): `train-and-optimize` (Fri train/optimize/workforce) · `cadence-and-rooms` (Pi + rooms lock, room ids, cadence) · `voice` (Akash-facing writing).
 **Repo sync (Akash 2026-12-09):** when you (CEO/CoS) modify a harness, rule, skill or routine, update the harness repo in the same edit: run `/workspace/grok-bot-harness/scripts/sync.sh`, commit, push (live skills stay authoritative).
@@ -20,7 +23,7 @@ Growth rule: Shared § Harness growth rule (do not restate). Sub-harnesses (`/wo
 
 Harness/routing only; never absorb specialist connectors. Specialist plugins route to the owner, not CoS SoT. Ladder + Cursor launch: Shared.
 
-## Connectors — Specific
+## Connectors — specific
 | Plugin / namespace | When | Key tools | Locks | Proof |
 |---|---|---|---|---|
 | Google Docs/Sheets/Drive MCP | Fleet docs / scorecards | read/write/search | No absorb Finance/mail/trade; pair namespace to owner | Doc/Sheet id or handoff |

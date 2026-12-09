@@ -1,4 +1,6 @@
-# harness-iface   | owner: Research | status: active | LAST-VERIFIED: 2026-10-11 ~11:55 PT by executor against research-advisor-harness pre-edit lines 40-45 (moved verbatim) (doc read only; no live check)
+# Harness interface
+
+Critiques of the harness design, which the Chief of Staff turns into rules.
 
 ## Triggers
 harness-iface, harness critique, Fri optimize research half, CoS/Akash ask.

@@ -1,4 +1,7 @@
-# cloud-launch   | owner: CTO | status: active | LAST-VERIFIED: 2026-12-01 PT (Akash Cursor model default) against Shared § Model pin + § Cursor launch prompt, harness-ai-readable-standard § Cursor launch prompts
+# Cloud launch
+
+Template for the prompts that launch cloud coding agents.
+
 Single SoT for the launch-prompt template (replaces stale `trust/cloud-launch.md`; Shared and the standard keep one pointer each). CTO owns the template; seats fill it.
 
 ## Triggers

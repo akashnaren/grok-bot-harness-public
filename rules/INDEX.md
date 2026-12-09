@@ -1,4 +1,7 @@
-# Trust docs index (C-11) — owner · purpose · last-verified · superseded-by
+# Rule documents index
+
+Index of the rule documents, with the owner of each one and when it was last checked.
+
 Owner: CoS (encodes). Created 2026-10-11 from a directory listing + each file's first lines (purpose lines read; content not re-audited). `LAST-VERIFIED` = 2026-10-11 11:5x PT unless noted. Status KEEP = canonical; no file below was deleted or moved. Dates in names are creation dates (mtime is useless after the 10-08 box restore).
 
 ## Canonical (KEEP)
@@ -17,7 +20,7 @@ Owner: CoS (encodes). Created 2026-10-11 from a directory listing + each file's 
 | `security-validation.md` | CoS | untrusted data handling | not re-read | — |
 | `google-mcp-map-2026-09-22.md` | CoS | Google MCP connector map | not re-read | — |
 | `agentmail-platform.md` | Secretary | RETIRED 2026-10-13 — history only (AgentMail removed) | 2026-10-17 | Grok Bot inbox (House § Mail) |
-| `README.md` | CoS | trust ladder T0-T4 ("Trust before scale") | not re-read | — |
+| `trust-before-scale.md` | CoS | trust ladder T0-T4 ("Trust before scale") | not re-read | — |
 | `skill-maintain.md`, `harness-bar.md` | CoS | maintain pass; 2026-09-04 harness bar | not re-read | shape now: Shared growth rule + standard |
 
 ## Plans and audits (2026-10)

@@ -1,4 +1,6 @@
-# Feedback → train → encode → validate (FSD-style)
+# Feedback pipeline
+
+How a correction becomes a lasting change to a rule, skill, route or routine.
 
 Not weight fine-tuning. Fleet learns like FSD: **interventions** (friction) → **clips** (evidence packs) → **policy update** (harness/skill/routing/routine patch) → **shadow validate** → keep or roll back.
 
@@ -37,7 +39,7 @@ Act     — encode strongest fit OR propose
 Feedback — validate next run; keep if cheaper/safer else roll back
 ```
 
-### 1. CAPTURE (intervention)
+### 1. Capture (intervention)
 One line in `/workspace/state/feedback/log.tsv`:
 `ts | seat | expected | actual | class | encode_path | status`
 
@@ -55,7 +57,7 @@ Optional pack: `/workspace/state/feedback/interventions/YYYY-MM-DD-<slug>.md`
 | Andon / Stuck→route miss | on event | handoffs |
 Plugin chat-miners (Continual Learning, Team Kit `workflow-from-chats`, pstack `automate-me`) are not training sources and never write `workflows/`, skills or bot memory; repo `AGENTS.md` = Software on ask (pstack-wiring §5.7).
 
-### 2. CLASSIFY
+### 2. Classify
 | Class | Meaning |
 |---|---|
 | one-off | Log wiki note; no skill unless pattern forms |
@@ -64,7 +66,7 @@ Plugin chat-miners (Continual Learning, Team Kit `workflow-from-chats`, pstack `
 | new-ability | Ladder below |
 | waste | Routine quiet/coarsen/kill rewrite |
 
-### 3. CONFIDENCE → act (autonomy)
+### 3. Confidence → act (autonomy)
 | Tier | Criteria | Act |
 |---|---|---|
 | **High — AUTO** | recurring ≥2 **or** same fix already proposed once + clear owner; patch is thin (harness one-liner, quiet-rule, coarsen, routing edge, CU→script ≥2); **not** safety | Patch now; status=`encoded`; brief Akash after validate (or Fri digest) |
@@ -72,16 +74,16 @@ Plugin chat-miners (Continual Learning, Team Kit `workflow-from-chats`, pstack `
 | **Low — ASK** | New bot, merge/cut seats, plugin install, unclear owner, novel ability | Widget; wait yes |
 | **Safety — NEVER AUTO** | Parked verbs, money move, account locks, Delete-agent, personal Gmail send, Agentic trade caps | Akash only |
 
-### 4. ENCODE (strongest fit)
+### 4. Encode (strongest fit)
 wiki pattern PROBLEM+ROOT+FIX → harness one-liner (prefer Shared/House) → script/check → routine rewrite → new bot only if standing + no seat (CTO new-bot).
 
-### 5. VALIDATE
+### 5. Validate
 - Name proof **before** done
 - Next fire or blind organic when behavior changed
 - Keep only if cheaper/safer; else roll back skill (wiki stays)
 - Log status: `encoded` | `validated` | `rolled-back` | `propose`
 
-### 6. CLOSE
+### 6. Close
 Tell Akash once (or Fri train digest). Delete the lecture.
 
 ## New ability ladder

@@ -1,4 +1,6 @@
-# Validation pipeline (CoS + specialists)
+# Validation pipeline
+
+The checks a piece of work passes from start to finish, including when a seat must stop and raise a problem.
 
 Concrete end-to-end gates for every stream. Encodes Shared five-before-work, pstack prove-it-works / sequence-verifiable-units / Andon, and fleet trust ladder — without loading pstack skills at runtime.
 

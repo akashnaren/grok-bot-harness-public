@@ -1,4 +1,7 @@
-# pi-0.2-high   | owner: Product (spec) | status: active (mesh-models-only) | LAST-VERIFIED: 2026-10-11 ~11:55 PT by executor against responsibility-tree.md, usage-balance.md, plan v2 section 12 (doc read only; no live check)
+# Pi 0.2 High
+
+Product specs for the Pi hardware board.
+
 POINTER ONLY: all Pi repo/deploy/merge facts live in `/workspace/state/software/projects/openpi-pi.md` (single copy, no twin). Open that file for any Pi fact; do not copy facts here.
 
 ## Triggers

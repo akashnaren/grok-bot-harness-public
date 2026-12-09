@@ -1,11 +1,14 @@
 ---
 name: CTO healthcheck
 description: >-
-  The weekly healthcheck run by the CTO seat, which also runs after notable
-  events. It works through eight modules, from routine health and friction to
-  disk, freshness, cost and rule consistency, and writes a single findings note.
-  Each finding goes only to the seat that owns it.
+  Reviews the fleet weekly across eight modules, from routines and friction to
+  disk, cost and rule consistency.
 ---
+
+# CTO healthcheck
+
+Reviews the fleet weekly across eight modules, from routines and friction to disk, cost and rule consistency.
+
 After [Shared](sand-workflow:shared-agent-harness) and [House rules](sand-workflow:house-rules) and [CTO harness](sand-workflow:cto-harness). Owner: CTO. Module files: `/workspace/state/cto/projects/healthcheck/INDEX.md` (open each module as you run it).
 
 ## Run order

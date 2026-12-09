@@ -1,12 +1,13 @@
 ---
 name: Problem ideas radar
 description: >-
-  A method for finding real-world bottlenecks and turning them into batches of
-  problem-first ideas. It mixes friction that people have noticed themselves
-  with patterns from startup portfolios and research-lab bets, and it avoids
-  ideas that simply copy an existing stack.
+  Finds real-world bottlenecks and turns them into batches of problem-first
+  ideas.
 ---
+
 # Problem ideas radar
+
+Finds real-world bottlenecks and turns them into batches of problem-first ideas.
 
 Find **problems in the world**, not polished startup pitches. Mix two kinds of ideas every day:
 

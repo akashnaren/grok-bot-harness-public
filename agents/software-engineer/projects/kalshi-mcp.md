@@ -1,4 +1,7 @@
-# kalshi-mcp   | owner: Software | status: active | LAST-VERIFIED: 2026-10-10 23:35 PT by executor against <HANDLE>/kalshi-mcp@1ce6d72 (repo/API only). Copied 2026-10-11; NOT re-verified since.
+# Kalshi MCP
+
+Implementation of the Kalshi MCP plugin.
+
 Source: plan v2 section 3b. Packaging side: Integration (pointer only). CFO accepts trades-facing changes. Env id below is from the plan (matches `cloud-environments-2026-09-23.md`).
 
 ## Triggers

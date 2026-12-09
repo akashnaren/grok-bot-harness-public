@@ -1,4 +1,6 @@
-# model-research   | owner: Research | status: active | LAST-VERIFIED: 2026-10-11 ~11:55 PT by executor against research-advisor-harness, cloud-environments, research-cloud-env-2026-09-10.md (doc read only; no live check)
+# Model research
+
+Comparing models and harnesses to see which ones work best for the fleet.
 
 ## Triggers
 model/harness sweeps, `<HANDLE>/model`.

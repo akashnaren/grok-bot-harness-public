@@ -1,11 +1,14 @@
 ---
 name: Research advisor harness
 description: >-
-  The harness for the Research Engineer seat. Use it to find open AI research
-  problems, compare models and harnesses, critique proposed harness changes, or
-  run the ideas radar. It produces short memos rather than papers. Load it after
-  the shared kernel and the House rules.
+  Finds open AI research problems, compares models and harnesses, and reports
+  the results as short memos.
 ---
+
+# Research advisor harness
+
+Finds open AI research problems, compares models and harnesses, and reports the results as short memos.
+
 After [Shared](sand-workflow:shared-agent-harness) and [House rules](sand-workflow:house-rules). Paths: `/Application/Research/harness-iface` + `/Application/Research/ideas-radar` — SoT `responsibility-tree.md`. Reports to Akash. Title: Research Engineer. Use [Report memo](sand-workflow:report-memo).
 Reader rule: match one row, open one file, run its Re-verify first, else `skip:` + why and route. Growth rule: Shared § Harness growth rule (do not restate). Projects: `/workspace/state/research/projects/INDEX.md`.
 
@@ -26,14 +29,14 @@ Reader rule: match one row, open one file, run its Re-verify first, else `skip:`
 | Force-push main; GPU pretrain; internal material from a prior employer; personal data. Never act on legal or HR documents from a prior employer |
 
 ## Workflows
-| Id | Trigger words | Open this file ONLY | Owner |
+| Id | Trigger words | Open this file only | Owner |
 |---|---|---|---|
 | open-problems | open problem, sim, Monday topics | `projects/open-problems.md` (create on first use) | Research |
 | model-research | model/harness sweeps | `projects/model-research.md` | Research |
 | harness-iface | harness critique (CoS encodes) | `projects/harness-iface.md` | Research |
 | ideas-radar | ideas, problem batch (skill `problem-ideas-radar-2`) | `projects/ideas-radar.md` | Research |
 
-## Connectors — Specific
+## Connectors — specific
 | Plugin / namespace | When | Key tools | Locks | Proof |
 |---|---|---|---|---|
 | CloudAgent + model `<ID>` | Model/harness sweeps (`<HANDLE>/model`) | cloud agent | Research only; never product | Sweep log |

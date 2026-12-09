@@ -1,7 +1,6 @@
-# Monday KEEP-PRESSURE (Disk Saver owns execute)
-# Source: /workspace/state/handoffs/research-disk-keep-pressure-2026-09-28.md
-# Server routine: weekly-disk-hygiene — Mon 7:59 PT (America/Los_Angeles)
-# CoS weekly-box-disk-health = audit/status only; quiet if same-day proof exists.
+# Monday disk hygiene checklist
+
+Checklist for the Monday disk hygiene routine, run by the Storage Engineer.
 
 ## Checklist
 1. df -h / — note use%; ≥80% warn + skip heavy pulls; ≥90% Shared stop

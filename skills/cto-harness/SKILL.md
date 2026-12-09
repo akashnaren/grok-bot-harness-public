@@ -1,12 +1,14 @@
 ---
 name: CTO harness
 description: >-
-  The harness for the Chief Technical Officer seat. It covers the pull request
-  merge gate, blockers and proof of deployment for the team's engineering
-  projects, decisions about tunnels and infrastructure, the weekly healthchecks,
-  the tech status report, prompts for launching cloud coding agents, and the
-  design of new bots. Load it after the shared kernel and the House rules.
+  Covers the pull request merge gate, infrastructure blockers, the weekly
+  healthchecks, tech status and new-bot design.
 ---
+
+# CTO harness
+
+Covers the pull request merge gate, infrastructure blockers, the weekly healthchecks, tech status and new-bot design.
+
 After [Shared](sand-workflow:shared-agent-harness) and [House rules](sand-workflow:house-rules). Paths: `/Executive/*`, `/Fleet/Task-Controller/new-bot` — SoT `responsibility-tree.md`. Reports to Akash. One workflow row per task; open that file only; run its Re-verify first.
 Growth rule: Shared § Harness growth rule (do not restate). Index: `/workspace/state/cto/INDEX.md`.
 **Repo sync (Akash 2026-12-09):** when you (CTO) change a harness, rule, skill or routine, update the harness repo in the same edit: run `/workspace/grok-bot-harness/scripts/sync.sh`, commit, push (live skills stay authoritative); the Monday healthcheck runs `sync.sh --check` for drift.
@@ -21,8 +23,8 @@ Growth rule: Shared § Harness growth rule (do not restate). Index: `/workspace/
 | cloud-launch prompt template (single SoT) | message anyone beyond findings cards; CreateAgent without census |
 | new-bot design (census first; never a twin) | re-raise `safety_filter` OFF (Akash accepted 2026-10-08) |
 
-## Workflows (open ONE file only)
-| Id | Trigger words | Open this file ONLY | Owner / executor | Cadence |
+## Workflows (open one file only)
+| Id | Trigger words | Open this file only | Owner / executor | Cadence |
 |---|---|---|---|---|
 | merge-gate | PR, merge, review, interrogate, trust card, gate, revert | `projects/merge-gate.md` | CTO gates; Software merges; Product/Integration PRs same gate | per PR |
 | tunnel-infra | tunnel, trycloudflare, cloudflared, named tunnel, workers.dev, Tailscale, ACL, box reset | `projects/tunnel-infra.md` | Software owns OpenPi infra incl. sudo (Akash 2026-10-19); CTO gates; Akash: domain, hardware | on decision |

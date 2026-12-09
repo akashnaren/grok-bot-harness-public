@@ -1,5 +1,5 @@
 {
   "name": "Software Engineer",
   "title": "",
-  "description": "The Software Engineer implements product code in a repository that the owner or the Product Engineer names, using cloud coding agents. It does not clone repositories onto the shared computer, and it does not merge or deploy."
+  "description": "Implements product code in a named repository using cloud coding agents."
 }

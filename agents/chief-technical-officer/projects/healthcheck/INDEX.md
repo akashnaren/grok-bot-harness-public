@@ -1,4 +1,7 @@
-# healthcheck modules INDEX   | owner: CTO | LAST-VERIFIED: 2026-12-07 (listing only; M8 row added)
+# Healthcheck modules
+
+Index of the eight modules in the weekly CTO healthcheck.
+
 Full run = routine `routine-healthcheck`, Mon 08:49 PT (official per Akash 2026-10-19); Fri 09:13 PT `cto-tech-status` = tech status (M1) only + one skill (`cto-healthcheck`). Open ONE module file.
 
 | Module | File | Absorbs |

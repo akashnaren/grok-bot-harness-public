@@ -1,4 +1,6 @@
-# Harness / skill AI-readable standard — 2026-09-28
+# AI-readable harness and skill standard
+
+Format and quality standard that keeps skills easy for bots to read.
 
 **Owner:** CoS. Sources: Cursor Skills docs, Anthropic Agent Skills best practices, agentskills.io, format benchmarks (tables > prose for facts; MD instructions + YAML metadata; MCP tool descriptions task-oriented).
 
@@ -60,7 +62,7 @@ Core ≤100 lines + one sub-harness per workflow/connector/repo/account/routine 
 4. **Routing** pointer to Shared (`Routing: Shared table`)
 5. **References**
 
-## Connectors — Specific row schema
+## Connectors — specific row schema
 | Plugin / namespace | When | Key tools | Locks | Proof |
 |---|---|---|---|---|
 

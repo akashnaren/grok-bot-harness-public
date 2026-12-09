@@ -1,4 +1,6 @@
-# M7 cost   | owner: CTO | status: active (since 2026-10-19 per Akash: Monday 08:49 PT routine-healthcheck = full M1–M8 run; Fri 09:13 PT = tech status only) | LAST-VERIFIED: 2026-12-07 by CTO executor
+# M7: Cost
+
+Healthcheck module that reviews usage and cost across the fleet.
 
 ## Triggers
 healthcheck module M7 (cost); Mon 08:49 PT routine-healthcheck run or on event.

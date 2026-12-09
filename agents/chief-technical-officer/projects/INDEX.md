@@ -1,7 +1,10 @@
-# cto projects INDEX   | owner: CTO | LAST-VERIFIED: 2026-10-11 ~11:55 PT (listing only)
+# Chief Technical Officer projects
+
+Index of the project documents owned by the Chief Technical Officer.
+
 Reader rule: match the task to ONE row, open only that file, run its Re-verify, else write `skip:` + why and route. Never open sibling project files.
 
-| Project id | Triggers | Env / id | Open this file ONLY | Owner | Status |
+| Project id | Triggers | Env / id | Open this file only | Owner | Status |
 |---|---|---|---|---|---|
 | merge-gate | PR, merge, review, interrogate, trust card, gate, revert | n/a | `projects/merge-gate.md` | CTO | active |
 | openpi-oversight | Pi, OpenPi, blocker, deploy-proof, CD secrets | env `<ID>` (Software owns) | `projects/openpi-oversight.md` | CTO (Software ops) | active |

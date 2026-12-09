@@ -1,4 +1,6 @@
-# M4 hygiene   | owner: CTO | status: active (since 2026-10-19 per Akash: Monday 08:49 PT routine-healthcheck = full M1–M8 run; Fri 09:13 PT = tech status only) | LAST-VERIFIED: 2026-12-07 by CTO executor
+# M4: Hygiene
+
+Healthcheck module that checks the fleet's files and records for clutter and stale entries.
 
 ## Triggers
 healthcheck module M4 (hygiene); Mon 08:49 PT routine-healthcheck run or on event.

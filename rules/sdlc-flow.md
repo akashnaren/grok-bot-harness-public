@@ -1,4 +1,6 @@
-# Study note, not a roster
+# Software development flow
+
+Study note on a software development diagram and the ideas worth taking from it.
 
 Akash's 11-step diagram (image `sdlc-flow.png`) is something to study. Do not replicate it as 11 bots or 11 required stages. Do not route work by matching each blob.
 

@@ -1,4 +1,6 @@
-# M5 disk   | owner: CTO | status: active (since 2026-10-19 per Akash: Monday 08:49 PT routine-healthcheck = full M1–M8 run; Fri 09:13 PT = tech status only) | LAST-VERIFIED: 2026-12-07 by CTO executor
+# M5: Disk
+
+Healthcheck module that checks disk use on the shared computer.
 
 ## Triggers
 healthcheck module M5 (disk); Mon 08:49 PT routine-healthcheck run or on event.

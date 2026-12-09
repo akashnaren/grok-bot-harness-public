@@ -1,4 +1,7 @@
-# plugin-integration-2026-10-21   | owner: CTO | status: PARTIAL — CTO-owned 4c/4g/4i(M8) applied 2026-10-21 ~15:20 PT (backups `/workspace/state/backups/*.bak-2026-10-21`); CoS items pending | LAST-VERIFIED: 2026-10-21 ~15:40 PT against upstream github.com/cursor/plugins@699e1e74 (2026-10-21 14:19 PT) + live harness files
+# Plugin integration
+
+Record of how several Cursor plugins were reviewed and wired into the fleet's harnesses.
+
 One combined batch for CoS: Software's signed-off Team Kit / CLI / SDK diffs (fixed, referenced, not redrafted) plus the CTO's Continual Learning and fleet-wide additions for non-SWE roles. Plugins stay unmodified. No routine changes. No lock text touched.
 Software's patch (fixed): `/workspace/state/software/plugin-integration-2026-10-21.md` §4 (diffs), §5 (launch-prompt lines for Software's own sub-harnesses).
 

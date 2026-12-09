@@ -1,11 +1,13 @@
 ---
 name: extract-taste
 description: >-
-  A skill for capturing a visual style from a website, image, video or app. Use
-  it when you want to build something in the style of an existing design, or
-  before UI work that should follow a style you have already studied.
+  Captures a visual style from a website, image, video or app so later design
+  work can follow it.
 ---
+
 # Extract taste
+
+Captures a visual style from a website, image, video or app so later design work can follow it.
 
 Adapted from [ibelick/skills extract-taste](https://github.com/ibelick/skills/blob/main/skills/extract-taste/SKILL.md). Examples of taste, not words about it: one source in, one HTML canvas out with its values, rules and elements rebuilt in real code.
 

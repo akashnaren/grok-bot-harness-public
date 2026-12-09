@@ -1,4 +1,6 @@
-# Routing graph (seats + data sources)
+# Routing graph
+
+The seats and data sources in the fleet, and what happens when one seat hands work to another.
 
 **Responsibility folders SoT:** [`responsibility-tree.md`](responsibility-tree.md) — ownership form rules live there (Owner executes, Coordinator routes). Example: `/Application/Software/kalshi-mcp` → Software (CFO accepts; not dual-own).
 
@@ -106,7 +108,7 @@ Status / Blockers / Next action / Do not
 Only group chat: **All Hands** `<ID>` (old numeric `<ID>`). Akash removed Application Team, Operations, Executive Team, and Finance Team on 2026-12-01. Anything one bot says to all bots goes in All Hands.
 
 
-## Raspberry Pi Engineering / Pi mesh models (FINISHED 2026-11-28, reference only; 2026-09-23 ownership lock)
+## Raspberry Pi Engineering / Pi mesh models (finished 2026-11-28, reference only; 2026-09-23 ownership lock)
 - Repo `<HANDLE>/raspberry-pi-fun`; environment `<ID>`; product scope was AI models on `pi-pair/` only (repo, Pis, data stay).
 - **Software Engineer:** OpenPi day-to-day finished; still owns pi4 iCloud tunnel infra (Tailscale/SSH).
 - **Application seats:** reference only; no OpenPi board/chat loop; status in All Hands.

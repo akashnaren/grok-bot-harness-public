@@ -1,7 +1,10 @@
-# research projects INDEX   | owner: Research | LAST-VERIFIED: 2026-10-11 ~11:55 PT (listing only)
+# Research Engineer projects
+
+Index of the project documents owned by the Research Engineer.
+
 Reader rule: match the task to ONE row, open only that file, run its Re-verify, else write `skip:` + why and route. Never open sibling project files.
 
-| Project id | Triggers | Env / id | Open this file ONLY | Owner | Status |
+| Project id | Triggers | Env / id | Open this file only | Owner | Status |
 |---|---|---|---|---|---|
 | model-research | model/harness sweeps | env `<ID>` | `projects/model-research.md` | Research | active |
 | harness-iface | harness critique | n/a | `projects/harness-iface.md` | Research (CEO encodes) | active |

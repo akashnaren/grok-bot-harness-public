@@ -1,4 +1,6 @@
-# Maintain harnesses (CoS)
+# Maintaining harnesses
+
+How the Chief of Staff reviews and maintains the harnesses over time.
 
 Copied from pstack maintain-verification-skill, pointed at OUR skills not app UI.
 

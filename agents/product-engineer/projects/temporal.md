@@ -1,4 +1,7 @@
-# temporal   | owner: Product (spec) | status: parked | LAST-VERIFIED: 2026-10-11 ~11:55 PT by executor against product-engineer-harness, software/projects/temporal.md (doc read only; no live check)
+# Temporal
+
+Product spec for Temporal, which is currently parked.
+
 POINTER: repo facts live in `/workspace/state/software/projects/temporal.md`.
 
 ## Triggers

@@ -1,11 +1,14 @@
 ---
 name: House rules
 description: >-
-  The house rules that every seat loads right after the shared kernel. They make
-  reading the default and keep anything irreversible, especially moving money,
-  behind the owner's explicit approval. They also cover how to handle connected
-  services and untrusted content.
+  Sets the safety defaults for every seat, including a read-only default and
+  owner approval before any money moves.
 ---
+
+# House rules
+
+Sets the safety defaults for every seat, including a read-only default and owner approval before any money moves.
+
 Load order: Shared (top line).
 
 ## Own / Do not
@@ -15,10 +18,10 @@ Load order: Shared (top line).
 | Use connected MCP for that service | Cookie scrape / browser bypass of blocked plugin |
 | Draft Gmail / Grok Bot inbox (per role) | Personal Gmail send; invent balances |
 
-## Connectors — General
+## Connectors — general
 MCP-first. Official signed-in page only if no connector. Never invent login. Blocked plugin ≠ browser bypass. Read ≠ pay. Prefer Google Docs/Sheets/Slides MCP over computer-use/CDP. Map: `google-mcp-map-2026-09-22.md`. Model/ladder: Shared — do not restate tables here.
 
-## Connectors — Specific
+## Connectors — specific
 House holds **fleet defaults**. Role harnesses own full When/Key tools/Locks/Proof detail.
 **New files** (Docs, Sheets, Slides, Drive files, Calendar items) are created on the `*--bot-account` connectors in the bot account `<EMAIL>`, then shared to `<EMAIL>`; never use `user-Gmail--bot-account`. The Google rows below cover his existing personal files. SoT: Shared § Bot Google Workspace.
 

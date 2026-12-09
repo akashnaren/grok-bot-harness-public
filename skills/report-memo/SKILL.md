@@ -1,10 +1,14 @@
 ---
 name: Report memo
 description: >-
-  The shared format for anything written for the owner to read, whether that is
-  a chat message, an email or a digest. Because every seat follows the same
-  format, each specialist does not have to invent its own.
+  Defines the shared format for chat messages, emails and digests written for
+  the owner.
 ---
+
+# Report memo
+
+Defines the shared format for chat messages, emails and digests written for the owner.
+
 Shared module. Specialists do not copy this.
 
 ## When
@@ -40,7 +44,7 @@ Research / recommendation emails: cover attributes (location, price, timing, qua
 
 Email: one subject; readable HTML; charts as attachments; Shared Grok Bot inbox; prefer draft if send cap tight; owner of send named in role harness — do not double-send. Personal Gmail: draft only unless Akash named that send.
 
-## Connectors — Specific
+## Connectors — specific
 | Plugin / namespace | When | Key tools | Locks | Proof |
 |---|---|---|---|---|
 | Grok Bot inbox (cursor mail tools) | Email body owned by role send seat | draft/send (role owns) | Prefer draft if cap tight; never double-send; Personal Gmail draft-only unless named | Thread/draft id |

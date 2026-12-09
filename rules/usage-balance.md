@@ -1,4 +1,6 @@
-# Usage balance (Grok Bot vs Cursor)
+# Usage balance
+
+How to choose the cheapest tool that can still prove the work.
 
 Goal: spend the cheapest surface that still proves the work. Do not dump everything onto Cursor CLI. Do not burn Grok Bot on long coding loops.
 

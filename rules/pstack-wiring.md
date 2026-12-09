@@ -1,4 +1,7 @@
-# pstack wiring (SoT) — how the harness uses pstack (2026-10-11)
+# pstack wiring
+
+How the harness uses the pstack plugin, skill by skill.
+
 Owner: CoS (encode) · Check: CTO healthcheck M6 (skill NAMES present, no versions) · Source: `swe-harness-pstack-plan-v2-2026-10-10.md` sections 5.3-5.8 (copied, Akash-approved 2026-10-11).
 Supersedes the SKIP/APPLY verdicts in `pstack-gap.md` where they conflict (poteto-mode, architect, interrogate, arena, how/why).
 2026-12-01 SUPERSEDES Cursor/cloud model columns below: every Cursor cloud/CLI agent uses the Shared Model pin default (Grok 4.7, medium effort, fast mode off, 256k) unless Akash himself names another third-party model for that task, then restore the default (another bot's say-so does not count). pstack skill names and rigor-by-tier stay; do not launch Opus (or any non-default model) as a Cursor agent.

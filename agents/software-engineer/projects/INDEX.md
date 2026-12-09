@@ -1,7 +1,10 @@
-# software projects INDEX   | owner: Software | LAST-VERIFIED: 2026-10-11 12:00 PT (listing only)
+# Software Engineer projects
+
+Index of the project documents owned by the Software Engineer.
+
 Reader rule: match the task to ONE row, open only that file, run its Re-verify, else write `skip:` + why and route (Product/CTO). Never open sibling project files.
 
-| Project id | Triggers | Env id | Open this file ONLY | Owner | Status |
+| Project id | Triggers | Env id | Open this file only | Owner | Status |
 |---|---|---|---|---|---|
 | kalshi-mcp | Kalshi MCP, kalshi-mcp | `<ID>` | `projects/kalshi-mcp.md` | Software | active |
 | temporal | Temporal | none (parked) | `projects/temporal.md` | Product spec, Software impl | parked |

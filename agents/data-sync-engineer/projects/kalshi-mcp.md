@@ -1,4 +1,7 @@
-# kalshi-mcp (packaging)   | owner: Integration (packaging only) | status: active | LAST-VERIFIED: 2026-10-11 ~11:55 PT by executor against integration-engineer-harness, software/projects/kalshi-mcp.md (doc read only; no live check)
+# Kalshi MCP packaging
+
+Packaging the Kalshi market API as an MCP plugin.
+
 POINTER: repo facts, tool surface and merge rules live in `/workspace/state/software/projects/kalshi-mcp.md` (single copy). Integration section below only.
 
 ## Triggers

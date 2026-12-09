@@ -1,4 +1,6 @@
-# bambu-mcp   | owner: Integration | status: active | LAST-VERIFIED: 2026-10-11 ~11:55 PT by executor against integration-engineer-harness, cloud-environments (doc read only; no live check)
+# Bambu MCP
+
+Packaging a 3D printer API as an MCP plugin.
 
 ## Triggers
 Bambu MCP, `<HANDLE>/bambu-mcp`, P2S plugin wrap.

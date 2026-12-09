@@ -1,4 +1,6 @@
-# M6 freshness   | owner: CTO | status: active (since 2026-10-19 per Akash: Monday 08:49 PT routine-healthcheck = full M1–M8 run; Fri 09:13 PT = tech status only) | LAST-VERIFIED: 2026-12-07 by CTO executor
+# M6: Freshness
+
+Healthcheck module that checks whether harnesses and rule documents are up to date.
 
 ## Triggers
 healthcheck module M6 (freshness); Mon 08:49 PT routine-healthcheck run or on event.

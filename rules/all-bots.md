@@ -1,4 +1,6 @@
-# Same gates, every seat
+# Same gates for every seat
+
+Every seat, not only the coding seats, meets the same checks and shows the same kind of proof.
 
 Coding is the loud example. The gates are for Job, money, profiles, research, startup, mail, and travel too.
 

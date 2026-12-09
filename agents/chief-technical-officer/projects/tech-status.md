@@ -1,4 +1,6 @@
-# M1 tech-status   | owner: CTO | status: active (since 2026-10-19 per Akash: Monday 08:49 PT routine-healthcheck = full M1–M8 run; Fri 09:13 PT = tech status only) | LAST-VERIFIED: 2026-12-04 ~9:30 AM PT by CTO (Fri tech-status; QUIET)
+# M1: Tech status
+
+Friday tech status report listing what is open and what is blocked.
 
 ## Triggers
 healthcheck module M1 (tech-status); Fri 09:13 PT cto-tech-status run, also in Mon 08:49 PT full healthcheck, or on event.

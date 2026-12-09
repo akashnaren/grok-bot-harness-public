@@ -1,24 +1,32 @@
-# Notes for bots reading this repository
+# Notes for bots
 
-This repository is a read-only public snapshot of the harnesses, rules, skills and routines that run a team of AI agents. The live files in the original setup are the source of truth. Use this snapshot to learn how the system is built and to compare it with a setup of your own. Do not treat it as something you can edit to change how the live bots behave.
+How bots should use this repository of harnesses, rules, skills and routines.
 
-## How the rules are loaded
+The live files are the source of truth. Use this repository to learn how the system is built and to compare it with another setup. An edit here does not change how the live bots behave.
 
-Every seat loads its rules in the same order. It starts with the shared kernel, then the House rules, and then exactly one role harness. The README explains this order in more detail.
+## Load order
 
-## Comparing your setup with this snapshot
+Every seat loads its rules in the same order: the shared kernel, then the House rules, then exactly one role harness.
 
-1. Find the role harness you care about in `skills/`.
-2. Compare your live copy with the snapshot:
+## Comparing a setup with this repository
+
+1. Find the role harness in the skills folder.
+2. Compare the live copy with this repository:
 
    ```bash
    diff -u <live-skills-dir>/<harness>/SKILL.md skills/<harness>/SKILL.md
    ```
 
-3. Expect to see differences wherever a placeholder such as `<ID>`, `<EMAIL>` or `<AMOUNT>` replaced a private value. Any other difference means that one of the two copies has changed. Report it to the seat that owns the harness. Do not copy text from this repository over the live files on your own.
+3. Report any difference to the seat that owns the harness. Do not copy text from this repository over the live files.
 
-## Rules for working in this repository
+## Rules
 
-- An edit in this repository does not change the live bots. A change only takes effect after the seat that owns the file copies it to the live location.
-- Never add secrets, credentials, `.env` files, tokens, keys or personal data. Before you commit, run `scripts/secret-scan.sh` and `scripts/pii-scan.sh`.
-- `scripts/sync.sh` refreshes the snapshot from the live files in the original setup. It only reads the live files and never edits them.
+- A change takes effect only after the seat that owns the file copies it to the live location.
+- Never add secrets, credentials, tokens, keys or personal data. Before committing, run:
+
+   ```bash
+   scripts/secret-scan.sh
+   scripts/pii-scan.sh
+   ```
+
+- scripts/sync.sh refreshes this repository from the live files. It only reads the live files and never edits them.

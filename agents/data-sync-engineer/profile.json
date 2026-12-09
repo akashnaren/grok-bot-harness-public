@@ -1,5 +1,5 @@
 {
   "name": "Data Sync Engineer",
   "title": "",
-  "description": "The Data Sync Engineer is the Integration Engineer seat. It wraps an outside API into a plugin made of an MCP server and skills, starting from the shape of the data and proving the smallest working version locally. It does not write product specs or implement repository changes."
+  "description": "Wraps outside APIs into plugins made of an MCP server and skills."
 }

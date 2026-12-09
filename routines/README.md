@@ -1,13 +1,13 @@
 # Routines
 
-Routines are scheduled jobs that a seat runs on a timer. Each routine is stored as an `automation.json` file that holds its name, its prompt, its schedule and its trigger. One routine here is a checklist in Markdown instead.
+Scheduled jobs that the fleet's seats run on a timer.
 
-This folder contains only the routine definitions that are safe to share. Run history and timestamps have been removed, and the routines that touch personal data were left out. The main README explains what was left out under "What's not included".
+Each routine is defined by an automation.json file that holds its name, prompt, schedule and trigger. The Monday disk hygiene routine is a Markdown checklist instead.
 
-| Routine | Seat | What it does |
+| Routine | Seat | Description |
 |---|---|---|
-| [`routine-healthcheck`](chief-technical-officer/routine-healthcheck/automation.json) | CTO | Runs every week and checks whether the other scheduled routines are doing useful work or wasting effort. |
-| [`transcript-healthcheck`](chief-technical-officer/transcript-healthcheck/automation.json) | CTO | Runs on weekdays and reads recent run transcripts to find failures, friction and corrections that keep coming up. |
-| [`weekly-team-reports`](chief-executive-officer/weekly-team-reports/automation.json) | CEO | Runs on Fridays and gathers each seat's report into one weekly digest. |
-| [`weekly-workforce-review`](chief-executive-officer/weekly-workforce-review/automation.json) | CEO | Runs on Fridays and reviews the seats, how much work each one carries, and whether any should be retired. |
-| [`KEEP-PRESSURE-monday.md`](storage-engineer/KEEP-PRESSURE-monday.md) | Storage | A Monday checklist for checking disk space and proposing cleanup for approval. |
+| [Routine healthcheck](chief-technical-officer/routine-healthcheck/automation.json) | Chief Technical Officer | Checks weekly whether scheduled routines are doing useful work. |
+| [Transcript healthcheck](chief-technical-officer/transcript-healthcheck/automation.json) | Chief Technical Officer | Reads recent run transcripts on weekdays to find failures, friction and repeated corrections. |
+| [Weekly team reports](chief-executive-officer/weekly-team-reports/automation.json) | Chief Executive Officer | Gathers each seat's report into one weekly digest on Fridays. |
+| [Weekly workforce review](chief-executive-officer/weekly-workforce-review/automation.json) | Chief Executive Officer | Reviews the seats, their workload and whether any should be retired, on Fridays. |
+| [Monday disk hygiene](storage-engineer/KEEP-PRESSURE-monday.md) | Storage Engineer | Checks disk space and proposes cleanup for approval. |

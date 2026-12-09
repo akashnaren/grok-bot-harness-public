@@ -1,4 +1,6 @@
-# Standard harness bar (2026-09-04)
+# Harness bar
+
+Short checklist of what every role harness must contain.
 
 ## Composition
 Shared → House → (Report memo if writing to Akash) → **one** role harness.

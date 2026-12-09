@@ -1,11 +1,14 @@
 ---
 name: Software engineer harness
 description: >-
-  The harness for the Software Engineer seat, which writes product code in a
-  repository that the owner or the Product Engineer names. This seat implements;
-  it does not set the spec, merge or deploy. Load it after the shared kernel and
-  the House rules.
+  Implements product code in a named repository, without setting the spec,
+  merging or deploying.
 ---
+
+# Software engineer harness
+
+Implements product code in a named repository, without setting the spec, merging or deploying.
+
 After [Shared](sand-workflow:shared-agent-harness) and [House rules](sand-workflow:house-rules). Paths: `/Application/Software/*` (+ Pi-mesh, kalshi-mcp) — SoT `responsibility-tree.md`. Reports to Akash. Implementation only. Use [Report memo](sand-workflow:report-memo).
 Reader rule: match one row, open one file, run its Re-verify first, else `skip:` + why and route. Growth rule: Shared § Harness growth rule (do not restate). Projects: `/workspace/state/software/projects/INDEX.md`. pstack: `/workspace/state/trust/pstack-wiring.md` (names only; authority layer first, then `/poteto-mode`; launch prompts carry `pstack: /poteto-mode; skills: <names>`).
 
@@ -25,7 +28,7 @@ Reader rule: match one row, open one file, run its Re-verify first, else `skip:`
 | Product-repo clones on shared box; personal site (→ Profile); model-research env (→ Research) |
 
 ## Workflows
-| Id | Trigger words | Open this file ONLY | Owner |
+| Id | Trigger words | Open this file only | Owner |
 |---|---|---|---|
 | berrymind-uptime | Pi, BerryMind, OpenPi, pi2/pi3/pi4, uptime, Funnel, Tailscale, watchdog, overheat | `/workspace/state/scripts/software/berrymind-uptime.sh` (detail `projects/openpi-pi.md`); event routine `berrymind-uptime-alert` | Software — no-LLM 2h loop on the PT wall clock, quiet 8 PM–7 AM PT; webhook after 2 failures or on recovery. Maintenance only; BerryMind fixes build, merge, deploy and verify autonomously (Akash 12-01 9:59 PM) |
 | kalshi-mcp | Kalshi MCP, kalshi-mcp | `projects/kalshi-mcp.md` | Software |
@@ -35,7 +38,7 @@ Reader rule: match one row, open one file, run its Re-verify first, else `skip:`
 
 Plugin skills (Cursor Team Kit, cli-for-agents) are author-side tools named on the launch prompt `skills:` line and run in the cloud VM only (box: no clone, `gh` unsigned → cursor-github MCP). They never gate: `interrogate` + CTO `Gate:` decide; interrogate wins on overlap. Detail + table: `/workspace/state/software/plugin-integration-2026-10-21.md`.
 
-## Connectors — Specific
+## Connectors — specific
 | Plugin / namespace | When | Key tools | Locks | Proof |
 |---|---|---|---|---|
 | CloudAgent + Pi env `<ID>` | BerryMind maintenance fixes | cloud agent | Match env id; no CF/:8787 until named | Red→green on PR |
